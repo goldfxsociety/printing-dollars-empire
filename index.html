@@ -1,0 +1,2276 @@
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDE Academy | Libreng Gold &amp; Forex Trading School — Printing Dollars Empire</title>
+<meta name="description" content="Ang kumpletong Taglish trading school para sa mga Pinoy. Matutong mag-trade ng Gold (XAUUSD) at Forex mula zero hanggang maging Hari — libreng lessons, quizzes, calculators, live charts, at economic calendar, kasama ang ACCM, ang official broker partner ng PDE. Man From The Cell. I Will Become The King of Traders!">
+<meta name="theme-color" content="#060A06">
+<meta property="og:title" content="PDE Academy — Ang Daan Papuntang Trono">
+<meta property="og:description" content="Libreng Gold &amp; Forex trading school ng Printing Dollars Empire. 8 ranks, 32 lessons, quizzes, calculators, live XAUUSD chart. Mula Mamamayan hanggang Hari.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PDE ACADEMY — Printing Dollars Empire
+   Palette (canonical PDE brand):
+   ink    #060A06  bg
+   moss   #0C140C  panels
+   green  #2FD45A  primary
+   lime   #9BE82B  accent
+   gold   #D9A92F  crown moments only
+   cream  #F2EFE4  text
+   ============================================================ */
+:root{
+  --ink:#060A06;
+  --moss:#0C140C;
+  --moss2:#101B10;
+  --green:#2FD45A;
+  --lime:#9BE82B;
+  --gold:#D9A92F;
+  --cream:#F2EFE4;
+  --fade:#8FA48F;
+  --line:rgba(47,212,90,.16);
+  --line2:rgba(47,212,90,.32);
+  --red:#E85D5D;
+  --disp:'Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{ /* faint chart-grid atmosphere */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(47,212,90,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,212,90,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);
+}
+::selection{background:var(--green);color:var(--ink)}
+a{color:var(--lime)}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit}
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,10,6,.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.bar{
+  max-width:1120px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand-name{font-family:var(--disp);font-weight:900;font-size:17px;letter-spacing:.06em;line-height:1.05}
+.brand-name em{font-style:normal;color:var(--green)}
+.brand-sub{font-size:9.5px;letter-spacing:.34em;color:var(--fade);text-transform:uppercase}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{
+  background:none;border:1px solid transparent;color:var(--fade);
+  padding:8px 13px;border-radius:999px;cursor:pointer;
+  font-size:13px;font-weight:600;letter-spacing:.02em;transition:.18s;
+}
+nav button:hover{color:var(--cream);border-color:var(--line)}
+nav button.on{color:var(--ink);background:var(--green);border-color:var(--green)}
+nav button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--lime);outline-offset:2px;
+}
+/* ---------- layout ---------- */
+main{position:relative;z-index:1}
+.view{display:none;animation:fadeUp .35s ease}
+.view.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section.block{padding:56px 0}
+.eyebrow{
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--green);font-weight:700;margin-bottom:14px;
+}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;letter-spacing:.01em}
+h2.title{font-size:clamp(24px,4.5vw,38px);font-weight:900;margin-bottom:12px}
+p.lead{color:var(--fade);max-width:640px;font-size:16.5px}
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;justify-content:center;
+  padding:13px 24px;border-radius:999px;border:1px solid var(--green);
+  font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;
+  transition:.18s;letter-spacing:.02em;
+}
+.btn-solid{background:var(--green);color:var(--ink)}
+.btn-solid:hover{background:var(--lime);border-color:var(--lime);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--green)}
+.btn-ghost:hover{background:rgba(47,212,90,.1)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-gold:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* ---------- hero ---------- */
+.hero{padding:72px 0 60px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line2);border-radius:999px;padding:7px 15px;
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);
+  margin-bottom:22px;font-weight:600;
+}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1.mega{font-size:clamp(30px,5.6vw,54px);font-weight:900;margin-bottom:18px}
+h1.mega .g{color:var(--green)}
+h1.mega .gold{color:var(--gold)}
+.hero p{color:var(--fade);font-size:17px;max-width:520px;margin-bottom:28px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.hstat b{font-family:var(--disp);font-size:24px;color:var(--cream);display:block}
+.hstat span{font-size:12px;color:var(--fade);letter-spacing:.12em;text-transform:uppercase}
+/* ---------- SIGNATURE: Ang Daan Papuntang Trono (rank ladder) ---------- */
+.ladder{list-style:none;position:relative;padding-left:6px}
+.ladder li{
+  position:relative;padding:0 0 10px 58px;cursor:pointer;
+}
+.ladder li::before{ /* connector */
+  content:"";position:absolute;left:20px;top:42px;bottom:-2px;width:2px;
+  background:linear-gradient(var(--line2),var(--line));
+}
+.ladder li:last-child::before{display:none}
+.node{
+  position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;
+  border:2px solid var(--line2);background:var(--moss);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:900;font-size:15px;color:var(--fade);
+  transition:.2s;
+}
+.ladder li:hover .node{border-color:var(--green);color:var(--green)}
+.ladder li.done .node{background:var(--green);border-color:var(--green);color:var(--ink)}
+.ladder li.summit .node{border-color:var(--gold);color:var(--gold)}
+.ladder li.summit.done .node{background:var(--gold);color:var(--ink)}
+.ladder .rk{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em}
+.ladder .rk small{display:block;font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--fade);letter-spacing:0}
+.ladder li:hover .rk{color:var(--lime)}
+.ladder-card{
+  background:linear-gradient(160deg,var(--moss2),var(--moss));
+  border:1px solid var(--line);border-radius:20px;padding:28px 26px;
+  box-shadow:0 30px 80px -40px rgba(47,212,90,.25);
+}
+.ladder-card h3{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:9px}
+.crown-mini{width:20px;height:20px;flex:none}
+/* ---------- cards / grids ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+.card{
+  background:var(--moss);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px;transition:.2s;position:relative;
+}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card h3{font-size:16px;margin-bottom:9px;font-weight:700}
+.card p{color:var(--fade);font-size:14px}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;background:rgba(47,212,90,.1);
+  display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:15px;
+  border:1px solid var(--line);
+}
+/* ---------- progress ---------- */
+.progress-shell{margin:26px 0 4px}
+.progress-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fade);margin-bottom:8px;letter-spacing:.06em}
+.progress-top b{color:var(--lime)}
+.pbar{height:10px;border-radius:999px;background:rgba(47,212,90,.1);border:1px solid var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .5s ease}
+/* ---------- school internals ---------- */
+.crumbs{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--fade);margin-bottom:22px;flex-wrap:wrap}
+.crumbs button{background:none;border:none;color:var(--green);cursor:pointer;font-size:13px;font-weight:600;padding:0}
+.crumbs button:hover{color:var(--lime);text-decoration:underline}
+.level-head{display:flex;gap:18px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.rank-badge{
+  width:64px;height:64px;border-radius:18px;flex:none;
+  background:linear-gradient(150deg,rgba(47,212,90,.18),rgba(47,212,90,.04));
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+}
+.lesson-list{list-style:none;margin-top:24px;display:grid;gap:10px}
+.lesson-list li{
+  background:var(--moss);border:1px solid var(--line);border-radius:12px;
+  padding:15px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.15s;
+}
+.lesson-list li:hover{border-color:var(--green)}
+.lesson-list .num{
+  font-family:var(--mono);font-size:12px;color:var(--fade);
+  border:1px solid var(--line);border-radius:8px;padding:4px 9px;flex:none;
+}
+.lesson-list li.done .num{background:var(--green);color:var(--ink);border-color:var(--green)}
+.lesson-list .lt{font-weight:600;font-size:14.5px}
+.lesson-list .go{margin-left:auto;color:var(--green);font-weight:700}
+.quiz-row{
+  margin-top:14px;background:linear-gradient(120deg,rgba(217,169,47,.12),transparent);
+  border:1px solid rgba(217,169,47,.35);border-radius:12px;padding:15px 18px;
+  display:flex;align-items:center;gap:14px;cursor:pointer;flex-wrap:wrap;
+}
+.quiz-row:hover{border-color:var(--gold)}
+.quiz-row .lt{font-weight:700;color:var(--gold)}
+.quiz-row .score{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--fade)}
+/* ---------- lesson article ---------- */
+article.lesson{
+  background:var(--moss);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(24px,4vw,44px);max-width:820px;
+}
+article.lesson h2{font-size:clamp(21px,3.4vw,29px);font-weight:900;margin-bottom:6px}
+article.lesson .meta{color:var(--fade);font-size:13px;margin-bottom:24px;letter-spacing:.08em;text-transform:uppercase}
+article.lesson p{margin-bottom:16px;color:#DDE5D8}
+article.lesson ul,article.lesson ol{margin:0 0 16px 22px;color:#DDE5D8}
+article.lesson li{margin-bottom:7px}
+article.lesson strong{color:var(--lime)}
+article.lesson h4{font-family:var(--body);font-weight:700;font-size:16px;color:var(--green);margin:22px 0 9px}
+.tip,.warn{border-radius:12px;padding:15px 17px;font-size:14px;margin:18px 0;line-height:1.65}
+.tip{background:rgba(47,212,90,.08);border:1px solid var(--line2)}
+.tip b{color:var(--green)}
+.warn{background:rgba(232,93,93,.07);border:1px solid rgba(232,93,93,.35)}
+.warn b{color:var(--red)}
+table.tb{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}
+table.tb th{background:rgba(47,212,90,.1);color:var(--lime);text-align:left;padding:9px 12px;font-weight:700;border:1px solid var(--line)}
+table.tb td{padding:9px 12px;border:1px solid var(--line);color:#DDE5D8;font-family:var(--mono);font-size:12.5px}
+.lesson-nav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.lesson-nav .btn{padding:11px 20px;font-size:13.5px}
+/* ---------- quiz ---------- */
+.qbox{background:var(--moss);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);max-width:820px}
+.qitem{margin-bottom:26px;padding-bottom:24px;border-bottom:1px dashed var(--line)}
+.qitem:last-of-type{border-bottom:none}
+.qq{font-weight:700;font-size:15.5px;margin-bottom:13px}
+.qq .qn{color:var(--green);font-family:var(--mono);margin-right:8px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);
+  border-radius:11px;padding:12px 15px;margin-bottom:9px;cursor:pointer;transition:.13s;
+  font-size:14.5px;color:#DDE5D8;
+}
+.opt:hover{border-color:var(--green)}
+.opt input{margin-top:4px;accent-color:var(--green)}
+.opt.correct{border-color:var(--green);background:rgba(47,212,90,.1)}
+.opt.wrong{border-color:var(--red);background:rgba(232,93,93,.08)}
+.why{font-size:13px;color:var(--fade);margin:6px 0 0 4px;display:none}
+.why.show{display:block}
+.qresult{
+  margin-top:8px;border-radius:14px;padding:20px;text-align:center;display:none;
+  border:1px solid var(--line2);background:rgba(47,212,90,.07);
+}
+.qresult.show{display:block}
+.qresult .big{font-family:var(--disp);font-size:30px;font-weight:900;color:var(--green)}
+.qresult.fail{border-color:rgba(232,93,93,.4);background:rgba(232,93,93,.06)}
+.qresult.fail .big{color:var(--red)}
+/* ---------- tools ---------- */
+.tool{
+  background:var(--moss);border:1px solid var(--line);border-radius:18px;padding:26px;
+}
+.tool h3{font-size:17px;margin-bottom:5px;display:flex;gap:10px;align-items:center}
+.tool .sub{font-size:13px;color:var(--fade);margin-bottom:19px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fade);margin-bottom:6px;font-weight:600}
+.fld input,.fld select{
+  width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;
+  color:var(--cream);padding:12px 14px;font-size:15px;font-family:var(--mono);
+}
+.fld input:focus,.fld select:focus{border-color:var(--green);outline:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{
+  margin-top:16px;background:var(--ink);border:1px solid var(--line2);border-radius:12px;
+  padding:16px 18px;font-family:var(--mono);font-size:14px;display:none;
+}
+.result.show{display:block}
+.result b{font-size:21px;display:block;margin-top:2px}
+.result .pos{color:var(--green)}
+.result .neg{color:var(--red)}
+.result .note{font-family:var(--body);font-size:12px;color:var(--fade);margin-top:9px}
+/* ---------- chart / calendar embeds ---------- */
+.embed-shell{
+  background:var(--moss);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;min-height:520px;position:relative;margin-top:30px;
+}
+.embed-shell iframe{display:block;border:0}
+.embed-note{padding:60px 24px;text-align:center;color:var(--fade);font-size:14px;max-width:460px;margin:0 auto}
+/* ---------- glossary ---------- */
+.gsearch{max-width:460px;margin:26px 0 10px}
+.gsearch input{
+  width:100%;background:var(--moss);border:1px solid var(--line);border-radius:999px;
+  padding:14px 22px;color:var(--cream);font-size:15px;
+}
+.gsearch input:focus{border-color:var(--green);outline:none}
+.gword{border-bottom:1px dashed var(--line);padding:17px 4px}
+.gword h4{font-family:var(--disp);font-size:15px;color:var(--lime);margin-bottom:5px;font-weight:700}
+.gword p{font-size:14px;color:var(--fade)}
+/* ---------- funnel ---------- */
+.steps{counter-reset:st;display:grid;gap:16px;margin-top:34px}
+.step{
+  background:var(--moss);border:1px solid var(--line);border-radius:16px;
+  padding:22px 22px 22px 76px;position:relative;
+}
+.step::before{
+  counter-increment:st;content:counter(st);
+  position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;
+  background:var(--green);color:var(--ink);font-family:var(--disp);font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.step h3{font-size:16px;margin-bottom:7px}
+.step p{color:var(--fade);font-size:14px}
+/* ---------- join form ---------- */
+form.join{
+  background:var(--moss);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(22px,4vw,38px);max-width:620px;margin-top:30px;
+}
+form.join textarea{
+  width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;
+  color:var(--cream);padding:12px 14px;font-size:15px;font-family:var(--body);
+  min-height:110px;resize:vertical;
+}
+form.join textarea:focus{border-color:var(--green);outline:none}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:44px 0 60px;position:relative;z-index:1}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h5{font-family:var(--disp);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+footer a,footer button.flink{display:block;color:var(--fade);text-decoration:none;font-size:13.5px;margin-bottom:8px;background:none;border:none;cursor:pointer;padding:0;text-align:left;font-family:var(--body)}
+footer a:hover,footer button.flink:hover{color:var(--lime)}
+footer .disc{font-size:11.5px;color:#5F6F5F;line-height:1.75;margin-top:26px;border-top:1px dashed var(--line);padding-top:22px}
+footer .tag{font-family:var(--disp);font-weight:900;font-size:14px;margin-top:12px}
+footer .tag .g{color:var(--green)}
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .grid3{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .grid3,.grid2,.split{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  nav{width:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:4px}
+  nav button{flex:none}
+  .hero{padding:48px 0 40px}
+  section.block{padding:42px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.bfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-top:20px}
+.bfact{background:var(--moss);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px}
+.bfact b{display:block;font-family:var(--disp);color:var(--green);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.bfact p{font-size:13.5px;color:var(--fade);line-height:1.6}
+.bfact p strong{color:var(--cream);font-weight:600}
+/* ---------- language selector ---------- */
+.langsel{
+  appearance:none;-webkit-appearance:none;
+  background:var(--moss) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%232FD45A'/></svg>") no-repeat right 12px center;
+  border:1px solid var(--line);border-radius:999px;color:var(--cream);
+  font-family:var(--body);font-size:13px;font-weight:600;
+  padding:8px 30px 8px 14px;cursor:pointer;transition:border-color .15s;
+}
+.langsel:hover,.langsel:focus{border-color:var(--line2);outline:none}
+.langsel option{background:var(--moss);color:var(--cream)}
+html[dir="rtl"] .langsel{background-position:left 12px center;padding:8px 14px 8px 30px}
+html[dir="rtl"] .crumbs span{display:inline-block}
+/* ---------- facebook direct button ---------- */
+.fb-or{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px 0 14px;color:var(--fade);font-size:13px}
+.fb-or::before,.fb-or::after{content:"";height:1px;background:var(--line);flex:1;max-width:140px}
+.btn-fb{width:100%;background:var(--moss);border-color:var(--line);color:var(--cream)}
+.btn-fb:hover{border-color:#1877F2;color:#fff;transform:translateY(-1px)}
+.btn-fb svg{width:18px;height:18px;flex:none}
+</style>
+</head>
+<body>
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="bar">
+    <a class="brand" href="#home" onclick="go('home');return false">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M6 32 L11 14 L20 24 L24 8 L28 24 L37 14 L42 32 Z" fill="#D9A92F"/>
+        <rect x="6" y="34" width="36" height="5" rx="2" fill="#2FD45A"/>
+        <circle cx="24" cy="8" r="2.6" fill="#9BE82B"/>
+        <circle cx="11" cy="14" r="2.2" fill="#2FD45A"/>
+        <circle cx="37" cy="14" r="2.2" fill="#2FD45A"/>
+      </svg>
+      <span>
+        <span class="brand-name">PDE <em>ACADEMY</em></span><br>
+        <span class="brand-sub">Printing Dollars Empire</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <button data-v="home" class="on" onclick="go('home')">Home</button>
+      <button data-v="school" onclick="go('school')">School</button>
+      <button data-v="tools" onclick="go('tools')">Tools</button>
+      <button data-v="chart" onclick="go('chart')">Live Chart</button>
+      <button data-v="calendar" onclick="go('calendar')">Calendar</button>
+      <button data-v="glossary" onclick="go('glossary')">Glossary</button>
+      <button data-v="start" onclick="go('start')">Start Trading</button>
+      <button data-v="join" onclick="go('join')">Join</button>
+      <select class="langsel" id="langsel" onchange="applyLang(this.value)" aria-label="Language">
+        <option value="tl">🇵🇭 Tagalog</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="es">🇲🇽 Español</option>
+        <option value="ar">🇦🇪 العربية</option>
+      </select>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- ================= HOME ================= -->
+<div class="view on" id="v-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><span class="dot"></span> Libreng Taglish Trading School</span>
+        <h1 class="mega">Mula <span class="g">Mamamayan</span>,<br>Magiging <span class="gold">Hari.</span></h1>
+        <p>Ito ang kumpletong paaralan ng <strong>Printing Dollars Empire</strong> para sa mga Pinoy na gustong matutong mag-trade ng <strong>Gold (XAUUSD)</strong> at Forex — walang chamba, walang shortcut. 8 ranks. 32 lessons. Isang trono.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-solid" onclick="go('school')">Pasukin ang School &nbsp;→</button>
+          <a class="btn btn-ghost accm" href="#" target="_blank" rel="noopener">Magbukas ng ACCM Account</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b>8</b><span>Ranks</span></div>
+          <div class="hstat"><b>32</b><span>Lessons</span></div>
+          <div class="hstat"><b>9</b><span>Quizzes</span></div>
+          <div class="hstat"><b>₱0</b><span>Bayad</span></div>
+        </div>
+      </div>
+      <div class="ladder-card">
+        <h3><svg class="crown-mini" viewBox="0 0 48 48" fill="none"><path d="M6 32 L11 14 L20 24 L24 8 L28 24 L37 14 L42 32 Z" fill="#D9A92F"/><rect x="6" y="34" width="36" height="5" rx="2" fill="#2FD45A"/></svg> <span data-i18n="h_ladder">Ang Daan Papuntang Trono</span></h3>
+        <ol class="ladder" id="mini-ladder"></ol>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Bakit PDE Academy</div>
+      <h2 class="title">Hindi ka namin bibigyan ng isda.<br>Tuturuan ka naming mangisda.</h2>
+      <p class="lead">Sa PDE, hindi kami humahawak ng pera ng iba. Ang misyon: turuan kang i-manage ang sarili mong account — ikaw ang may hawak, ikaw ang may kontrol, ikaw ang hari ng sarili mong kapital.</p>
+      <div class="grid3">
+        <div class="card"><div class="ico">🏫</div><h3>School of Kings</h3><p>Structured na curriculum mula sa pinaka-basic ("Ano ang forex?") hanggang sa EA at algo trading. May quiz bawat rank para sigurado kang natuto ka talaga.</p></div>
+        <div class="card"><div class="ico">🧮</div><h3>Gold Calculators</h3><p>P/L calculator, lot size calculator, at point value calculator na naka-tune mismo sa XAUUSD. Alamin ang risk mo bago ka pumasok sa trade.</p></div>
+        <div class="card"><div class="ico">📈</div><h3>Live XAUUSD Chart</h3><p>Real-time gold chart na pwede mong analisahin habang nag-aaral. Applied agad ang natutunan mo sa lessons.</p></div>
+        <div class="card"><div class="ico">📅</div><h3>Economic Calendar</h3><p>NFP, CPI, FOMC — alamin kung kailan sasabog ang market para hindi ka madale ng red folder news.</p></div>
+        <div class="card"><div class="ico">📖</div><h3>Taglish Glossary</h3><p>Lahat ng trading terms, ipinaliwanag sa wikang naiintindihan mo. Walang nosebleed, puro intindi.</p></div>
+        <div class="card"><div class="ico">👑</div><h3>King's Exam</h3><p>Tapusin ang lahat ng ranks at harapin ang final exam. Pumasa ka — at simulan ang paghahari mo sa sarili mong trading empire.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Man From The Cell</div>
+      <h2 class="title">Ang kwento sa likod ng Empire</h2>
+      <p class="lead">Pitong taon sa laro — scalping, day trading, swing trading. Nakaranas ng mga blown account, nadapa nang paulit-ulit, at natutunan ang pinakamahal na leksyon sa lahat: <strong style="color:var(--lime)">ang risk management ang tunay na holy grail.</strong> Ngayon, ang lahat ng leksyong binayaran ng luha at drawdown — ibinibigay na sa inyo nang libre. I will become the King of Traders — at isasama ko kayo sa taas.</p>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="go('school')">👑 &nbsp;Simulan ang Journey Mo</button>
+        <button class="btn btn-ghost" onclick="go('join')">Sumali sa Community</button>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- ================= SCHOOL ================= -->
+<div class="view" id="v-school">
+  <section class="block">
+    <div class="wrap" id="school-root"></div>
+  </section>
+</div>
+<!-- ================= TOOLS ================= -->
+<div class="view" id="v-tools">
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Trading Tools</div>
+      <h2 class="title">Mga Armas ng Hari</h2>
+      <p class="lead">Naka-calibrate lahat para sa Gold (XAUUSD): 1 standard lot = 100 oz, kaya bawat $1.00 na galaw ng presyo = $100 kita o lugi kada 1.00 lot.</p>
+      <div class="grid2" style="align-items:start">
+        <div class="tool">
+          <h3>💰 Gold P/L Calculator</h3>
+          <div class="sub">Magkano ang kinita o nalugi mo sa isang XAUUSD trade?</div>
+          <div class="fld"><label>Direction</label>
+            <select id="pl-dir"><option value="1">BUY (Long)</option><option value="-1">SELL (Short)</option></select>
+          </div>
+          <div class="split">
+            <div class="fld"><label>Entry Price ($)</label><input type="number" id="pl-entry" step="0.01" placeholder="3350.00"></div>
+            <div class="fld"><label>Exit Price ($)</label><input type="number" id="pl-exit" step="0.01" placeholder="3362.50"></div>
+          </div>
+          <div class="fld"><label>Lot Size</label><input type="number" id="pl-lot" step="0.01" placeholder="0.10"></div>
+          <button class="btn btn-solid" style="width:100%" onclick="calcPL()">Compute P/L</button>
+          <div class="result" id="pl-res"></div>
+        </div>
+        <div class="tool">
+          <h3>🛡️ Lot Size / Risk Calculator</h3>
+          <div class="sub">Anong lot size ang tama para sa risk tolerance mo?</div>
+          <div class="split">
+            <div class="fld"><label>Account Balance ($)</label><input type="number" id="ls-bal" step="1" placeholder="1000"></div>
+            <div class="fld"><label>Risk kada Trade (%)</label><input type="number" id="ls-risk" step="0.1" placeholder="1"></div>
+          </div>
+          <div class="fld"><label>Stop Loss Distance ($ na galaw ng presyo)</label><input type="number" id="ls-sl" step="0.1" placeholder="5.0"></div>
+          <button class="btn btn-solid" style="width:100%" onclick="calcLot()">Compute Lot Size</button>
+          <div class="result" id="ls-res"></div>
+        </div>
+        <div class="tool">
+          <h3>📐 Point Value Calculator</h3>
+          <div class="sub">Magkano ang halaga ng bawat galaw ng gold sa lot size mo?</div>
+          <div class="fld"><label>Lot Size</label><input type="number" id="pv-lot" step="0.01" placeholder="0.05"></div>
+          <button class="btn btn-solid" style="width:100%" onclick="calcPV()">Compute Value</button>
+          <div class="result" id="pv-res"></div>
+        </div>
+        <div class="tool" style="background:linear-gradient(150deg,rgba(217,169,47,.1),var(--moss));border-color:rgba(217,169,47,.3)">
+          <h3>👑 Rule of the Kingdom</h3>
+          <div class="sub">Ang batas na hindi nilalabag ng Hari</div>
+          <p style="font-size:14px;color:#DDE5D8;line-height:1.8">Bago ka pumasok sa kahit anong trade, sagutin mo ito: <strong style="color:var(--lime)">"Kung matalo ako dito, okay lang ba?"</strong> Kung ang sagot ay hindi — sobra ang lot size mo. Ang account na buhay ay laging may bukas. Ang account na patay, wala nang laban. Protektahan ang kapital tulad ng pagprotekta ng hari sa kanyang kaharian.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- ================= LIVE CHART ================= -->
+<div class="view" id="v-chart">
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Live Market</div>
+      <h2 class="title">XAUUSD — Gold Spot</h2>
+      <p class="lead">Ito ang battlefield. I-apply mo dito ang natutunan mo sa School: market structure, support &amp; resistance, EMA 50/200, at trend reading.</p>
+      <div class="embed-shell" id="tv-chart">
+        <div class="embed-note">⏳ Nilo-load ang live chart… Kung hindi ito lumabas, buksan ang site sa browser (deployed sa Netlify) para gumana ang TradingView widget.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- ================= CALENDAR ================= -->
+<div class="view" id="v-calendar">
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Economic Calendar</div>
+      <h2 class="title">Kalendaryo ng Digmaan</h2>
+      <p class="lead">Red folder news = malalaking galaw. NFP, CPI, FOMC, rate decisions — ito ang mga araw na nagbabago ang takbo ng gold. Planuhin ang linggo mo dito.</p>
+      <div class="embed-shell" id="tv-cal">
+        <div class="embed-note">⏳ Nilo-load ang economic calendar… Kung hindi ito lumabas, buksan ang site sa browser (deployed sa Netlify) para gumana ang TradingView widget.</div>
+      </div>
+      <div class="warn" style="max-width:720px"><b>Babala ng Heneral:</b> 15 minuto bago ang high-impact news — lumalaki ang spread, nagsi-slippage ang orders, at kayang patayin ng isang candle ang buong grid. Kung may EA kang tumatakbo, alamin mo kung paano ito magre-react sa news bago mo ito iwanang mag-isa.</div>
+    </div>
+  </section>
+</div>
+<!-- ================= GLOSSARY ================= -->
+<div class="view" id="v-glossary">
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Taglish Glossary</div>
+      <h2 class="title">Diksyunaryo ng Trader</h2>
+      <p class="lead">Lahat ng terms na maririnig mo sa mundo ng trading — ipinaliwanag sa paraang maiintindihan ng kahit sinong baguhan.</p>
+      <div class="gsearch"><input type="search" id="gs" placeholder="🔍 Maghanap ng term… (hal. leverage, drawdown, pip)" oninput="renderGlossary(this.value)"></div>
+      <div id="glist"></div>
+    </div>
+  </section>
+</div>
+<!-- ================= START TRADING (ACCM FUNNEL) ================= -->
+<div class="view" id="v-start">
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">Simulan ang Laban</div>
+      <h2 class="title">4 na Hakbang Para Makapag-Trade Ka Na</h2>
+      <p class="lead">Kapag handa ka na — tapos mo na ang School at alam mo na ang risk rules — ito ang daan papunta sa sarili mong live account. Ikaw ang hahawak, ikaw ang may kontrol. Kami ang gagabay.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Mag-register sa ACCM</h3>
+          <p>I-click ang button sa baba para gumawa ng ACCM account gamit ang official PDE partner link — dito ka mabibilang sa Empire. Ilagay ang totoong pangalan mo — kailangan itong tumugma sa ID mo para sa withdrawal.</p>
+          <div style="margin-top:14px"><a class="btn btn-solid accm" href="#" target="_blank" rel="noopener">Gumawa ng ACCM Account →</a></div>
+        </div>
+        <div class="step">
+          <h3>I-verify ang Account (KYC)</h3>
+          <p>Mag-upload ng valid ID at proof of address. Karaniwang ilang oras hanggang 1 araw lang ang approval. Walang verified account = walang withdrawal, kaya unahin mo ito.</p>
+        </div>
+        <div class="step">
+          <h3>Mag-fund ng Kaya Mong Mawala</h3>
+          <p>Magsimula sa halagang hindi masakit kapag nawala — ito ang tuition fee mo sa totoong market. Ang unang misyon ay hindi yumaman agad; ang unang misyon ay <strong style="color:var(--lime)">mabuhay at matuto.</strong></p>
+        </div>
+        <div class="step">
+          <h3>I-setup ang MT5 at Sumali sa PDE Community</h3>
+          <p>I-download ang MetaTrader 5 at i-login ang ACCM account mo. Tapos sumali sa community para sa mga setup, EA guidance, at suporta ng kapwa mga mandirigma ng Empire.</p>
+          <div style="margin-top:14px"><button class="btn btn-ghost" onclick="go('join')">Sumali sa Community</button></div>
+        </div>
+      </div>
+      <h2 class="title" style="font-size:24px;margin-top:52px">Bakit ACCM ang Broker ng Empire?</h2>
+      <p class="lead" style="margin-bottom:0">"Bridge The Difference" — ito ang broker na pinili ng PDE para sa community. Mga totoong facts, hindi hype:</p>
+      <div class="bfacts">
+        <div class="bfact"><b>🏛️ Matagal na sa Laro</b><p>Itinatag noong <strong>2008</strong> — mahigit 17 taon sa CFD industry, hindi bagong-sulpot na broker.</p></div>
+        <div class="bfact"><b>📜 Regulated</b><p>Ang Australian entity (Bacera Co Pty Ltd) ay may lisensya mula sa <strong>ASIC</strong> (AFSL 328794). Ang international clients tulad natin sa Pilipinas ay nasa ilalim ng <strong>ACCM Co Pty Ltd</strong> na regulated ng <strong>BVI FSC</strong>.</p></div>
+        <div class="bfact"><b>🔒 Segregated Funds</b><p>Ang pera ng clients ay <strong>hiwalay</strong> sa operating funds ng kumpanya — pundasyon ng tamang broker practice.</p></div>
+        <div class="bfact"><b>📊 MT4 / MT5</b><p>Full na suporta sa <strong>MetaTrader 4 at 5</strong> — ang mga platform na ginagamit natin sa lessons at EAs ng Empire.</p></div>
+        <div class="bfact"><b>🥇 Gold at Marami Pa</b><p>Forex majors/minors, <strong>Gold (XAUUSD)</strong> at Silver, Oil, Indices, at Shares CFDs — lahat sa iisang account.</p></div>
+      </div>
+      <div class="tip" style="max-width:720px;margin-top:30px"><b>Paalala ng Empire:</b> Hindi kami humahawak o namamahala ng pera ng iba. Sarili mong account, sarili mong pera, sarili mong kontrol — edukasyon at gabay ang bigay namin. Yan ang tamang daan.</div>
+    </div>
+  </section>
+</div>
+<!-- ================= JOIN ================= -->
+<div class="view" id="v-join">
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow">PDE Community</div>
+      <h2 class="title">Sumali sa Empire</h2>
+      <p class="lead">Iwan ang detalye mo at kokontakin ka namin para maisama ka sa PDE community — mga lessons, market outlook, EA updates, at kapwa traders na tutulong sa journey mo.</p>
+      <form class="join" name="pde-academy-join" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="pde-academy-join">
+        <p style="display:none"><label>Huwag itong sagutan: <input name="bot-field"></label></p>
+        <div class="fld"><label>Pangalan</label><input type="text" name="name" required placeholder="Juan D."></div>
+        <div class="split">
+          <div class="fld"><label>Facebook / Email</label><input type="text" name="contact" required placeholder="fb.com/juand o juan@email.com"></div>
+          <div class="fld"><label>Trading Experience</label>
+            <select name="experience">
+              <option>Zero — bago pa lang ako</option>
+              <option>May alam na konti (below 1 year)</option>
+              <option>1–3 years</option>
+              <option>3+ years</option>
+            </select>
+          </div>
+        </div>
+        <div class="fld"><label>Mensahe (optional)</label><textarea name="message" placeholder="Ano ang goal mo sa trading?"></textarea></div>
+        <button class="btn btn-solid" type="submit" style="width:100%">Isumite — Sali Ako sa Empire 👑</button>
+      </form>
+      <div class="fb-or" data-i18n="j_or">— o kaya, direkta na —</div>
+      <a class="btn btn-fb" href="https://www.facebook.com/michael.dankin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.026 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg><span data-i18n="b_fb">I-message Mo Ako sa Facebook</span></a>
+    </div>
+  </section>
+</div>
+</main>
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>PDE Academy</h5>
+        <p style="font-size:13.5px;color:var(--fade);max-width:340px">Ang libreng Taglish trading school ng Printing Dollars Empire. Tinuturuan ka naming i-manage ang sarili mong account — dahil ang tunay na hari, may hawak ng sariling korona.</p>
+        <div class="tag">MAN FROM THE CELL<br><span class="g">I WILL BECOME THE KING OF TRADERS!</span></div>
+      </div>
+      <div>
+        <h5>Matuto</h5>
+        <button class="flink" onclick="go('school')">School of Kings</button>
+        <button class="flink" onclick="go('glossary')">Taglish Glossary</button>
+        <button class="flink" onclick="go('tools')">Calculators</button>
+        <button class="flink" onclick="go('chart')">Live XAUUSD Chart</button>
+        <button class="flink" onclick="go('calendar')">Economic Calendar</button>
+      </div>
+      <div>
+        <h5>Empire</h5>
+        <button class="flink" onclick="go('start')">Magbukas ng ACCM Account</button>
+        <button class="flink" onclick="go('join')">Sumali sa Community</button>
+        <a href="https://www.facebook.com/michael.dankin" target="_blank" rel="noopener">Facebook — Michael Dankin</a>
+      </div>
+    </div>
+    <div class="disc">
+      <strong>RISK DISCLAIMER:</strong> Ang pag-trade ng forex, gold (XAUUSD), at iba pang leveraged products ay may mataas na panganib at hindi angkop sa lahat. Posibleng mawala ang bahagi o kabuuan ng iyong kapital. Ang lahat ng nilalaman ng PDE Academy ay para sa edukasyon lamang at hindi financial advice. Ang nakaraang performance ay hindi garantiya ng kita sa hinaharap. Mag-trade lamang ng halagang kaya mong mawala, at ikaw ang may buong responsibilidad sa lahat ng desisyon mo sa sarili mong account.<br><br>
+      <strong>PARTNER DISCLOSURE:</strong> Ang PDE Academy ay independiyenteng education brand at Introducing Broker (IB) partner ng ACCM. Kapag nag-register ka gamit ang aming link, maaaring makatanggap kami ng rebate mula sa broker — walang dagdag na bayad sa'yo. Ang mga terms &amp; conditions ng ACCM ang masusunod at maaaring magbago anumang oras.<br><br>
+      © 2026 Printing Dollars Empire · PDE Academy. All rights reserved.
+    </div>
+  </div>
+</footer>
+<script>
+/* ============================================================
+   ✅ OFFICIAL PDE × ACCM PARTNER LINK (naka-set na)
+   Ito ang IB link ni Michael Dankin. Lahat ng "Gumawa ng ACCM
+   Account" buttons sa buong site ay awtomatikong gumagamit nito.
+   Kung magpapalit ka ng link/code balang araw, ITO LANG ang
+   linya na babaguhin mo — automatic nang mag-a-apply sa lahat.
+   Referral Code: z6hgt5
+   ============================================================ */
+const ACCM_LINK = "https://accm.global/account/register?shareUserSetId=a5d4a2206f644ad3b&referralCode=z6hgt5";
+/* ---------- safe storage (para sa lesson progress) ---------- */
+const DB = (function(){
+  try{
+    const t="__pde_t"; window.localStorage.setItem(t,"1"); window.localStorage.removeItem(t);
+    return window.localStorage;
+  }catch(e){
+    const m={};
+    return {getItem:k=>(k in m?m[k]:null), setItem:(k,v)=>{m[k]=String(v)}, removeItem:k=>{delete m[k]}};
+  }
+})();
+function loadProg(){ try{ return JSON.parse(DB.getItem("pde_prog")||"{}"); }catch(e){ return {}; } }
+function saveProg(p){ try{ DB.setItem("pde_prog", JSON.stringify(p)); }catch(e){} }
+let PROG = loadProg();
+PROG.d = PROG.d || {};   // lessons done: {"levelIdx-lessonIdx":1}
+PROG.q = PROG.q || {};   // best quiz score per level
+PROG.exam = PROG.exam || 0;
+/* ============================================================
+   🌍 I18N — MULTILINGUAL ENGINE (7 languages)
+   tl Tagalog · en English · zh 中文 · ja 日本語 · it Italiano
+   es Español (MX) · ar العربية (RTL)
+   Ang lesson content ay nananatiling Taglish (ang produkto);
+   lahat ng UI/chrome ay nagsasalin. Idagdag ang bagong strings
+   sa LAHAT ng 7 objects.
+   ============================================================ */
+const LANGS = ["tl","en","zh","ja","it","es","ar"];
+let LANG = "tl";
+const I18N = {
+/* ---------------- TAGALOG (source) ---------------- */
+tl:{
+n_home:"Home",n_school:"School",n_tools:"Tools",n_chart:"Live Chart",n_cal:"Calendar",n_gloss:"Glossary",n_start:"Start Trading",n_join:"Join",
+h_kick:"<span class='dot'></span> Libreng Taglish Trading School",
+h_title:"Mula <span class='g'>Mamamayan</span>,<br>Magiging <span class='gold'>Hari.</span>",
+h_lead:"Ito ang kumpletong paaralan ng <strong>Printing Dollars Empire</strong> para sa mga Pinoy na gustong matutong mag-trade ng <strong>Gold (XAUUSD)</strong> at Forex — walang chamba, walang shortcut. 8 ranks. 32 lessons. Isang trono.",
+h_cta1:"Pasukin ang School  →",h_cta2:"Magbukas ng ACCM Account",
+h_s1:"Ranks",h_s2:"Lessons",h_s3:"Quizzes",h_s4:"Bayad",
+h_ladder:"Ang Daan Papuntang Trono",
+w_eye:"Bakit PDE Academy",
+w_title:"Hindi ka namin bibigyan ng isda.<br>Tuturuan ka naming mangisda.",
+w_lead:"Sa PDE, hindi kami humahawak ng pera ng iba. Ang misyon: turuan kang i-manage ang sarili mong account — ikaw ang may hawak, ikaw ang may kontrol, ikaw ang hari ng sarili mong kapital.",
+c1t:"School of Kings",c1p:"Structured na curriculum mula sa pinaka-basic (“Ano ang forex?”) hanggang sa EA at algo trading. May quiz bawat rank para sigurado kang natuto ka talaga.",
+c2t:"Gold Calculators",c2p:"P/L calculator, lot size calculator, at point value calculator na naka-tune mismo sa XAUUSD. Alamin ang risk mo bago ka pumasok sa trade.",
+c3t:"Live XAUUSD Chart",c3p:"Real-time gold chart na pwede mong analisahin habang nag-aaral. Applied agad ang natutunan mo sa lessons.",
+c4t:"Economic Calendar",c4p:"NFP, CPI, FOMC — alamin kung kailan sasabog ang market para hindi ka madale ng red folder news.",
+c5t:"Taglish Glossary",c5p:"Lahat ng trading terms, ipinaliwanag sa wikang naiintindihan mo. Walang nosebleed, puro intindi.",
+c6t:"King's Exam",c6p:"Tapusin ang lahat ng ranks at harapin ang final exam. Pumasa ka — at simulan ang paghahari mo sa sarili mong trading empire.",
+sto_title:"Ang kwento sa likod ng Empire",
+sto_lead:"Pitong taon sa laro — scalping, day trading, swing trading. Nakaranas ng mga blown account, nadapa nang paulit-ulit, at natutunan ang pinakamahal na leksyon sa lahat: <strong style='color:var(--lime)'>ang risk management ang tunay na holy grail.</strong> Ngayon, ang lahat ng leksyong binayaran ng luha at drawdown — ibinibigay na sa inyo nang libre. I will become the King of Traders — at isasama ko kayo sa taas.",
+sto_b1:"👑  Simulan ang Journey Mo",
+sch_lead:"Walong ranks, tatlumpu’t dalawang lessons, isang trono. Sundan ang pagkakasunod — bawat rank ay pundasyon ng susunod. Pindutin ang rank para magsimula.",
+sch_prog:"Kabuuang Progreso",sch_les:"lessons",sch_qok:"quiz ✓",
+tg_note:"",
+ex_row:"KING’S EXAM — Ang Huling Pagsubok",ex_best:"Best: {a}/{b}",ex_ready:"Handa ka na!",ex_lock:"Tapusin muna ang 8 ranks (pwede ring subukan agad)",
+rk_of:"Rank {a} ng 8",w_lesson:"Lesson",lsn_read:"Basahin →",lsn_of:"Lesson {a} ng {b}",
+q_of:"Quiz ng {r}",q_need:"Kailangan: {n}/{t} para pumasa",q_best:"Best: {s}/{t}",q_pass:" ✓ PASADO",
+b_prev:"← Nauna",b_mark:"Markahang Tapos ✓",b_marked:"✓ Tapos na ito",b_next:"Susunod na Lesson →",b_quiz:"Kunin ang Quiz 📝",
+qz_lead:"Kailangan mo ng {n} sa {t} para pumasa. Sagutan mo nang tapat — walang saysay ang dayain ang sarili.",
+b_check:"I-check ang mga Sagot",
+r_pass:"PASADO! Isang hakbang pa papalapit sa trono. 👑",
+r_fail:"Hindi pa pasado — balikan ang lessons at subukan ulit. Walang hari na hindi nadapa.",
+b_nextrank:"Susunod na Rank: {r} →",b_exam:"Harapin ang KING’S EXAM 👑",b_back:"Balikan ang Lessons",
+exm_lead:"Sampung tanong mula sa lahat ng walong ranks. Kailangan: 8/10. Ito ang pinto ng trono.",
+b_submit:"Isumite ang Exam",exm_ph:"CORONADO KA NA. 👑",
+exm_pp:"Tapos mo na ang School of Kings. Ang susunod na hakbang: sarili mong account, sarili mong kontrol, kasama ang Empire sa likod mo.",
+b_live:"Simulan ang Live Journey →",b_join:"Sumali sa Community",
+exm_fp:"Kulang pa — kailangan ng 8/10. Balikan ang mga rank na mahina ka at bumalik nang mas malakas. Ganyan ang hari.",
+b_bsch:"Balik sa School",crumb_sch:"School",crumb_qz:"Quiz",
+t_eye:"Trading Tools",t_title:"Mga Armas ng Hari",
+t_lead:"Naka-calibrate lahat para sa Gold (XAUUSD): 1 standard lot = 100 oz, kaya bawat $1.00 na galaw ng presyo = $100 kita o lugi kada 1.00 lot.",
+t1h:"💰 Gold P/L Calculator",t1s:"Magkano ang kinita o nalugi mo sa isang XAUUSD trade?",
+l_dir:"Direction",o_buy:"BUY (Long)",o_sell:"SELL (Short)",l_entry:"Entry Price ($)",l_exit:"Exit Price ($)",l_lot:"Lot Size",b_pl:"Compute P/L",
+t2h:"🛡️ Lot Size / Risk Calculator",t2s:"Anong lot size ang tama para sa risk tolerance mo?",
+l_bal:"Account Balance ($)",l_risk:"Risk kada Trade (%)",l_sl:"Stop Loss Distance ($ na galaw ng presyo)",b_lot:"Compute Lot Size",
+t3h:"📐 Point Value Calculator",t3s:"Magkano ang halaga ng bawat galaw ng gold sa lot size mo?",b_pv:"Compute Value",
+t4h:"👑 Rule of the Kingdom",t4s:"Ang batas na hindi nilalabag ng Hari",
+t4p:"Bago ka pumasok sa kahit anong trade, sagutin mo ito: <strong style='color:var(--lime)'>“Kung matalo ako dito, okay lang ba?”</strong> Kung ang sagot ay hindi — sobra ang lot size mo. Ang account na buhay ay laging may bukas. Ang account na patay, wala nang laban. Protektahan ang kapital tulad ng pagprotekta ng hari sa kanyang kaharian.",
+cr_fill:"⚠️ Punan ang lahat ng fields.",cr_lotph:"⚠️ Maglagay ng lot size.",
+cr_move:"Galaw: {m} USD ({p} points)",w_profit:"Kita",w_loss:"Lugi",
+cr_fees:"{k} sa {l} lot · hindi pa kasama ang spread/commission/swap.",
+cr_budget:"Risk budget: ${a} ({r}% ng ${b})",cr_below:"Below 0.01 lot",
+cr_below_n:"Masyadong malaki ang SL distance para sa account at risk % mo. Hanapin ang setup na mas malapit ang SL — o laktawan ang trade. Ang paglaktaw ay depensa, hindi katalunan.",
+cr_lots_n:"Kapag natamaan ang SL (${s} galaw), lugi ≈ ${x} — pasok sa risk budget mo. Value kada $1 galaw: ${v}.",
+cr_pv_h:"Sa {l} lot ng XAUUSD:",cr_pv_b:"${v} kada $1.00 galaw",
+cr_pv_n:"Kada pip ($0.10): ${a} · kada point ($0.01): ${b}",
+ch_lead:"Ito ang battlefield. I-apply mo dito ang natutunan mo sa School: market structure, support & resistance, EMA 50/200, at trend reading.",
+ch_note:"⏳ Nilo-load ang live chart… Kung hindi ito lumabas, buksan ang site sa browser (deployed sa Netlify) para gumana ang TradingView widget.",
+ca_title:"Kalendaryo ng Digmaan",
+ca_lead:"Red folder news = malalaking galaw. NFP, CPI, FOMC, rate decisions — ito ang mga araw na nagbabago ang takbo ng gold. Planuhin ang linggo mo dito.",
+ca_note:"⏳ Nilo-load ang economic calendar… Kung hindi ito lumabas, buksan ang site sa browser (deployed sa Netlify) para gumana ang TradingView widget.",
+ca_warn:"<b>Babala ng Heneral:</b> 15 minuto bago ang high-impact news — lumalaki ang spread, nagsi-slippage ang orders, at kayang patayin ng isang candle ang buong grid. Kung may EA kang tumatakbo, alamin mo kung paano ito magre-react sa news bago mo ito iwanang mag-isa.",
+g_title:"Diksyunaryo ng Trader",
+g_lead:"Lahat ng terms na maririnig mo sa mundo ng trading — ipinaliwanag sa paraang maiintindihan ng kahit sinong baguhan.",
+g_ph:"🔍 Maghanap ng term… (hal. leverage, drawdown, pip)",
+g_none:"Walang nahanap para sa “{q}” — subukan ang ibang salita.",
+b_accm:"Gumawa ng ACCM Account →",
+sta_eye:"Simulan ang Laban",sta_title:"4 na Hakbang Para Makapag-Trade Ka Na",
+sta_lead:"Kapag handa ka na — tapos mo na ang School at alam mo na ang risk rules — ito ang daan papunta sa sarili mong live account. Ikaw ang hahawak, ikaw ang may kontrol. Kami ang gagabay.",
+s1h:"Mag-register sa ACCM",s1p:"I-click ang button sa baba para gumawa ng ACCM account gamit ang official PDE partner link — dito ka mabibilang sa Empire. Ilagay ang totoong pangalan mo — kailangan itong tumugma sa ID mo para sa withdrawal.",
+s2h:"I-verify ang Account (KYC)",s2p:"Mag-upload ng valid ID at proof of address. Karaniwang ilang oras hanggang 1 araw lang ang approval. Walang verified account = walang withdrawal, kaya unahin mo ito.",
+s3h:"Mag-fund ng Kaya Mong Mawala",s3p:"Magsimula sa halagang hindi masakit kapag nawala — ito ang tuition fee mo sa totoong market. Ang unang misyon ay hindi yumaman agad; ang unang misyon ay <strong style='color:var(--lime)'>mabuhay at matuto.</strong>",
+s4h:"I-setup ang MT5 at Sumali sa PDE Community",s4p:"I-download ang MetaTrader 5 at i-login ang ACCM account mo. Tapos sumali sa community para sa mga setup, EA guidance, at suporta ng kapwa mga mandirigma ng Empire.",
+why_t:"Bakit ACCM ang Broker ng Empire?",
+why_l:"“Bridge The Difference” — ito ang broker na pinili ng PDE para sa community. Mga totoong facts, hindi hype:",
+f1b:"🏛️ Matagal na sa Laro",f1p:"Itinatag noong <strong>2007</strong> — mahigit 19 taon sa CFD industry, hindi bagong-sulpot na broker.",
+f2b:"📜 Regulated",f2p:"Nakarehistro ang ACCM sa maraming bansa — may lisensya mula sa <strong>ASIC</strong> sa Australia, <strong>FSCA</strong> sa South Africa, <strong>VFSC</strong> sa Vanuatu, at <strong>FSA</strong> sa Seychelles.",
+f3b:"🔒 Segregated Funds",f3p:"Ang pera ng clients ay <strong>hiwalay</strong> sa operating funds ng kumpanya — pundasyon ng tamang broker practice.",
+f4b:"📊 MT4 / MT5",f4p:"Full na suporta sa <strong>MetaTrader 4 at 5</strong> — ang mga platform na ginagamit natin sa lessons at EAs ng Empire.",
+f5b:"🥇 Gold at Marami Pa",f5p:"Forex majors/minors, <strong>Gold (XAUUSD)</strong> at Silver, Oil, Indices, at Shares CFDs — lahat sa iisang account.",
+tip_e:"<b>Paalala ng Empire:</b> Hindi kami humahawak o namamahala ng pera ng iba. Sarili mong account, sarili mong pera, sarili mong kontrol — edukasyon at gabay ang bigay namin. Yan ang tamang daan.",
+j_title:"Sumali sa Empire",
+j_lead:"Iwan ang detalye mo at kokontakin ka namin para maisama ka sa PDE community — mga lessons, market outlook, EA updates, at kapwa traders na tutulong sa journey mo.",
+jl_name:"Pangalan",jph_name:"Juan D.",jl_contact:"Facebook / Email",jph_contact:"fb.com/juand o juan@email.com",
+jl_exp:"Trading Experience",je0:"Zero — bago pa lang ako",je1:"May alam na konti (below 1 year)",je2:"1–3 years",je3:"3+ years",
+jl_msg:"Mensahe (optional)",jph_msg:"Ano ang goal mo sa trading?",b_jsub:"Isumite — Sali Ako sa Empire 👑",j_or:"— o kaya, direkta na —",b_fb:"I-message Mo Ako sa Facebook",
+fo_about:"Ang libreng Taglish trading school ng Printing Dollars Empire. Tinuturuan ka naming i-manage ang sarili mong account — dahil ang tunay na hari, may hawak ng sariling korona.",
+fo_learn:"Matuto",fo_emp:"Empire",
+fl_school:"School of Kings",fl_gloss:"Taglish Glossary",fl_tools:"Calculators",fl_chart:"Live XAUUSD Chart",fl_cal:"Economic Calendar",fl_open:"Magbukas ng ACCM Account",
+fo_disc:"<strong>RISK DISCLAIMER:</strong> Ang pag-trade ng forex, gold (XAUUSD), at iba pang leveraged products ay may mataas na panganib at hindi angkop sa lahat. Posibleng mawala ang bahagi o kabuuan ng iyong kapital. Ang lahat ng nilalaman ng PDE Academy ay para sa edukasyon lamang at hindi financial advice. Ang nakaraang performance ay hindi garantiya ng kita sa hinaharap. Mag-trade lamang ng halagang kaya mong mawala, at ikaw ang may buong responsibilidad sa lahat ng desisyon mo sa sarili mong account.<br><br><strong>PARTNER DISCLOSURE:</strong> Ang PDE Academy ay independiyenteng education brand at Introducing Broker (IB) partner ng ACCM. Kapag nag-register ka gamit ang aming link, maaaring makatanggap kami ng rebate mula sa broker — walang dagdag na bayad sa'yo. Ang mga terms & conditions ng ACCM ang masusunod at maaaring magbago anumang oras.<br><br>© 2026 Printing Dollars Empire · PDE Academy. All rights reserved."
+},
+/* ---------------- ENGLISH ---------------- */
+en:{
+n_home:"Home",n_school:"School",n_tools:"Tools",n_chart:"Live Chart",n_cal:"Calendar",n_gloss:"Glossary",n_start:"Start Trading",n_join:"Join",
+h_kick:"<span class='dot'></span> Free Trading School",
+h_title:"From <span class='g'>Citizen</span>,<br>To <span class='gold'>King.</span>",
+h_lead:"The complete school of the <strong>Printing Dollars Empire</strong> for anyone who wants to learn to trade <strong>Gold (XAUUSD)</strong> and Forex — no gambling, no shortcuts. 8 ranks. 32 lessons. One throne.",
+h_cta1:"Enter the School  →",h_cta2:"Open an ACCM Account",
+h_s1:"Ranks",h_s2:"Lessons",h_s3:"Quizzes",h_s4:"Cost",
+h_ladder:"The Road to the Throne",
+w_eye:"Why PDE Academy",
+w_title:"We won't hand you a fish.<br>We'll teach you how to fish.",
+w_lead:"At PDE we never handle other people's money. The mission: teach you to manage your own account — you hold it, you control it, you are the king of your own capital.",
+c1t:"School of Kings",c1p:"A structured curriculum from the very basics (“What is forex?”) up to EAs and algo trading. A quiz at every rank makes sure you truly learned.",
+c2t:"Gold Calculators",c2p:"P/L, lot size, and point value calculators tuned specifically for XAUUSD. Know your risk before you enter a trade.",
+c3t:"Live XAUUSD Chart",c3p:"A real-time gold chart you can analyze while you study. Apply what you learn immediately.",
+c4t:"Economic Calendar",c4p:"NFP, CPI, FOMC — know when the market will explode so red-folder news never catches you off guard.",
+c5t:"Trading Glossary",c5p:"Every trading term explained in plain language. (Glossary entries are currently in Taglish.)",
+c6t:"King's Exam",c6p:"Finish all the ranks and face the final exam. Pass it — and begin your reign over your own trading empire.",
+sto_title:"The story behind the Empire",
+sto_lead:"Seven years in the game — scalping, day trading, swing trading. Blown accounts, repeated falls, and the most expensive lesson of all: <strong style='color:var(--lime)'>risk management is the true holy grail.</strong> Every lesson paid for in tears and drawdown is now given to you for free. I will become the King of Traders — and I'm taking you to the top with me.",
+sto_b1:"👑  Start Your Journey",
+sch_lead:"Eight ranks, thirty-two lessons, one throne. Follow the order — each rank is the foundation of the next. Tap a rank to begin.",
+sch_prog:"Overall Progress",sch_les:"lessons",sch_qok:"quiz ✓",
+tg_note:"<b>📖 Note:</b> The lessons themselves are written in Taglish (Filipino + English) — the native voice of the Empire. All tools, quizzes UI, and navigation are in your language.",
+ex_row:"KING'S EXAM — The Final Test",ex_best:"Best: {a}/{b}",ex_ready:"You're ready!",ex_lock:"Finish the 8 ranks first (or try it right away)",
+rk_of:"Rank {a} of 8",w_lesson:"Lesson",lsn_read:"Read →",lsn_of:"Lesson {a} of {b}",
+q_of:"{r} Quiz",q_need:"Required: {n}/{t} to pass",q_best:"Best: {s}/{t}",q_pass:" ✓ PASSED",
+b_prev:"← Previous",b_mark:"Mark as Done ✓",b_marked:"✓ Completed",b_next:"Next Lesson →",b_quiz:"Take the Quiz 📝",
+qz_lead:"You need {n} of {t} to pass. Answer honestly — there's no point cheating yourself.",
+b_check:"Check Answers",
+r_pass:"PASSED! One step closer to the throne. 👑",
+r_fail:"Not yet — review the lessons and try again. There is no king who never stumbled.",
+b_nextrank:"Next Rank: {r} →",b_exam:"Face the KING'S EXAM 👑",b_back:"Back to Lessons",
+exm_lead:"Ten questions drawn from all eight ranks. Required: 8/10. This is the door to the throne.",
+b_submit:"Submit Exam",exm_ph:"YOU ARE CROWNED. 👑",
+exm_pp:"You've finished the School of Kings. Next step: your own account, your own control, with the Empire behind you.",
+b_live:"Start the Live Journey →",b_join:"Join the Community",
+exm_fp:"Not enough — you need 8/10. Revisit your weak ranks and come back stronger. That's what a king does.",
+b_bsch:"Back to School",crumb_sch:"School",crumb_qz:"Quiz",
+t_eye:"Trading Tools",t_title:"Weapons of the King",
+t_lead:"Everything is calibrated for Gold (XAUUSD): 1 standard lot = 100 oz, so every $1.00 of price movement = $100 profit or loss per 1.00 lot.",
+t1h:"💰 Gold P/L Calculator",t1s:"How much did you make or lose on a XAUUSD trade?",
+l_dir:"Direction",o_buy:"BUY (Long)",o_sell:"SELL (Short)",l_entry:"Entry Price ($)",l_exit:"Exit Price ($)",l_lot:"Lot Size",b_pl:"Compute P/L",
+t2h:"🛡️ Lot Size / Risk Calculator",t2s:"What lot size fits your risk tolerance?",
+l_bal:"Account Balance ($)",l_risk:"Risk per Trade (%)",l_sl:"Stop Loss Distance ($ of price movement)",b_lot:"Compute Lot Size",
+t3h:"📐 Point Value Calculator",t3s:"How much is each move of gold worth at your lot size?",b_pv:"Compute Value",
+t4h:"👑 Rule of the Kingdom",t4s:"The law a King never breaks",
+t4p:"Before entering any trade, answer this: <strong style='color:var(--lime)'>“If I lose this one, am I okay?”</strong> If the answer is no — your lot size is too big. A living account always has a tomorrow. A dead account has no fight left. Protect your capital like a king protects his kingdom.",
+cr_fill:"⚠️ Please fill in all fields.",cr_lotph:"⚠️ Enter a lot size.",
+cr_move:"Move: {m} USD ({p} points)",w_profit:"Profit",w_loss:"Loss",
+cr_fees:"{k} on {l} lot · spread/commission/swap not yet included.",
+cr_budget:"Risk budget: ${a} ({r}% of ${b})",cr_below:"Below 0.01 lot",
+cr_below_n:"The SL distance is too large for your account and risk %. Find a setup with a closer logical SL — or skip the trade. Skipping is defense, not defeat.",
+cr_lots_n:"If the SL is hit (${s} move), the loss is ≈ ${x} — within your risk budget. Value per $1 move: ${v}.",
+cr_pv_h:"At {l} lot of XAUUSD:",cr_pv_b:"${v} per $1.00 move",
+cr_pv_n:"Per pip ($0.10): ${a} · per point ($0.01): ${b}",
+ch_lead:"This is the battlefield. Apply what you learned in School: market structure, support & resistance, EMA 50/200, and trend reading.",
+ch_note:"⏳ Loading live chart… If it doesn't appear, open the site in a browser (deployed on Netlify) so the TradingView widget can run.",
+ca_title:"Calendar of War",
+ca_lead:"Red-folder news = big moves. NFP, CPI, FOMC, rate decisions — these are the days that change gold's direction. Plan your week here.",
+ca_note:"⏳ Loading economic calendar… If it doesn't appear, open the site in a browser (deployed on Netlify) so the TradingView widget can run.",
+ca_warn:"<b>General's Warning:</b> 15 minutes before high-impact news — spreads widen, orders slip, and a single candle can kill an entire grid. If you run an EA, know how it reacts to news before leaving it alone.",
+g_title:"Trader's Dictionary",
+g_lead:"Every term you'll hear in the trading world — explained so any beginner can understand. (Entries are currently written in Taglish.)",
+g_ph:"🔍 Search a term… (e.g. leverage, drawdown, pip)",
+g_none:"Nothing found for “{q}” — try another word.",
+b_accm:"Open an ACCM Account →",
+sta_eye:"Begin the Battle",sta_title:"4 Steps to Start Trading",
+sta_lead:"When you're ready — School finished, risk rules understood — this is the road to your own live account. You hold it, you control it. We guide you.",
+s1h:"Register with ACCM",s1p:"Click the button below to create an ACCM account through the official PDE partner link — this is how you join the Empire. Use your real name — it must match your ID for withdrawals.",
+s2h:"Verify Your Account (KYC)",s2p:"Upload a valid ID and proof of address. Approval usually takes a few hours to 1 day. No verified account = no withdrawal, so do this first.",
+s3h:"Fund Only What You Can Afford to Lose",s3p:"Start with an amount that won't hurt if it's gone — that's your tuition fee in the real market. The first mission is not to get rich fast; the first mission is to <strong style='color:var(--lime)'>survive and learn.</strong>",
+s4h:"Set Up MT5 & Join the PDE Community",s4p:"Download MetaTrader 5 and log in to your ACCM account. Then join the community for setups, EA guidance, and support from fellow warriors of the Empire.",
+why_t:"Why ACCM is the Empire's Broker",
+why_l:"“Bridge The Difference” — the broker PDE chose for the community. Real facts, no hype:",
+f1b:"🏛️ Long in the Game",f1p:"Established in <strong>2007</strong> — over 19 years in the CFD industry, not a pop-up broker.",
+f2b:"📜 Regulated",f2p:"ACCM is licensed across multiple jurisdictions — <strong>ASIC</strong> in Australia, <strong>FSCA</strong> in South Africa, <strong>VFSC</strong> in Vanuatu, and <strong>FSA</strong> in Seychelles.",
+f3b:"🔒 Segregated Funds",f3p:"Client money is kept <strong>separate</strong> from the company's operating funds — the foundation of proper broker practice.",
+f4b:"📊 MT4 / MT5",f4p:"Full support for <strong>MetaTrader 4 and 5</strong> — the platforms we use in the Empire's lessons and EAs.",
+f5b:"🥇 Gold and More",f5p:"Forex majors/minors, <strong>Gold (XAUUSD)</strong> and Silver, Oil, Indices, and Shares CFDs — all in one account.",
+tip_e:"<b>Empire Reminder:</b> We never hold or manage other people's money. Your own account, your own money, your own control — we provide education and guidance. That is the right path.",
+j_title:"Join the Empire",
+j_lead:"Leave your details and we'll contact you to bring you into the PDE community — lessons, market outlooks, EA updates, and fellow traders to help your journey.",
+jl_name:"Name",jph_name:"John D.",jl_contact:"Facebook / Email",jph_contact:"fb.com/johnd or john@email.com",
+jl_exp:"Trading Experience",je0:"Zero — I'm brand new",je1:"I know a little (below 1 year)",je2:"1–3 years",je3:"3+ years",
+jl_msg:"Message (optional)",jph_msg:"What is your trading goal?",b_jsub:"Submit — Count Me In 👑",j_or:"— or reach out directly —",b_fb:"Message Me on Facebook",
+fo_about:"The free trading school of the Printing Dollars Empire. We teach you to manage your own account — because a true king holds his own crown.",
+fo_learn:"Learn",fo_emp:"Empire",
+fl_school:"School of Kings",fl_gloss:"Glossary",fl_tools:"Calculators",fl_chart:"Live XAUUSD Chart",fl_cal:"Economic Calendar",fl_open:"Open an ACCM Account",
+fo_disc:"<strong>RISK DISCLAIMER:</strong> Trading forex, gold (XAUUSD), and other leveraged products carries a high level of risk and is not suitable for everyone. You may lose part or all of your capital. All PDE Academy content is for education only and is not financial advice. Past performance does not guarantee future results. Trade only what you can afford to lose; you bear full responsibility for every decision in your own account.<br><br><strong>PARTNER DISCLOSURE:</strong> PDE Academy is an independent education brand and an Introducing Broker (IB) partner of ACCM. If you register through our link we may receive a rebate from the broker — at no extra cost to you. ACCM's terms & conditions apply and may change at any time.<br><br>© 2026 Printing Dollars Empire · PDE Academy. All rights reserved."
+},
+/* ---------------- 中文 (简体) ---------------- */
+zh:{
+n_home:"首页",n_school:"学院",n_tools:"工具",n_chart:"实时图表",n_cal:"财经日历",n_gloss:"术语表",n_start:"开始交易",n_join:"加入",
+h_kick:"<span class='dot'></span> 免费交易学院",
+h_title:"从<span class='g'>平民</span>，<br>成为<span class='gold'>国王。</span>",
+h_lead:"这是 <strong>Printing Dollars Empire</strong> 的完整学院，教你交易<strong>黄金 (XAUUSD)</strong> 与外汇——不靠运气，没有捷径。8 个等级，32 节课程，一个王座。",
+h_cta1:"进入学院  →",h_cta2:"开设 ACCM 账户",
+h_s1:"等级",h_s2:"课程",h_s3:"测验",h_s4:"费用",
+h_ladder:"通往王座之路",
+w_eye:"为什么选择 PDE Academy",
+w_title:"我们不给你鱼，<br>我们教你捕鱼。",
+w_lead:"在 PDE，我们从不代管他人资金。使命是：教你管理自己的账户——你持有它，你掌控它，你是自己资本的国王。",
+c1t:"国王学院",c1p:"从最基础（“什么是外汇？”）到 EA 与算法交易的结构化课程。每个等级都有测验，确保你真正学会。",
+c2t:"黄金计算器",c2p:"专为 XAUUSD 调校的盈亏、手数与点值计算器。入场前先算清风险。",
+c3t:"XAUUSD 实时图表",c3p:"边学边分析的实时黄金图表。学到的知识立即上手应用。",
+c4t:"财经日历",c4p:"NFP、CPI、FOMC——了解市场何时爆发，别被红色重磅新闻打个措手不及。",
+c5t:"交易术语表",c5p:"每个交易术语都用通俗语言解释。（目前词条以 Taglish 编写。）",
+c6t:"国王考试",c6p:"完成所有等级并迎接终极考试。通过它——开始统治你自己的交易帝国。",
+sto_title:"帝国背后的故事",
+sto_lead:"七年征战——剥头皮、日内、波段。经历过爆仓、一次次跌倒，学到最昂贵的一课：<strong style='color:var(--lime)'>风险管理才是真正的圣杯。</strong>那些用泪水与回撤换来的教训，现在免费传授给你。我将成为交易者之王——并带你们一起登顶。",
+sto_b1:"👑  开启你的旅程",
+sch_lead:"八个等级，三十二节课程，一个王座。按顺序学习——每个等级都是下一个的基础。点击等级即可开始。",
+sch_prog:"总体进度",sch_les:"节课程",sch_qok:"测验 ✓",
+tg_note:"<b>📖 说明：</b>课程正文以 Taglish（菲律宾语+英语）编写——这是帝国的母语。所有工具、测验界面与导航均已翻译为您的语言。",
+ex_row:"国王考试 — 终极试炼",ex_best:"最佳：{a}/{b}",ex_ready:"你准备好了！",ex_lock:"请先完成 8 个等级（也可立即挑战）",
+rk_of:"第 {a} 级 / 共 8 级",w_lesson:"课程",lsn_read:"阅读 →",lsn_of:"第 {a} 课 / 共 {b} 课",
+q_of:"{r} 测验",q_need:"及格线：{n}/{t}",q_best:"最佳：{s}/{t}",q_pass:" ✓ 已通过",
+b_prev:"← 上一课",b_mark:"标记完成 ✓",b_marked:"✓ 已完成",b_next:"下一课 →",b_quiz:"开始测验 📝",
+qz_lead:"需答对 {n}/{t} 才能通过。请诚实作答——欺骗自己毫无意义。",
+b_check:"提交答案",
+r_pass:"通过！离王座又近一步。👑",
+r_fail:"尚未通过——回顾课程后再试。没有从未跌倒的国王。",
+b_nextrank:"下一等级：{r} →",b_exam:"迎接国王考试 👑",b_back:"返回课程",
+exm_lead:"十道题目，涵盖全部八个等级。及格线：8/10。这是通往王座的大门。",
+b_submit:"提交考试",exm_ph:"加冕成功。👑",
+exm_pp:"你已完成国王学院。下一步：属于你的账户、由你掌控，帝国是你的后盾。",
+b_live:"开启实盘之旅 →",b_join:"加入社区",
+exm_fp:"还差一点——需要 8/10。回顾薄弱的等级，更强地归来。这才是国王的作风。",
+b_bsch:"返回学院",crumb_sch:"学院",crumb_qz:"测验",
+t_eye:"交易工具",t_title:"国王的武器",
+t_lead:"全部针对黄金 (XAUUSD) 校准：1 标准手 = 100 盎司，价格每波动 $1.00，每 1.00 手即 $100 盈亏。",
+t1h:"💰 黄金盈亏计算器",t1s:"这笔 XAUUSD 交易赚了或亏了多少？",
+l_dir:"方向",o_buy:"买入 (做多)",o_sell:"卖出 (做空)",l_entry:"入场价 ($)",l_exit:"离场价 ($)",l_lot:"手数",b_pl:"计算盈亏",
+t2h:"🛡️ 手数 / 风险计算器",t2s:"哪个手数符合你的风险承受力？",
+l_bal:"账户余额 ($)",l_risk:"单笔风险 (%)",l_sl:"止损距离（价格波动 $）",b_lot:"计算手数",
+t3h:"📐 点值计算器",t3s:"按你的手数，黄金每次波动值多少钱？",b_pv:"计算价值",
+t4h:"👑 王国法则",t4s:"国王绝不违背的法律",
+t4p:"进入任何交易前先回答：<strong style='color:var(--lime)'>“如果这单亏了，我还好吗？”</strong>如果答案是否——你的手数太大了。活着的账户永远有明天，死去的账户再无战力。像国王守护王国一样守护你的资本。",
+cr_fill:"⚠️ 请填写所有字段。",cr_lotph:"⚠️ 请输入手数。",
+cr_move:"波动：{m} USD（{p} 点）",w_profit:"盈利",w_loss:"亏损",
+cr_fees:"{l} 手{k} · 尚未计入点差/佣金/隔夜费。",
+cr_budget:"风险预算：${a}（${b} 的 {r}%）",cr_below:"低于 0.01 手",
+cr_below_n:"止损距离相对账户与风险 % 过大。寻找止损更近的机会——或放弃这单。放弃是防守，不是失败。",
+cr_lots_n:"若止损被触发（波动 ${s}），亏损 ≈ ${x}——在风险预算内。每 $1 波动价值：${v}。",
+cr_pv_h:"XAUUSD {l} 手：",cr_pv_b:"每 $1.00 波动 = ${v}",
+cr_pv_n:"每 pip ($0.10)：${a} · 每点 ($0.01)：${b}",
+ch_lead:"这里是战场。运用学院所学：市场结构、支撑阻力、EMA 50/200 与趋势判读。",
+ch_note:"⏳ 正在加载实时图表… 若未显示，请在浏览器打开已部署（Netlify）的站点以运行 TradingView 组件。",
+ca_title:"战争日历",
+ca_lead:"红色重磅新闻 = 大幅波动。NFP、CPI、FOMC、利率决议——这些日子决定黄金的走向。在此规划你的一周。",
+ca_note:"⏳ 正在加载财经日历… 若未显示，请在浏览器打开已部署（Netlify）的站点以运行 TradingView 组件。",
+ca_warn:"<b>将军的警告：</b>重磅新闻前 15 分钟——点差扩大、订单滑点，一根 K 线足以摧毁整个网格。若你运行 EA，先弄清它对新闻的反应，再让它独自运行。",
+g_title:"交易者词典",
+g_lead:"交易世界里你会听到的所有术语——用初学者也能懂的方式解释。（词条目前以 Taglish 编写。）",
+g_ph:"🔍 搜索术语…（如 leverage、drawdown、pip）",
+g_none:"未找到“{q}”——试试其他词。",
+b_accm:"开设 ACCM 账户 →",
+sta_eye:"开启战斗",sta_title:"4 步开始交易",
+sta_lead:"当你准备好——学院已毕业、风险规则已掌握——这是通往你自己实盘账户的路。你持有、你掌控，我们引导。",
+s1h:"注册 ACCM",s1p:"点击下方按钮，通过 PDE 官方合作链接创建 ACCM 账户——由此加入帝国。请使用真实姓名——出金时须与证件一致。",
+s2h:"账户认证 (KYC)",s2p:"上传有效证件与地址证明。通常几小时至 1 天内通过。未认证 = 无法出金，请优先完成。",
+s3h:"只入金你输得起的钱",s3p:"从亏了也不心疼的金额开始——这是你在真实市场的学费。首要任务不是快速致富，而是<strong style='color:var(--lime)'>活下来并学习。</strong>",
+s4h:"安装 MT5 并加入 PDE 社区",s4p:"下载 MetaTrader 5 并登录 ACCM 账户。然后加入社区，获取交易机会、EA 指导与帝国战友的支持。",
+why_t:"为什么 ACCM 是帝国的券商？",
+why_l:"“Bridge The Difference”——PDE 为社区选择的券商。只讲事实，不吹嘘：",
+f1b:"🏛️ 深耕多年",f1p:"成立于 <strong>2007</strong> 年——CFD 行业逾 19 年，不是新冒出来的平台。",
+f2b:"📜 受监管",f2p:"ACCM 在多个司法管辖区持有牌照——澳大利亚 <strong>ASIC</strong>、南非 <strong>FSCA</strong>、瓦努阿图 <strong>VFSC</strong>，以及塞舌尔 <strong>FSA</strong>。",
+f3b:"🔒 资金隔离",f3p:"客户资金与公司运营资金<strong>分开</strong>存放——正规券商的根基。",
+f4b:"📊 MT4 / MT5",f4p:"完整支持 <strong>MetaTrader 4 与 5</strong>——帝国课程与 EA 所用的平台。",
+f5b:"🥇 黄金及更多",f5p:"外汇主流/次要货币对、<strong>黄金 (XAUUSD)</strong> 与白银、原油、指数、股票 CFD——一个账户全覆盖。",
+tip_e:"<b>帝国提醒：</b>我们从不代持或代管他人资金。你自己的账户、你自己的钱、你自己掌控——我们提供教育与指引。这才是正道。",
+j_title:"加入帝国",
+j_lead:"留下资料，我们会联系你加入 PDE 社区——课程、市场展望、EA 更新，以及一路同行的交易伙伴。",
+jl_name:"姓名",jph_name:"张伟",jl_contact:"Facebook / 邮箱",jph_contact:"fb.com/zhangwei 或 wei@email.com",
+jl_exp:"交易经验",je0:"零基础——完全新手",je1:"略懂一点（不足 1 年）",je2:"1–3 年",je3:"3 年以上",
+jl_msg:"留言（可选）",jph_msg:"你的交易目标是什么？",b_jsub:"提交——算我一个 👑",j_or:"— 或直接联系 —",b_fb:"在 Facebook 上私信我",
+fo_about:"Printing Dollars Empire 的免费交易学院。我们教你管理自己的账户——因为真正的国王，亲手握着自己的王冠。",
+fo_learn:"学习",fo_emp:"帝国",
+fl_school:"国王学院",fl_gloss:"术语表",fl_tools:"计算器",fl_chart:"XAUUSD 实时图表",fl_cal:"财经日历",fl_open:"开设 ACCM 账户",
+fo_disc:"<strong>风险声明：</strong>交易外汇、黄金 (XAUUSD) 及其他杠杆产品风险极高，并非人人适合。你可能损失部分或全部资金。PDE Academy 的全部内容仅供教育，不构成投资建议。过往表现不代表未来收益。只投入你输得起的金额，你须对自己账户中的每个决定负全部责任。<br><br><strong>合作披露：</strong>PDE Academy 是独立教育品牌，也是 ACCM 的介绍经纪 (IB) 合作伙伴。通过我们的链接注册，我们可能从券商获得返佣——不会增加你的任何成本。以 ACCM 条款为准，且可能随时变动。<br><br>© 2026 Printing Dollars Empire · PDE Academy. 版权所有。"
+},
+/* ---------------- 日本語 ---------------- */
+ja:{
+n_home:"ホーム",n_school:"スクール",n_tools:"ツール",n_chart:"ライブチャート",n_cal:"経済カレンダー",n_gloss:"用語集",n_start:"取引を始める",n_join:"参加",
+h_kick:"<span class='dot'></span> 無料トレーディングスクール",
+h_title:"<span class='g'>庶民</span>から、<br><span class='gold'>王</span>へ。",
+h_lead:"<strong>Printing Dollars Empire</strong> の完全スクール。<strong>ゴールド (XAUUSD)</strong> と FX の取引を、運任せなし・近道なしで学びます。8 ランク、32 レッスン、玉座はひとつ。",
+h_cta1:"スクールへ入る  →",h_cta2:"ACCM口座を開設",
+h_s1:"ランク",h_s2:"レッスン",h_s3:"クイズ",h_s4:"料金",
+h_ladder:"玉座への道",
+w_eye:"PDE Academy を選ぶ理由",
+w_title:"魚は与えません。<br>釣り方を教えます。",
+w_lead:"PDE は他人の資金を預かりません。ミッションは、あなた自身の口座を自分で運用できるようにすること——保有するのも、コントロールするのもあなた。あなたこそ自分の資本の王です。",
+c1t:"王のスクール",c1p:"「FXとは？」という基礎から EA・アルゴ取引まで体系化されたカリキュラム。各ランクにクイズがあり、確実に身につきます。",
+c2t:"ゴールド計算機",c2p:"XAUUSD 専用に調整された損益・ロット・ポイント価値計算機。エントリー前にリスクを把握。",
+c3t:"XAUUSD ライブチャート",c3p:"学びながら分析できるリアルタイムのゴールドチャート。学んだことをすぐ実践。",
+c4t:"経済カレンダー",c4p:"NFP・CPI・FOMC——市場が動く瞬間を把握し、重要指標に不意打ちされないように。",
+c5t:"トレード用語集",c5p:"トレード用語をわかりやすく解説。（現在、用語の解説は Taglish で書かれています。）",
+c6t:"王の試験",c6p:"全ランクを修了し、最終試験へ。合格すれば——自分だけのトレーディング帝国の統治が始まります。",
+sto_title:"帝国の裏にある物語",
+sto_lead:"この世界で7年——スキャルピング、デイトレ、スイング。口座を吹き飛ばし、何度も転び、最も高くついた教訓を学びました：<strong style='color:var(--lime)'>リスク管理こそ真の聖杯。</strong>涙とドローダウンで支払った教訓を、今は無料で伝えます。I will become the King of Traders——あなたも頂へ連れて行きます。",
+sto_b1:"👑  旅を始める",
+sch_lead:"8つのランク、32のレッスン、ひとつの玉座。順番どおりに——各ランクは次の土台です。ランクをタップして開始。",
+sch_prog:"全体の進捗",sch_les:"レッスン",sch_qok:"クイズ ✓",
+tg_note:"<b>📖 ご案内：</b>レッスン本文は帝国の母語である Taglish（フィリピン語＋英語）で書かれています。ツール、クイズUI、ナビゲーションはすべてあなたの言語に対応しています。",
+ex_row:"王の試験 — 最後の試練",ex_best:"ベスト：{a}/{b}",ex_ready:"準備完了！",ex_lock:"まず8ランクを修了（すぐ挑戦も可）",
+rk_of:"ランク {a} / 8",w_lesson:"レッスン",lsn_read:"読む →",lsn_of:"レッスン {a} / {b}",
+q_of:"{r} クイズ",q_need:"合格ライン：{n}/{t}",q_best:"ベスト：{s}/{t}",q_pass:" ✓ 合格",
+b_prev:"← 前へ",b_mark:"完了にする ✓",b_marked:"✓ 完了済み",b_next:"次のレッスン →",b_quiz:"クイズを受ける 📝",
+qz_lead:"合格には {t} 問中 {n} 問正解が必要。正直に——自分を欺いても意味がありません。",
+b_check:"答え合わせ",
+r_pass:"合格！玉座へまた一歩。👑",
+r_fail:"まだ合格ならず——レッスンを見直して再挑戦を。転ばなかった王はいません。",
+b_nextrank:"次のランク：{r} →",b_exam:"王の試験に挑む 👑",b_back:"レッスンに戻る",
+exm_lead:"全8ランクから10問。合格ライン：8/10。これが玉座への扉です。",
+b_submit:"試験を提出",exm_ph:"戴冠、おめでとう。👑",
+exm_pp:"王のスクールを修了しました。次の一歩は、自分の口座を自分でコントロールすること——帝国があなたの背中を支えます。",
+b_live:"ライブの旅を始める →",b_join:"コミュニティに参加",
+exm_fp:"あと少し——8/10 が必要です。弱いランクを復習し、より強くなって戻ってきてください。それが王の流儀。",
+b_bsch:"スクールに戻る",crumb_sch:"スクール",crumb_qz:"クイズ",
+t_eye:"トレーディングツール",t_title:"王の武器",
+t_lead:"すべてゴールド (XAUUSD) 用に調整：1標準ロット＝100オンス。価格が $1.00 動くごとに 1.00 ロットあたり $100 の損益。",
+t1h:"💰 ゴールド損益計算機",t1s:"その XAUUSD トレード、いくら勝った？負けた？",
+l_dir:"方向",o_buy:"買い (ロング)",o_sell:"売り (ショート)",l_entry:"エントリー価格 ($)",l_exit:"決済価格 ($)",l_lot:"ロット数",b_pl:"損益を計算",
+t2h:"🛡️ ロット / リスク計算機",t2s:"あなたのリスク許容度に合うロットは？",
+l_bal:"口座残高 ($)",l_risk:"1トレードのリスク (%)",l_sl:"ストップ距離（価格変動 $）",b_lot:"ロットを計算",
+t3h:"📐 ポイント価値計算機",t3s:"あなたのロットでゴールドの1動きはいくら？",b_pv:"価値を計算",
+t4h:"👑 王国の掟",t4s:"王が決して破らない法",
+t4p:"どんなトレードでも入る前に自問を：<strong style='color:var(--lime)'>「これで負けても大丈夫か？」</strong>答えがノーなら——ロットが大きすぎます。生きている口座には必ず明日がある。死んだ口座に戦いはない。王が王国を守るように、資本を守りなさい。",
+cr_fill:"⚠️ すべての項目を入力してください。",cr_lotph:"⚠️ ロット数を入力してください。",
+cr_move:"変動：{m} USD（{p} ポイント）",w_profit:"利益",w_loss:"損失",
+cr_fees:"{l} ロットで{k} · スプレッド/手数料/スワップは未計上。",
+cr_budget:"リスク予算：${a}（${b} の {r}%）",cr_below:"0.01 ロット未満",
+cr_below_n:"口座とリスク％に対してSLが遠すぎます。より近い論理的SLのセットアップを探すか——見送りを。見送りは防御であり、敗北ではありません。",
+cr_lots_n:"SLに達した場合（${s} の変動）、損失 ≈ ${x}——リスク予算内です。$1変動あたりの価値：${v}。",
+cr_pv_h:"XAUUSD {l} ロットの場合：",cr_pv_b:"$1.00 の変動ごとに ${v}",
+cr_pv_n:"1 pip ($0.10)：${a} · 1ポイント ($0.01)：${b}",
+ch_lead:"ここが戦場。スクールで学んだこと——市場構造、サポレジ、EMA 50/200、トレンド判断——をここで実践。",
+ch_note:"⏳ ライブチャートを読み込み中… 表示されない場合は、Netlify にデプロイしたサイトをブラウザで開くと TradingView ウィジェットが動作します。",
+ca_title:"戦の暦",
+ca_lead:"重要指標＝大変動。NFP・CPI・FOMC・金利発表——ゴールドの流れを変える日々。ここで1週間を計画。",
+ca_note:"⏳ 経済カレンダーを読み込み中… 表示されない場合は、Netlify にデプロイしたサイトをブラウザで開くと TradingView ウィジェットが動作します。",
+ca_warn:"<b>将軍の警告：</b>重要指標の15分前——スプレッドは拡大し、注文は滑り、たった1本のローソクがグリッド全体を破壊し得ます。EAを稼働中なら、指標時の挙動を把握してから任せること。",
+g_title:"トレーダー辞典",
+g_lead:"トレードの世界で耳にするあらゆる用語——初心者にもわかるように解説。（解説文は現在 Taglish です。）",
+g_ph:"🔍 用語を検索…（例：leverage、drawdown、pip）",
+g_none:"「{q}」は見つかりません——別の語で試してください。",
+b_accm:"ACCM口座を開設 →",
+sta_eye:"戦いを始めよ",sta_title:"取引開始までの4ステップ",
+sta_lead:"準備ができたら——スクールを終え、リスク規律を身につけたら——これが自分のライブ口座への道。保有もコントロールもあなた。我々は導きます。",
+s1h:"ACCMに登録",s1p:"下のボタンから PDE 公式パートナーリンク経由で ACCM 口座を作成——これで帝国の一員に。本名で登録を——出金時に身分証と一致する必要があります。",
+s2h:"本人確認 (KYC)",s2p:"有効な身分証と住所証明をアップロード。承認は通常数時間〜1日。未認証＝出金不可のため、最優先で。",
+s3h:"失っても良い額だけ入金",s3p:"失っても痛くない金額から——それが実戦市場の授業料。最初の使命は速く稼ぐことではなく、<strong style='color:var(--lime)'>生き残って学ぶこと。</strong>",
+s4h:"MT5を設定し PDE コミュニティへ",s4p:"MetaTrader 5 をダウンロードし ACCM 口座にログイン。そしてコミュニティに参加し、セットアップ・EAガイダンス・帝国の仲間の支援を。",
+why_t:"なぜ ACCM が帝国のブローカーなのか",
+why_l:"“Bridge The Difference”——PDE がコミュニティのために選んだブローカー。誇張なしの事実：",
+f1b:"🏛️ 長い実績",f1p:"<strong>2007</strong>年設立——CFD業界で19年超。ぽっと出のブローカーではありません。",
+f2b:"📜 規制下",f2p:"ACCM は複数の国・地域で認可を取得——オーストラリアの<strong>ASIC</strong>、南アフリカの<strong>FSCA</strong>、バヌアツの<strong>VFSC</strong>、セーシェルの<strong>FSA</strong>。",
+f3b:"🔒 分別管理",f3p:"顧客資金は会社の運転資金と<strong>分別</strong>保管——正しいブローカー実務の土台。",
+f4b:"📊 MT4 / MT5",f4p:"<strong>MetaTrader 4・5</strong> を完全サポート——帝国のレッスンと EA が使うプラットフォーム。",
+f5b:"🥇 ゴールドほか多数",f5p:"FX主要/マイナー通貨、<strong>ゴールド (XAUUSD)</strong>・シルバー、原油、株価指数、株式CFD——ひとつの口座で。",
+tip_e:"<b>帝国からの注意：</b>私たちは他人の資金を預かりも運用もしません。あなたの口座、あなたの資金、あなたのコントロール——私たちが提供するのは教育と導きです。それが正しい道。",
+j_title:"帝国に参加",
+j_lead:"連絡先を残してください。PDE コミュニティへご案内します——レッスン、相場観、EAアップデート、そして旅を支える仲間たち。",
+jl_name:"お名前",jph_name:"山田 太郎",jl_contact:"Facebook / メール",jph_contact:"fb.com/taro または taro@email.com",
+jl_exp:"トレード経験",je0:"ゼロ——完全な初心者",je1:"少しわかる（1年未満）",je2:"1〜3年",je3:"3年以上",
+jl_msg:"メッセージ（任意）",jph_msg:"あなたのトレードの目標は？",b_jsub:"送信——参加します 👑",j_or:"— または直接どうぞ —",b_fb:"Facebookでメッセージを送る",
+fo_about:"Printing Dollars Empire の無料トレーディングスクール。自分の口座は自分で運用できるように——真の王は、自らの王冠を自らの手に。",
+fo_learn:"学ぶ",fo_emp:"帝国",
+fl_school:"王のスクール",fl_gloss:"用語集",fl_tools:"計算機",fl_chart:"XAUUSD ライブチャート",fl_cal:"経済カレンダー",fl_open:"ACCM口座を開設",
+fo_disc:"<strong>リスク開示：</strong>FX、ゴールド (XAUUSD) 等のレバレッジ商品の取引は高リスクであり、すべての人に適するものではありません。資金の一部または全部を失う可能性があります。PDE Academy の内容はすべて教育目的であり、投資助言ではありません。過去の実績は将来の成果を保証しません。失っても良い資金のみで取引し、ご自身の口座での判断はすべて自己責任です。<br><br><strong>パートナー開示：</strong>PDE Academy は独立した教育ブランドであり、ACCM の紹介ブローカー (IB) パートナーです。当リンク経由の登録により、当方がブローカーからリベートを受け取る場合があります——お客様の追加負担はありません。ACCM の規約が適用され、随時変更される場合があります。<br><br>© 2026 Printing Dollars Empire · PDE Academy. All rights reserved."
+},
+/* ---------------- ITALIANO ---------------- */
+it:{
+n_home:"Home",n_school:"Scuola",n_tools:"Strumenti",n_chart:"Grafico Live",n_cal:"Calendario",n_gloss:"Glossario",n_start:"Inizia a Tradare",n_join:"Unisciti",
+h_kick:"<span class='dot'></span> Scuola di Trading Gratuita",
+h_title:"Da <span class='g'>Cittadino</span>,<br>a <span class='gold'>Re.</span>",
+h_lead:"La scuola completa del <strong>Printing Dollars Empire</strong> per chi vuole imparare a tradare <strong>Oro (XAUUSD)</strong> e Forex — niente azzardo, niente scorciatoie. 8 gradi. 32 lezioni. Un trono.",
+h_cta1:"Entra nella Scuola  →",h_cta2:"Apri un Conto ACCM",
+h_s1:"Gradi",h_s2:"Lezioni",h_s3:"Quiz",h_s4:"Costo",
+h_ladder:"La Strada verso il Trono",
+w_eye:"Perché PDE Academy",
+w_title:"Non ti regaliamo un pesce.<br>Ti insegniamo a pescare.",
+w_lead:"In PDE non gestiamo mai il denaro altrui. La missione: insegnarti a gestire il tuo conto — lo possiedi tu, lo controlli tu, sei tu il re del tuo capitale.",
+c1t:"Scuola dei Re",c1p:"Un percorso strutturato dalle basi (“Cos'è il forex?”) fino agli EA e al trading algoritmico. Un quiz per ogni grado per essere certo di aver imparato davvero.",
+c2t:"Calcolatori per l'Oro",c2p:"Calcolatori di P/L, lottaggio e valore del punto tarati per XAUUSD. Conosci il rischio prima di entrare a mercato.",
+c3t:"Grafico XAUUSD Live",c3p:"Un grafico dell'oro in tempo reale da analizzare mentre studi. Applichi subito ciò che impari.",
+c4t:"Calendario Economico",c4p:"NFP, CPI, FOMC — sappi quando il mercato esploderà, così le news ad alto impatto non ti coglieranno di sorpresa.",
+c5t:"Glossario di Trading",c5p:"Ogni termine spiegato in linguaggio semplice. (Le voci sono attualmente in Taglish.)",
+c6t:"Esame del Re",c6p:"Completa tutti i gradi e affronta l'esame finale. Superalo — e inizia il tuo regno sul tuo impero di trading.",
+sto_title:"La storia dietro l'Impero",
+sto_lead:"Sette anni nel gioco — scalping, day trading, swing trading. Conti bruciati, cadute ripetute, e la lezione più costosa di tutte: <strong style='color:var(--lime)'>il risk management è il vero santo graal.</strong> Ogni lezione pagata con lacrime e drawdown ora ti viene donata gratis. I will become the King of Traders — e vi porterò in cima con me.",
+sto_b1:"👑  Inizia il Tuo Viaggio",
+sch_lead:"Otto gradi, trentadue lezioni, un trono. Segui l'ordine — ogni grado è la base del successivo. Tocca un grado per iniziare.",
+sch_prog:"Progresso Totale",sch_les:"lezioni",sch_qok:"quiz ✓",
+tg_note:"<b>📖 Nota:</b> Le lezioni sono scritte in Taglish (filippino + inglese) — la lingua madre dell'Impero. Strumenti, quiz e navigazione sono nella tua lingua.",
+ex_row:"ESAME DEL RE — La Prova Finale",ex_best:"Migliore: {a}/{b}",ex_ready:"Sei pronto!",ex_lock:"Completa prima gli 8 gradi (o provalo subito)",
+rk_of:"Grado {a} di 8",w_lesson:"Lezione",lsn_read:"Leggi →",lsn_of:"Lezione {a} di {b}",
+q_of:"Quiz {r}",q_need:"Richiesto: {n}/{t} per passare",q_best:"Migliore: {s}/{t}",q_pass:" ✓ SUPERATO",
+b_prev:"← Precedente",b_mark:"Segna come Fatta ✓",b_marked:"✓ Completata",b_next:"Prossima Lezione →",b_quiz:"Fai il Quiz 📝",
+qz_lead:"Servono {n} su {t} per passare. Rispondi con onestà — ingannare sé stessi non serve a nulla.",
+b_check:"Verifica le Risposte",
+r_pass:"SUPERATO! Un passo più vicino al trono. 👑",
+r_fail:"Non ancora — rivedi le lezioni e riprova. Non esiste re che non sia mai caduto.",
+b_nextrank:"Prossimo Grado: {r} →",b_exam:"Affronta l'ESAME DEL RE 👑",b_back:"Torna alle Lezioni",
+exm_lead:"Dieci domande da tutti gli otto gradi. Richiesto: 8/10. Questa è la porta del trono.",
+b_submit:"Invia l'Esame",exm_ph:"SEI INCORONATO. 👑",
+exm_pp:"Hai completato la Scuola dei Re. Prossimo passo: il tuo conto, il tuo controllo, con l'Impero alle spalle.",
+b_live:"Inizia il Viaggio Live →",b_join:"Unisciti alla Community",
+exm_fp:"Non basta — servono 8/10. Rivedi i gradi deboli e torna più forte. Così fa un re.",
+b_bsch:"Torna alla Scuola",crumb_sch:"Scuola",crumb_qz:"Quiz",
+t_eye:"Strumenti di Trading",t_title:"Le Armi del Re",
+t_lead:"Tutto calibrato per l'Oro (XAUUSD): 1 lotto standard = 100 oz, quindi ogni $1,00 di movimento = $100 di profitto o perdita per 1,00 lotto.",
+t1h:"💰 Calcolatore P/L Oro",t1s:"Quanto hai guadagnato o perso su un trade XAUUSD?",
+l_dir:"Direzione",o_buy:"BUY (Long)",o_sell:"SELL (Short)",l_entry:"Prezzo di Entrata ($)",l_exit:"Prezzo di Uscita ($)",l_lot:"Lottaggio",b_pl:"Calcola P/L",
+t2h:"🛡️ Calcolatore Lotto / Rischio",t2s:"Quale lottaggio è giusto per la tua tolleranza al rischio?",
+l_bal:"Saldo del Conto ($)",l_risk:"Rischio per Trade (%)",l_sl:"Distanza Stop Loss ($ di movimento)",b_lot:"Calcola il Lotto",
+t3h:"📐 Calcolatore Valore Punto",t3s:"Quanto vale ogni movimento dell'oro col tuo lottaggio?",b_pv:"Calcola il Valore",
+t4h:"👑 Legge del Regno",t4s:"La legge che un Re non infrange mai",
+t4p:"Prima di entrare in qualsiasi trade, rispondi: <strong style='color:var(--lime)'>“Se perdo questo, sto bene?”</strong> Se la risposta è no — il tuo lotto è troppo grande. Un conto vivo ha sempre un domani. Un conto morto non ha più battaglie. Proteggi il capitale come un re protegge il suo regno.",
+cr_fill:"⚠️ Compila tutti i campi.",cr_lotph:"⚠️ Inserisci un lottaggio.",
+cr_move:"Movimento: {m} USD ({p} punti)",w_profit:"Profitto",w_loss:"Perdita",
+cr_fees:"{k} su {l} lotti · spread/commissioni/swap non ancora inclusi.",
+cr_budget:"Budget di rischio: ${a} ({r}% di ${b})",cr_below:"Sotto 0.01 lotti",
+cr_below_n:"La distanza dello SL è troppo grande per conto e rischio %. Cerca un setup con SL logico più vicino — o salta il trade. Saltare è difesa, non sconfitta.",
+cr_lots_n:"Se lo SL viene colpito (movimento di ${s}), la perdita è ≈ ${x} — dentro il tuo budget. Valore per $1 di movimento: ${v}.",
+cr_pv_h:"Con {l} lotti di XAUUSD:",cr_pv_b:"${v} per ogni $1,00 di movimento",
+cr_pv_n:"Per pip ($0,10): ${a} · per punto ($0,01): ${b}",
+ch_lead:"Questo è il campo di battaglia. Applica ciò che hai imparato: struttura di mercato, supporti e resistenze, EMA 50/200 e lettura del trend.",
+ch_note:"⏳ Caricamento del grafico… Se non appare, apri il sito nel browser (pubblicato su Netlify) per far funzionare il widget TradingView.",
+ca_title:"Calendario di Guerra",
+ca_lead:"News ad alto impatto = grandi movimenti. NFP, CPI, FOMC, decisioni sui tassi — sono i giorni che cambiano la rotta dell'oro. Pianifica qui la tua settimana.",
+ca_note:"⏳ Caricamento del calendario… Se non appare, apri il sito nel browser (pubblicato su Netlify) per far funzionare il widget TradingView.",
+ca_warn:"<b>Avvertimento del Generale:</b> 15 minuti prima delle news ad alto impatto — gli spread si allargano, gli ordini slittano e una sola candela può uccidere un'intera griglia. Se usi un EA, scopri come reagisce alle news prima di lasciarlo da solo.",
+g_title:"Dizionario del Trader",
+g_lead:"Ogni termine del mondo del trading — spiegato in modo che chiunque possa capirlo. (Le voci sono attualmente in Taglish.)",
+g_ph:"🔍 Cerca un termine… (es. leverage, drawdown, pip)",
+g_none:"Nessun risultato per “{q}” — prova un'altra parola.",
+b_accm:"Apri un Conto ACCM →",
+sta_eye:"Inizia la Battaglia",sta_title:"4 Passi per Iniziare a Tradare",
+sta_lead:"Quando sei pronto — Scuola finita, regole di rischio capite — questa è la strada verso il tuo conto reale. Lo possiedi tu, lo controlli tu. Noi ti guidiamo.",
+s1h:"Registrati su ACCM",s1p:"Clicca il pulsante qui sotto per creare un conto ACCM tramite il link partner ufficiale PDE — è così che entri nell'Impero. Usa il tuo vero nome — deve corrispondere al documento per i prelievi.",
+s2h:"Verifica il Conto (KYC)",s2p:"Carica un documento valido e una prova di residenza. L'approvazione richiede in genere da poche ore a 1 giorno. Senza verifica = niente prelievi, quindi fallo subito.",
+s3h:"Deposita Solo Ciò che Puoi Perdere",s3p:"Parti da una cifra che non fa male se sparisce — è la tua retta nel mercato reale. La prima missione non è arricchirsi in fretta; la prima missione è <strong style='color:var(--lime)'>sopravvivere e imparare.</strong>",
+s4h:"Configura MT5 e Unisciti alla Community PDE",s4p:"Scarica MetaTrader 5 e accedi al tuo conto ACCM. Poi entra nella community per setup, guida sugli EA e il supporto dei guerrieri dell'Impero.",
+why_t:"Perché ACCM è il Broker dell'Impero",
+why_l:"“Bridge The Difference” — il broker scelto da PDE per la community. Fatti veri, zero hype:",
+f1b:"🏛️ Da Tanto nel Gioco",f1p:"Fondato nel <strong>2007</strong> — oltre 19 anni nel settore CFD, non un broker spuntato ieri.",
+f2b:"📜 Regolamentato",f2p:"ACCM è autorizzata in più giurisdizioni — <strong>ASIC</strong> in Australia, <strong>FSCA</strong> in Sudafrica, <strong>VFSC</strong> a Vanuatu e <strong>FSA</strong> alle Seychelles.",
+f3b:"🔒 Fondi Segregati",f3p:"Il denaro dei clienti è tenuto <strong>separato</strong> dai fondi operativi della società — la base di una prassi corretta.",
+f4b:"📊 MT4 / MT5",f4p:"Supporto completo a <strong>MetaTrader 4 e 5</strong> — le piattaforme usate nelle lezioni e negli EA dell'Impero.",
+f5b:"🥇 Oro e Molto Altro",f5p:"Forex, <strong>Oro (XAUUSD)</strong> e Argento, Petrolio, Indici e CFD su azioni — tutto in un solo conto.",
+tip_e:"<b>Promemoria dell'Impero:</b> Non custodiamo né gestiamo mai denaro altrui. Il tuo conto, i tuoi soldi, il tuo controllo — noi offriamo formazione e guida. Questa è la strada giusta.",
+j_title:"Unisciti all'Impero",
+j_lead:"Lascia i tuoi dati e ti contatteremo per inserirti nella community PDE — lezioni, outlook di mercato, aggiornamenti sugli EA e trader pronti ad aiutarti nel viaggio.",
+jl_name:"Nome",jph_name:"Mario R.",jl_contact:"Facebook / Email",jph_contact:"fb.com/mariorossi o mario@email.com",
+jl_exp:"Esperienza di Trading",je0:"Zero — sono nuovissimo",je1:"So qualcosina (meno di 1 anno)",je2:"1–3 anni",je3:"3+ anni",
+jl_msg:"Messaggio (opzionale)",jph_msg:"Qual è il tuo obiettivo nel trading?",b_jsub:"Invia — Ci Sto 👑",j_or:"— oppure contattami direttamente —",b_fb:"Scrivimi su Facebook",
+fo_about:"La scuola di trading gratuita del Printing Dollars Empire. Ti insegniamo a gestire il tuo conto — perché un vero re tiene in mano la propria corona.",
+fo_learn:"Impara",fo_emp:"Impero",
+fl_school:"Scuola dei Re",fl_gloss:"Glossario",fl_tools:"Calcolatori",fl_chart:"Grafico XAUUSD Live",fl_cal:"Calendario Economico",fl_open:"Apri un Conto ACCM",
+fo_disc:"<strong>AVVISO SUI RISCHI:</strong> Il trading su forex, oro (XAUUSD) e altri prodotti a leva comporta un rischio elevato e non è adatto a tutti. Potresti perdere parte o tutto il capitale. Tutti i contenuti di PDE Academy sono solo a scopo educativo e non costituiscono consulenza finanziaria. Le performance passate non garantiscono risultati futuri. Trada solo ciò che puoi permetterti di perdere; sei pienamente responsabile di ogni decisione sul tuo conto.<br><br><strong>DICHIARAZIONE DI PARTNERSHIP:</strong> PDE Academy è un brand educativo indipendente e partner Introducing Broker (IB) di ACCM. Se ti registri tramite il nostro link potremmo ricevere un rebate dal broker — senza alcun costo aggiuntivo per te. Valgono i termini e condizioni di ACCM, che possono cambiare in ogni momento.<br><br>© 2026 Printing Dollars Empire · PDE Academy. Tutti i diritti riservati."
+},
+/* ---------------- ESPAÑOL (MX) ---------------- */
+es:{
+n_home:"Inicio",n_school:"Escuela",n_tools:"Herramientas",n_chart:"Gráfico en Vivo",n_cal:"Calendario",n_gloss:"Glosario",n_start:"Empieza a Operar",n_join:"Únete",
+h_kick:"<span class='dot'></span> Escuela de Trading Gratuita",
+h_title:"De <span class='g'>Ciudadano</span>,<br>a <span class='gold'>Rey.</span>",
+h_lead:"La escuela completa del <strong>Printing Dollars Empire</strong> para quien quiera aprender a operar <strong>Oro (XAUUSD)</strong> y Forex — sin apuestas, sin atajos. 8 rangos. 32 lecciones. Un trono.",
+h_cta1:"Entra a la Escuela  →",h_cta2:"Abre tu Cuenta ACCM",
+h_s1:"Rangos",h_s2:"Lecciones",h_s3:"Quizzes",h_s4:"Costo",
+h_ladder:"El Camino al Trono",
+w_eye:"Por qué PDE Academy",
+w_title:"No te regalamos un pescado.<br>Te enseñamos a pescar.",
+w_lead:"En PDE nunca manejamos dinero ajeno. La misión: enseñarte a administrar tu propia cuenta — tú la tienes, tú la controlas, tú eres el rey de tu propio capital.",
+c1t:"Escuela de Reyes",c1p:"Un plan estructurado desde lo más básico (“¿Qué es el forex?”) hasta EAs y trading algorítmico. Un quiz por rango para asegurar que de verdad aprendiste.",
+c2t:"Calculadoras de Oro",c2p:"Calculadoras de P/L, lotaje y valor del punto ajustadas para XAUUSD. Conoce tu riesgo antes de entrar al trade.",
+c3t:"Gráfico XAUUSD en Vivo",c3p:"Un gráfico del oro en tiempo real para analizar mientras estudias. Aplica de inmediato lo aprendido.",
+c4t:"Calendario Económico",c4p:"NFP, CPI, FOMC — sabe cuándo explotará el mercado para que las noticias de alto impacto no te agarren desprevenido.",
+c5t:"Glosario de Trading",c5p:"Cada término explicado en lenguaje sencillo. (Las entradas están por ahora en Taglish.)",
+c6t:"Examen del Rey",c6p:"Termina todos los rangos y enfrenta el examen final. Apruébalo — y comienza tu reinado sobre tu propio imperio de trading.",
+sto_title:"La historia detrás del Imperio",
+sto_lead:"Siete años en el juego — scalping, day trading, swing trading. Cuentas quemadas, caídas repetidas y la lección más cara de todas: <strong style='color:var(--lime)'>la gestión de riesgo es el verdadero santo grial.</strong> Cada lección pagada con lágrimas y drawdown hoy se te entrega gratis. I will become the King of Traders — y los llevaré conmigo a la cima.",
+sto_b1:"👑  Comienza Tu Camino",
+sch_lead:"Ocho rangos, treinta y dos lecciones, un trono. Sigue el orden — cada rango es la base del siguiente. Toca un rango para empezar.",
+sch_prog:"Progreso Total",sch_les:"lecciones",sch_qok:"quiz ✓",
+tg_note:"<b>📖 Nota:</b> Las lecciones están escritas en Taglish (filipino + inglés) — la lengua madre del Imperio. Las herramientas, quizzes y navegación están en tu idioma.",
+ex_row:"EXAMEN DEL REY — La Prueba Final",ex_best:"Mejor: {a}/{b}",ex_ready:"¡Estás listo!",ex_lock:"Termina primero los 8 rangos (o inténtalo ya)",
+rk_of:"Rango {a} de 8",w_lesson:"Lección",lsn_read:"Leer →",lsn_of:"Lección {a} de {b}",
+q_of:"Quiz de {r}",q_need:"Necesitas: {n}/{t} para aprobar",q_best:"Mejor: {s}/{t}",q_pass:" ✓ APROBADO",
+b_prev:"← Anterior",b_mark:"Marcar como Hecha ✓",b_marked:"✓ Completada",b_next:"Siguiente Lección →",b_quiz:"Tomar el Quiz 📝",
+qz_lead:"Necesitas {n} de {t} para aprobar. Responde con honestidad — de nada sirve engañarte a ti mismo.",
+b_check:"Revisar Respuestas",
+r_pass:"¡APROBADO! Un paso más cerca del trono. 👑",
+r_fail:"Aún no — repasa las lecciones e inténtalo de nuevo. No hay rey que nunca haya tropezado.",
+b_nextrank:"Siguiente Rango: {r} →",b_exam:"Enfrenta el EXAMEN DEL REY 👑",b_back:"Volver a las Lecciones",
+exm_lead:"Diez preguntas de los ocho rangos. Necesitas: 8/10. Esta es la puerta del trono.",
+b_submit:"Enviar Examen",exm_ph:"HAS SIDO CORONADO. 👑",
+exm_pp:"Terminaste la Escuela de Reyes. El siguiente paso: tu propia cuenta, tu propio control, con el Imperio respaldándote.",
+b_live:"Comienza el Camino Real →",b_join:"Únete a la Comunidad",
+exm_fp:"Falta poco — necesitas 8/10. Repasa tus rangos débiles y vuelve más fuerte. Así actúa un rey.",
+b_bsch:"Volver a la Escuela",crumb_sch:"Escuela",crumb_qz:"Quiz",
+t_eye:"Herramientas de Trading",t_title:"Las Armas del Rey",
+t_lead:"Todo calibrado para Oro (XAUUSD): 1 lote estándar = 100 oz, así que cada $1.00 de movimiento = $100 de ganancia o pérdida por 1.00 lote.",
+t1h:"💰 Calculadora P/L de Oro",t1s:"¿Cuánto ganaste o perdiste en un trade de XAUUSD?",
+l_dir:"Dirección",o_buy:"BUY (Largo)",o_sell:"SELL (Corto)",l_entry:"Precio de Entrada ($)",l_exit:"Precio de Salida ($)",l_lot:"Lotaje",b_pl:"Calcular P/L",
+t2h:"🛡️ Calculadora de Lote / Riesgo",t2s:"¿Qué lotaje va con tu tolerancia al riesgo?",
+l_bal:"Balance de la Cuenta ($)",l_risk:"Riesgo por Trade (%)",l_sl:"Distancia del Stop Loss ($ de movimiento)",b_lot:"Calcular Lotaje",
+t3h:"📐 Calculadora de Valor del Punto",t3s:"¿Cuánto vale cada movimiento del oro con tu lotaje?",b_pv:"Calcular Valor",
+t4h:"👑 Regla del Reino",t4s:"La ley que un Rey jamás rompe",
+t4p:"Antes de entrar a cualquier trade, responde: <strong style='color:var(--lime)'>“Si pierdo este, ¿estoy bien?”</strong> Si la respuesta es no — tu lotaje es demasiado grande. Una cuenta viva siempre tiene un mañana. Una cuenta muerta ya no pelea. Protege tu capital como un rey protege su reino.",
+cr_fill:"⚠️ Llena todos los campos.",cr_lotph:"⚠️ Ingresa un lotaje.",
+cr_move:"Movimiento: {m} USD ({p} puntos)",w_profit:"Ganancia",w_loss:"Pérdida",
+cr_fees:"{k} en {l} lotes · aún sin incluir spread/comisión/swap.",
+cr_budget:"Presupuesto de riesgo: ${a} ({r}% de ${b})",cr_below:"Menos de 0.01 lotes",
+cr_below_n:"La distancia del SL es muy grande para tu cuenta y % de riesgo. Busca un setup con SL lógico más cercano — o deja pasar el trade. Dejar pasar es defensa, no derrota.",
+cr_lots_n:"Si el SL se activa (movimiento de ${s}), la pérdida es ≈ ${x} — dentro de tu presupuesto. Valor por $1 de movimiento: ${v}.",
+cr_pv_h:"Con {l} lotes de XAUUSD:",cr_pv_b:"${v} por cada $1.00 de movimiento",
+cr_pv_n:"Por pip ($0.10): ${a} · por punto ($0.01): ${b}",
+ch_lead:"Este es el campo de batalla. Aplica lo aprendido en la Escuela: estructura de mercado, soportes y resistencias, EMA 50/200 y lectura de tendencia.",
+ch_note:"⏳ Cargando el gráfico… Si no aparece, abre el sitio en el navegador (publicado en Netlify) para que funcione el widget de TradingView.",
+ca_title:"Calendario de Guerra",
+ca_lead:"Noticias de alto impacto = movimientos grandes. NFP, CPI, FOMC, decisiones de tasas — estos días cambian el rumbo del oro. Planea tu semana aquí.",
+ca_note:"⏳ Cargando el calendario… Si no aparece, abre el sitio en el navegador (publicado en Netlify) para que funcione el widget de TradingView.",
+ca_warn:"<b>Advertencia del General:</b> 15 minutos antes de noticias de alto impacto — el spread se abre, las órdenes sufren slippage y una sola vela puede matar toda una cuadrícula. Si corres un EA, entiende cómo reacciona a las noticias antes de dejarlo solo.",
+g_title:"Diccionario del Trader",
+g_lead:"Todos los términos del mundo del trading — explicados para que cualquier principiante los entienda. (Las entradas están por ahora en Taglish.)",
+g_ph:"🔍 Busca un término… (ej. leverage, drawdown, pip)",
+g_none:"No se encontró nada para “{q}” — prueba otra palabra.",
+b_accm:"Abre tu Cuenta ACCM →",
+sta_eye:"Comienza la Batalla",sta_title:"4 Pasos para Empezar a Operar",
+sta_lead:"Cuando estés listo — Escuela terminada y reglas de riesgo entendidas — este es el camino a tu propia cuenta real. Tú la tienes, tú la controlas. Nosotros te guiamos.",
+s1h:"Regístrate en ACCM",s1p:"Da clic al botón de abajo para crear tu cuenta ACCM con el enlace oficial de socio PDE — así te unes al Imperio. Usa tu nombre real — debe coincidir con tu identificación para los retiros.",
+s2h:"Verifica tu Cuenta (KYC)",s2p:"Sube una identificación válida y comprobante de domicilio. La aprobación suele tardar de unas horas a 1 día. Sin cuenta verificada = sin retiros, así que hazlo primero.",
+s3h:"Fondea Solo lo que Puedas Perder",s3p:"Empieza con una cantidad que no duela si se pierde — esa es tu colegiatura en el mercado real. La primera misión no es hacerse rico rápido; la primera misión es <strong style='color:var(--lime)'>sobrevivir y aprender.</strong>",
+s4h:"Configura MT5 y Únete a la Comunidad PDE",s4p:"Descarga MetaTrader 5 e inicia sesión en tu cuenta ACCM. Luego únete a la comunidad para setups, guía de EAs y el apoyo de los guerreros del Imperio.",
+why_t:"¿Por qué ACCM es el Bróker del Imperio?",
+why_l:"“Bridge The Difference” — el bróker que PDE eligió para la comunidad. Hechos reales, cero humo:",
+f1b:"🏛️ Años en el Juego",f1p:"Fundado en <strong>2007</strong> — más de 19 años en la industria CFD, no un bróker recién salido.",
+f2b:"📜 Regulado",f2p:"ACCM cuenta con licencias en varias jurisdicciones — <strong>ASIC</strong> en Australia, <strong>FSCA</strong> en Sudáfrica, <strong>VFSC</strong> en Vanuatu y <strong>FSA</strong> en Seychelles.",
+f3b:"🔒 Fondos Segregados",f3p:"El dinero de los clientes se mantiene <strong>separado</strong> de los fondos operativos de la empresa — la base de una buena práctica.",
+f4b:"📊 MT4 / MT5",f4p:"Soporte completo para <strong>MetaTrader 4 y 5</strong> — las plataformas que usamos en las lecciones y EAs del Imperio.",
+f5b:"🥇 Oro y Más",f5p:"Pares forex, <strong>Oro (XAUUSD)</strong> y Plata, Petróleo, Índices y CFDs de acciones — todo en una sola cuenta.",
+tip_e:"<b>Recordatorio del Imperio:</b> Nunca guardamos ni manejamos dinero ajeno. Tu propia cuenta, tu propio dinero, tu propio control — nosotros damos educación y guía. Ese es el camino correcto.",
+j_title:"Únete al Imperio",
+j_lead:"Déjanos tus datos y te contactaremos para integrarte a la comunidad PDE — lecciones, panorama del mercado, actualizaciones de EAs y traders que apoyarán tu camino.",
+jl_name:"Nombre",jph_name:"Juan P.",jl_contact:"Facebook / Correo",jph_contact:"fb.com/juanp o juan@email.com",
+jl_exp:"Experiencia en Trading",je0:"Cero — soy totalmente nuevo",je1:"Sé un poco (menos de 1 año)",je2:"1–3 años",je3:"3+ años",
+jl_msg:"Mensaje (opcional)",jph_msg:"¿Cuál es tu meta en el trading?",b_jsub:"Enviar — Cuenten Conmigo 👑",j_or:"— o contáctame directo —",b_fb:"Mándame Mensaje en Facebook",
+fo_about:"La escuela de trading gratuita del Printing Dollars Empire. Te enseñamos a administrar tu propia cuenta — porque un verdadero rey sostiene su propia corona.",
+fo_learn:"Aprende",fo_emp:"Imperio",
+fl_school:"Escuela de Reyes",fl_gloss:"Glosario",fl_tools:"Calculadoras",fl_chart:"Gráfico XAUUSD en Vivo",fl_cal:"Calendario Económico",fl_open:"Abre tu Cuenta ACCM",
+fo_disc:"<strong>AVISO DE RIESGO:</strong> Operar forex, oro (XAUUSD) y otros productos apalancados implica un riesgo alto y no es apto para todos. Puedes perder parte o todo tu capital. Todo el contenido de PDE Academy es solo educativo y no constituye asesoría financiera. El rendimiento pasado no garantiza resultados futuros. Opera solo lo que puedas permitirte perder; tú asumes toda la responsabilidad por cada decisión en tu propia cuenta.<br><br><strong>DIVULGACIÓN DE SOCIO:</strong> PDE Academy es una marca educativa independiente y socio Introducing Broker (IB) de ACCM. Si te registras con nuestro enlace, podríamos recibir un rebate del bróker — sin costo extra para ti. Aplican los términos y condiciones de ACCM, que pueden cambiar en cualquier momento.<br><br>© 2026 Printing Dollars Empire · PDE Academy. Todos los derechos reservados."
+},
+/* ---------------- العربية (RTL) ---------------- */
+ar:{
+n_home:"الرئيسية",n_school:"المدرسة",n_tools:"الأدوات",n_chart:"الرسم المباشر",n_cal:"المفكرة الاقتصادية",n_gloss:"المصطلحات",n_start:"ابدأ التداول",n_join:"انضم",
+h_kick:"<span class='dot'></span> مدرسة تداول مجانية",
+h_title:"من <span class='g'>مواطن</span>،<br>إلى <span class='gold'>ملك.</span>",
+h_lead:"المدرسة الكاملة من <strong>Printing Dollars Empire</strong> لكل من يريد تعلّم تداول <strong>الذهب (XAUUSD)</strong> والفوركس — بلا مقامرة وبلا طرق مختصرة. 8 رتب. 32 درسًا. عرشٌ واحد.",
+h_cta1:"ادخل المدرسة  ←",h_cta2:"افتح حساب ACCM",
+h_s1:"رتب",h_s2:"دروس",h_s3:"اختبارات",h_s4:"التكلفة",
+h_ladder:"الطريق إلى العرش",
+w_eye:"لماذا PDE Academy",
+w_title:"لن نمنحك سمكة،<br>بل سنعلّمك الصيد.",
+w_lead:"في PDE لا نتعامل أبدًا بأموال الآخرين. مهمتنا: أن نعلّمك إدارة حسابك بنفسك — أنت تملكه، أنت تتحكم به، وأنت ملك رأس مالك.",
+c1t:"مدرسة الملوك",c1p:"منهج منظّم من الأساسيات («ما هو الفوركس؟») حتى الروبوتات (EA) والتداول الخوارزمي. اختبار في كل رتبة ليتأكد أنك تعلمت فعلًا.",
+c2t:"حاسبات الذهب",c2p:"حاسبات الربح/الخسارة وحجم العقد وقيمة النقطة مضبوطة خصيصًا لـ XAUUSD. اعرف مخاطرتك قبل دخول الصفقة.",
+c3t:"رسم XAUUSD المباشر",c3p:"رسم بياني مباشر للذهب تحلّله أثناء دراستك. طبّق ما تتعلمه فورًا.",
+c4t:"المفكرة الاقتصادية",c4p:"NFP وCPI وFOMC — اعرف متى ينفجر السوق حتى لا تفاجئك الأخبار عالية التأثير.",
+c5t:"معجم التداول",c5p:"كل مصطلحات التداول مشروحة بلغة بسيطة. (المداخل مكتوبة حاليًا بالتاغليش.)",
+c6t:"امتحان الملك",c6p:"أكمل كل الرتب وواجه الامتحان النهائي. اجتزه — وابدأ حكمك لإمبراطورية تداولك الخاصة.",
+sto_title:"القصة خلف الإمبراطورية",
+sto_lead:"سبع سنوات في الميدان — سكالبينغ وتداول يومي وسوينغ. حسابات محترقة وسقوط متكرر، وأغلى درس على الإطلاق: <strong style='color:var(--lime)'>إدارة المخاطر هي الكأس المقدسة الحقيقية.</strong> كل درس دُفع ثمنه دموعًا وتراجعات يُمنح لك اليوم مجانًا. I will become the King of Traders — وسآخذكم معي إلى القمة.",
+sto_b1:"👑  ابدأ رحلتك",
+sch_lead:"ثماني رتب، اثنان وثلاثون درسًا، عرش واحد. اتبع الترتيب — كل رتبة أساسٌ لما بعدها. اضغط على رتبة للبدء.",
+sch_prog:"التقدم الكلي",sch_les:"دروس",sch_qok:"اختبار ✓",
+tg_note:"<b>📖 ملاحظة:</b> نصوص الدروس مكتوبة بالتاغليش (الفلبينية + الإنجليزية) — لغة الإمبراطورية الأم. أما الأدوات والاختبارات والتنقل فكلها بلغتك.",
+ex_row:"امتحان الملك — الاختبار الأخير",ex_best:"الأفضل: {a}/{b}",ex_ready:"أنت جاهز!",ex_lock:"أكمل الرتب الثماني أولًا (أو جرّبه فورًا)",
+rk_of:"الرتبة {a} من 8",w_lesson:"الدرس",lsn_read:"اقرأ ←",lsn_of:"الدرس {a} من {b}",
+q_of:"اختبار {r}",q_need:"المطلوب: {n}/{t} للنجاح",q_best:"الأفضل: {s}/{t}",q_pass:" ✓ ناجح",
+b_prev:"→ السابق",b_mark:"وضع علامة مكتمل ✓",b_marked:"✓ مكتمل",b_next:"الدرس التالي ←",b_quiz:"ابدأ الاختبار 📝",
+qz_lead:"تحتاج {n} من {t} للنجاح. أجب بصدق — لا معنى لخداع نفسك.",
+b_check:"تحقق من الإجابات",
+r_pass:"ناجح! خطوة أقرب إلى العرش. 👑",
+r_fail:"لم تنجح بعد — راجع الدروس وحاول مجددًا. لا يوجد ملكٌ لم يتعثر قط.",
+b_nextrank:"الرتبة التالية: {r} ←",b_exam:"واجه امتحان الملك 👑",b_back:"العودة إلى الدروس",
+exm_lead:"عشرة أسئلة من الرتب الثماني كلها. المطلوب: 8/10. هذا هو باب العرش.",
+b_submit:"إرسال الامتحان",exm_ph:"لقد تُوِّجت. 👑",
+exm_pp:"أكملت مدرسة الملوك. الخطوة التالية: حسابك الخاص وتحكمك الكامل، والإمبراطورية خلفك.",
+b_live:"ابدأ الرحلة الحقيقية ←",b_join:"انضم إلى المجتمع",
+exm_fp:"لم يكفِ — تحتاج 8/10. راجع رتبك الضعيفة وعد أقوى. هكذا يفعل الملك.",
+b_bsch:"العودة إلى المدرسة",crumb_sch:"المدرسة",crumb_qz:"الاختبار",
+t_eye:"أدوات التداول",t_title:"أسلحة الملك",
+t_lead:"كل شيء معايَر للذهب (XAUUSD): العقد القياسي = 100 أونصة، فكل حركة سعر بقيمة ‎$1.00‎ = ‎$100‎ ربحًا أو خسارة لكل 1.00 عقد.",
+t1h:"💰 حاسبة ربح/خسارة الذهب",t1s:"كم ربحت أو خسرت في صفقة XAUUSD؟",
+l_dir:"الاتجاه",o_buy:"شراء (Long)",o_sell:"بيع (Short)",l_entry:"سعر الدخول ($)",l_exit:"سعر الخروج ($)",l_lot:"حجم العقد",b_pl:"احسب الربح/الخسارة",
+t2h:"🛡️ حاسبة حجم العقد / المخاطرة",t2s:"ما حجم العقد المناسب لتحمّلك للمخاطر؟",
+l_bal:"رصيد الحساب ($)",l_risk:"المخاطرة لكل صفقة (%)",l_sl:"مسافة وقف الخسارة (حركة السعر $)",b_lot:"احسب حجم العقد",
+t3h:"📐 حاسبة قيمة النقطة",t3s:"كم تساوي كل حركة للذهب بحجم عقدك؟",b_pv:"احسب القيمة",
+t4h:"👑 قانون المملكة",t4s:"القانون الذي لا يخرقه الملك أبدًا",
+t4p:"قبل دخول أي صفقة أجب: <strong style='color:var(--lime)'>«إن خسرت هذه، هل أنا بخير؟»</strong> إن كان الجواب لا — فحجم عقدك أكبر من اللازم. الحساب الحي له غدٌ دائمًا، أما الحساب الميت فلا معركة له. احمِ رأس مالك كما يحمي الملك مملكته.",
+cr_fill:"⚠️ يرجى تعبئة جميع الحقول.",cr_lotph:"⚠️ أدخل حجم العقد.",
+cr_move:"الحركة: {m} USD ({p} نقطة)",w_profit:"ربح",w_loss:"خسارة",
+cr_fees:"{k} على {l} عقد · لم تُحتسب بعد فروقات السعر/العمولة/السواب.",
+cr_budget:"ميزانية المخاطرة: ${a} ({r}% من ${b})",cr_below:"أقل من 0.01 عقد",
+cr_below_n:"مسافة وقف الخسارة كبيرة جدًا مقارنة بحسابك ونسبة مخاطرتك. ابحث عن فرصة بوقف منطقي أقرب — أو تجاوز الصفقة. التجاوز دفاعٌ لا هزيمة.",
+cr_lots_n:"إذا ضُرب وقف الخسارة (حركة ${s})، فالخسارة ≈ ${x} — ضمن ميزانيتك. قيمة كل ‎$1‎ حركة: ${v}.",
+cr_pv_h:"بحجم {l} عقد من XAUUSD:",cr_pv_b:"${v} لكل حركة ‎$1.00‎",
+cr_pv_n:"لكل نقطة pip ‏($0.10): ${a} · لكل نقطة ‏($0.01): ${b}",
+ch_lead:"هذه ساحة المعركة. طبّق ما تعلمته في المدرسة: بنية السوق، الدعم والمقاومة، EMA 50/200، وقراءة الاتجاه.",
+ch_note:"⏳ جارٍ تحميل الرسم المباشر… إن لم يظهر، افتح الموقع في المتصفح (منشورًا على Netlify) ليعمل عنصر TradingView.",
+ca_title:"مفكرة الحرب",
+ca_lead:"الأخبار عالية التأثير = حركات كبيرة. NFP وCPI وFOMC وقرارات الفائدة — هذه الأيام تغيّر مسار الذهب. خطّط لأسبوعك هنا.",
+ca_note:"⏳ جارٍ تحميل المفكرة الاقتصادية… إن لم تظهر، افتح الموقع في المتصفح (منشورًا على Netlify) ليعمل عنصر TradingView.",
+ca_warn:"<b>تحذير الجنرال:</b> قبل الأخبار عالية التأثير بـ 15 دقيقة — تتسع الفروقات وتنزلق الأوامر، وشمعة واحدة قادرة على قتل شبكة كاملة. إن كان لديك روبوت (EA) يعمل، فاعرف كيف يتفاعل مع الأخبار قبل أن تتركه وحده.",
+g_title:"قاموس المتداول",
+g_lead:"كل مصطلح ستسمعه في عالم التداول — مشروح بطريقة يفهمها أي مبتدئ. (المداخل مكتوبة حاليًا بالتاغليش.)",
+g_ph:"🔍 ابحث عن مصطلح… (مثل leverage, drawdown, pip)",
+g_none:"لا نتائج لـ «{q}» — جرّب كلمة أخرى.",
+b_accm:"افتح حساب ACCM ←",
+sta_eye:"ابدأ المعركة",sta_title:"4 خطوات لبدء التداول",
+sta_lead:"عندما تكون جاهزًا — أنهيت المدرسة وفهمت قواعد المخاطرة — فهذا طريقك إلى حسابك الحقيقي. أنت تملكه وأنت تتحكم به. ونحن نرشدك.",
+s1h:"سجّل في ACCM",s1p:"اضغط الزر أدناه لإنشاء حساب ACCM عبر رابط شراكة PDE الرسمي — هكذا تنضم إلى الإمبراطورية. استخدم اسمك الحقيقي — يجب أن يطابق هويتك لعمليات السحب.",
+s2h:"وثّق حسابك (KYC)",s2p:"ارفع هوية سارية وإثبات عنوان. الموافقة عادة خلال ساعات إلى يوم واحد. بلا توثيق = بلا سحب، فابدأ به.",
+s3h:"أودع ما تتحمل خسارته فقط",s3p:"ابدأ بمبلغ لا يؤلمك فقده — فهذه رسومك الدراسية في السوق الحقيقي. المهمة الأولى ليست الثراء السريع؛ المهمة الأولى أن <strong style='color:var(--lime)'>تبقى وتتعلم.</strong>",
+s4h:"جهّز MT5 وانضم إلى مجتمع PDE",s4p:"حمّل MetaTrader 5 وسجّل الدخول إلى حساب ACCM. ثبّت أيضًا تطبيق <strong style='color:var(--lime)'>ACCM Trader</strong> لمتابعة نقاط النادي المميز. ثم انضم إلى المجتمع لفرص التداول وإرشاد الروبوتات ودعم محاربي الإمبراطورية.",
+why_t:"لماذا ACCM هو وسيط الإمبراطورية؟",
+why_l:"«Bridge The Difference» — الوسيط الذي اختارته PDE للمجتمع. حقائق فقط، بلا مبالغة:",
+f1b:"🏛️ خبرة طويلة",f1p:"تأسست عام <strong>2007</strong> — أكثر من 19 عامًا في صناعة عقود الفروقات، ليست وسيطًا طارئًا.",
+f2b:"📜 خاضعة للرقابة",f2p:"تحمل ACCM تراخيص في عدة دول — <strong>ASIC</strong> في أستراليا، و<strong>FSCA</strong> في جنوب أفريقيا، و<strong>VFSC</strong> في فانواتو، و<strong>FSA</strong> في سيشيل.",
+f3b:"🔒 أموال منفصلة",f3p:"تُحفظ أموال العملاء <strong>منفصلة</strong> عن أموال تشغيل الشركة — أساس الممارسة الصحيحة للوسطاء.",
+f4b:"📊 MT4 / MT5",f4p:"دعم كامل لمنصتي <strong>MetaTrader 4 و5</strong> — المنصتين المستخدمتين في دروس وروبوتات الإمبراطورية.",
+f5b:"🥇 الذهب وأكثر",f5p:"أزواج الفوركس، <strong>الذهب (XAUUSD)</strong> والفضة، النفط، المؤشرات وعقود فروقات الأسهم — كلها في حساب واحد.",
+tip_e:"<b>تذكير الإمبراطورية:</b> لا نحتفظ بأموال الآخرين ولا نديرها أبدًا. حسابك أنت، مالك أنت، وتحكمك أنت — نحن نقدم التعليم والإرشاد. هذا هو الطريق الصحيح.",
+j_title:"انضم إلى الإمبراطورية",
+j_lead:"اترك بياناتك وسنتواصل معك لضمّك إلى مجتمع PDE — دروس ونظرة على السوق وتحديثات الروبوتات ومتداولون يدعمون رحلتك.",
+jl_name:"الاسم",jph_name:"أحمد م.",jl_contact:"فيسبوك / البريد",jph_contact:"fb.com/ahmed أو ahmed@email.com",
+jl_exp:"خبرة التداول",je0:"صفر — جديد تمامًا",je1:"أعرف قليلًا (أقل من سنة)",je2:"1–3 سنوات",je3:"أكثر من 3 سنوات",
+jl_msg:"رسالة (اختياري)",jph_msg:"ما هدفك من التداول؟",b_jsub:"إرسال — احسبوني معكم 👑",j_or:"— أو تواصل معي مباشرة —",b_fb:"راسلني على فيسبوك",
+fo_about:"مدرسة التداول المجانية من Printing Dollars Empire. نعلّمك إدارة حسابك بنفسك — لأن الملك الحقيقي يمسك تاجه بيده.",
+fo_learn:"تعلّم",fo_emp:"الإمبراطورية",
+fl_school:"مدرسة الملوك",fl_gloss:"المصطلحات",fl_tools:"الحاسبات",fl_chart:"رسم XAUUSD المباشر",fl_cal:"المفكرة الاقتصادية",fl_open:"افتح حساب ACCM",
+fo_disc:"<strong>إخلاء مسؤولية المخاطر:</strong> تداول الفوركس والذهب (XAUUSD) وغيرها من المنتجات ذات الرافعة ينطوي على مخاطر عالية ولا يناسب الجميع. قد تخسر جزءًا من رأس مالك أو كله. جميع محتويات PDE Academy تعليمية فقط وليست نصيحة مالية. الأداء السابق لا يضمن نتائج مستقبلية. تداول فقط بما تتحمل خسارته، وأنت المسؤول الكامل عن كل قرار في حسابك.<br><br><strong>إفصاح الشراكة:</strong> ‏PDE Academy علامة تعليمية مستقلة وشريك وسيط معرِّف (IB) لدى ACCM. عند التسجيل عبر رابطنا قد نحصل على عمولة من الوسيط — دون أي تكلفة إضافية عليك. وتسري شروط وأحكام ACCM وقد تتغير في أي وقت.<br><br>© 2026 Printing Dollars Empire · PDE Academy. جميع الحقوق محفوظة."
+}
+};
+/* ---------- translation helper ---------- */
+function T(k,v){
+  var d=I18N[LANG]||I18N.tl;
+  var s=(d[k]!=null?d[k]:I18N.tl[k]);
+  if(s==null) return "";
+  if(v){ for(var key in v){ s=s.split("{"+key+"}").join(v[key]); } }
+  return s;
+}
+/* ---------- static element maps (selector → key) ---------- */
+const LTXT={
+'nav [data-v="home"]':"n_home",'nav [data-v="school"]':"n_school",'nav [data-v="tools"]':"n_tools",
+'nav [data-v="chart"]':"n_chart",'nav [data-v="calendar"]':"n_cal",'nav [data-v="glossary"]':"n_gloss",
+'nav [data-v="start"]':"n_start",'nav [data-v="join"]':"n_join",
+'#v-home .hero-ctas .btn-solid':"h_cta1",'#v-home .hero-ctas a.accm':"h_cta2",
+'#v-home section:nth-of-type(2) .eyebrow':"w_eye",
+'#v-home section:nth-of-type(3) .title':"sto_title",
+'#v-home section:nth-of-type(3) .btn-gold':"sto_b1",
+'#v-home section:nth-of-type(3) .btn-ghost':"b_join",
+'#v-tools .eyebrow':"t_eye",'#v-tools .title':"t_title",'#v-tools .lead':"t_lead",
+'#v-tools .tool:nth-child(1) h3':"t1h",'#v-tools .tool:nth-child(1) .sub':"t1s",'#v-tools .tool:nth-child(1) button.btn':"b_pl",
+'#v-tools .tool:nth-child(2) h3':"t2h",'#v-tools .tool:nth-child(2) .sub':"t2s",'#v-tools .tool:nth-child(2) button.btn':"b_lot",
+'#v-tools .tool:nth-child(3) h3':"t3h",'#v-tools .tool:nth-child(3) .sub':"t3s",'#v-tools .tool:nth-child(3) button.btn':"b_pv",
+'#v-tools .tool:nth-child(4) h3':"t4h",'#v-tools .tool:nth-child(4) .sub':"t4s",
+'#pl-dir option:nth-child(1)':"o_buy",'#pl-dir option:nth-child(2)':"o_sell",
+'#v-chart .lead':"ch_lead",'#tv-chart .embed-note':"ch_note",
+'#v-calendar .title':"ca_title",'#v-calendar .lead':"ca_lead",'#tv-cal .embed-note':"ca_note",
+'#v-glossary .title':"g_title",'#v-glossary .lead':"g_lead",
+'#v-start .eyebrow':"sta_eye",'#v-start a.accm':"b_accm",
+'#v-join .title':"j_title",'#v-join .lead':"j_lead",'#v-join button[type="submit"]':"b_jsub",
+'footer .cols > div:nth-child(1) p':"fo_about"
+};
+const LHTM={
+'#v-home .kicker':"h_kick",'#v-home h1.mega':"h_title",'#v-home .hero-grid p':"h_lead",
+'#v-home section:nth-of-type(2) .title':"w_title",'#v-home section:nth-of-type(2) .lead':"w_lead",
+'#v-home section:nth-of-type(3) .lead':"sto_lead",
+'#v-tools .tool:nth-child(4) p':"t4p",
+'#v-calendar .warn':"ca_warn",
+'#v-start .tip':"tip_e",
+'footer .disc':"fo_disc"
+};
+const LPH={'#gs':"g_ph",'#v-join input[name="name"]':"jph_name",'#v-join input[name="contact"]':"jph_contact",'#v-join textarea':"jph_msg"};
+const LARR={
+'#v-home .hstat span':["h_s1","h_s2","h_s3","h_s4"],
+'#v-home .grid3 .card h3':["c1t","c2t","c3t","c4t","c5t","c6t"],
+'#v-home .grid3 .card p':["c1p","c2p","c3p","c4p","c5p","c6p"],
+'#v-tools .tool:nth-child(1) label':["l_dir","l_entry","l_exit","l_lot"],
+'#v-tools .tool:nth-child(2) label':["l_bal","l_risk","l_sl"],
+'#v-tools .tool:nth-child(3) label':["l_lot"],
+'#v-start h2.title':["sta_title","why_t"],
+'#v-start p.lead':["sta_lead","why_l"],
+'#v-start .steps .step h3':["s1h","s2h","s3h","s4h"],
+'#v-start .bfact b':["f1b","f2b","f3b","f4b","f5b"],
+'#v-join .fld label':["jl_name","jl_contact","jl_exp","jl_msg"],
+'#v-join option':["je0","je1","je2","je3"],
+'footer h5':[null,"fo_learn","fo_emp"],
+'footer .cols > div:nth-child(2) .flink':["fl_school","fl_gloss","fl_tools","fl_chart","fl_cal"],
+'footer .cols > div:nth-child(3) .flink':["fl_open","b_join"]
+};
+const LARRH={
+'#v-start .steps .step > p':["s1p","s2p","s3p","s4p"],
+'#v-start .bfact p':["f1p","f2p","f3p","f4p","f5p"]
+};
+/* I18N-ENGINE-DATA-END */
+/* ---------- apply a language ---------- */
+function applyLang(l){
+  LANG = LANGS.indexOf(l)>=0 ? l : "tl";
+  try{ DB.setItem("pde_lang", LANG); }catch(e){}
+  var HT={tl:"tl",en:"en",zh:"zh-Hans",ja:"ja",it:"it",es:"es",ar:"ar"};
+  document.documentElement.lang = HT[LANG];
+  document.documentElement.dir = (LANG==="ar") ? "rtl" : "ltr";
+  var sel=document.getElementById("langsel"); if(sel) sel.value=LANG;
+  var q,el,i;
+  for(q in LTXT){ el=document.querySelector(q); if(el) el.textContent=T(LTXT[q]); }
+  for(q in LHTM){ el=document.querySelector(q); if(el) el.innerHTML=T(LHTM[q]); }
+  for(q in LPH){ el=document.querySelector(q); if(el) el.placeholder=T(LPH[q]); }
+  for(q in LARR){ var ns=document.querySelectorAll(q); for(i=0;i<LARR[q].length;i++){ if(LARR[q][i]&&ns[i]) ns[i].textContent=T(LARR[q][i]); } }
+  for(q in LARRH){ var nh=document.querySelectorAll(q); for(i=0;i<LARRH[q].length;i++){ if(LARRH[q][i]&&nh[i]) nh[i].innerHTML=T(LARRH[q][i]); } }
+  var di=document.querySelectorAll("[data-i18n]");
+  for(i=0;i<di.length;i++){ di[i].textContent=T(di[i].getAttribute("data-i18n")); }
+  /* re-render dynamic views in the new language */
+  renderMiniLadder();
+  var vs=document.getElementById("v-school");
+  if(vs && vs.classList.contains("on")){
+    if(CUR.exam) openExam();
+    else if(CUR.quiz && CUR.lv!=null) openQuiz(CUR.lv);
+    else if(CUR.lv!=null && CUR.ls!=null) openLesson(CUR.lv,CUR.ls);
+    else if(CUR.lv!=null) openLevel(CUR.lv);
+    else renderSchool();
+  }
+  var vg=document.getElementById("v-glossary");
+  if(vg && vg.classList.contains("on")){
+    var gsv=document.getElementById("gs"); renderGlossary(gsv?gsv.value:"");
+  }
+}
+/* ============================================================
+   CURRICULUM — School of Kings (original PDE content)
+   ============================================================ */
+const CURRICULUM = [
+/* ---------------- RANK 1 ---------------- */
+{
+  rank:"MAMAMAYAN", icon:"🌱", title:"Ang Simula ng Lahat",
+  sub:"Ano ba talaga ang forex at gold trading? Dito nagsisimula ang bawat hari — sa kaalaman kung ano ang nilalaro niya.",
+  lessons:[
+    {t:"Ano ang Forex Market?", b:`
+<p>Ang <strong>forex</strong> (foreign exchange) ang pinakamalaking financial market sa buong mundo — trilyon-trilyong dolyar ang umiikot dito araw-araw, mas malaki pa kaysa sa lahat ng stock markets pinagsama-sama. Ang tine-trade dito ay <strong>pera laban sa pera</strong>: dolyar laban sa yen, euro laban sa pound, at ang paborito ng Empire — <strong>gold laban sa dolyar (XAUUSD)</strong>.</p>
+<p>Bukas ang market nang <strong>24 oras, 5 araw kada linggo</strong>, dahil habang natutulog ang Asia, gising ang London; habang nagsasara ang London, bumabangon ang New York. May tatlong pangunahing sessions:</p>
+<ul>
+<li><strong>Asian session</strong> — kalmado, maliliit ang galaw, madalas range-bound.</li>
+<li><strong>London session</strong> — dito nagigising ang gold; malalakas na galaw.</li>
+<li><strong>New York session</strong> — pinaka-liquid, dito lumalabas ang US news na nagpapasabog ng presyo.</li>
+</ul>
+<div class="tip"><b>PDE Tip:</b> Para sa gold, ang overlap ng London at New York (mga 8:30 PM–12 AM Philippine time) ang pinaka-maalab na oras. Malaki ang galaw — malaki ang oportunidad, pero malaki rin ang panganib kung wala kang plano.</div>
+`},
+    {t:"Ano ang XAUUSD at Bakit Gold ang Laban Natin?", b:`
+<p>Ang <strong>XAU</strong> ang symbol ng gold (mula sa Latin na "aurum"), at ang <strong>USD</strong> ang US dollar. Kapag nag-trade ka ng XAUUSD, tinataya mo kung tataas o bababa ang presyo ng gold kumpara sa dolyar.</p>
+<h4>Bakit gold ang focus ng PDE?</h4>
+<ul>
+<li><strong>Volatility.</strong> Malaki ang arawang galaw ng gold — kadalasang 20 hanggang 50 dolyar o higit pa. Kung saan may galaw, may oportunidad.</li>
+<li><strong>Liquidity.</strong> Isa ito sa pinaka-trine-trade na instruments sa mundo, kaya mabilis pumasok at lumabas.</li>
+<li><strong>Malinaw na drivers.</strong> Gumagalaw ang gold base sa dolyar (DXY), interest rates, at takot ng merkado — mga bagay na pwedeng pag-aralan.</li>
+<li><strong>Safe haven.</strong> Kapag may gulo sa mundo — digmaan, krisis, inflation — dito tumatakbo ang malalaking pera.</li>
+</ul>
+<div class="warn"><b>Pero tandaan:</b> Ang parehong volatility na nagpapayaman ay kayang pumatay ng account sa loob ng isang gabi. Kaya bago tayo mag-usap ng kita, mag-aaral muna tayo ng depensa. Yan ang daan ng Empire.</div>
+`},
+    {t:"Paano Ba Kumikita ang Trader?", b:`
+<p>Simple ang prinsipyo: <strong>bumili nang mababa, magbenta nang mataas</strong> — o kabaligtaran. Sa trading may dalawang direksyon ka ng laban:</p>
+<ul>
+<li><strong>BUY (Long).</strong> Naniniwala kang tataas ang presyo. Bumili ka sa 3350, nagbenta sa 3360 — kita ang 10 dolyar na galaw.</li>
+<li><strong>SELL (Short).</strong> Naniniwala kang bababa. Nagbenta ka sa 3360, binili mo pabalik sa 3350 — kita pa rin ang 10 dolyar na galaw. Oo, kumikita ka kahit bumabagsak ang market!</li>
+</ul>
+<p>Ang <strong>broker</strong> ang tulay mo papunta sa market — sila ang nag-e-execute ng orders mo. Kapalit nito, may maliit na bayad na tinatawag na <strong>spread</strong> (ang pagitan ng buy price at sell price). Matututunan mo ito nang mas malalim sa Rank 2.</p>
+<div class="tip"><b>PDE Tip:</b> Ang tunay na tanong ay hindi "paano kumita" — kayang sagutin yan ng kahit sinong nag-buy na tumaas. Ang tunay na tanong: <strong>paano kumita nang paulit-ulit habang buhay pa rin ang account pagkatapos ng maling trades?</strong> Yan ang itinuturo ng buong School na ito.</div>
+`},
+    {t:"Sino-sino ang mga Manlalaro sa Market?", b:`
+<p>Hindi ka nag-iisa sa battlefield. Kilalanin mo ang mga kasama at kalaban mo:</p>
+<ul>
+<li><strong>Central banks</strong> (Fed, BSP, ECB) — sila ang nagtatakda ng interest rates. Isang salita lang ni Fed chairman, gumagalaw ang gold nang malaki.</li>
+<li><strong>Malalaking bangko at institusyon</strong> — sila ang bumubuo ng karamihan ng volume. Ang kanilang mga order ang gumagawa ng malalaking support at resistance.</li>
+<li><strong>Hedge funds at prop firms</strong> — mga propesyonal na may sistema, kapital, at disiplina.</li>
+<li><strong>Retail traders</strong> — tayo yan. Maliit ang laki, pero may isang malaking bentahe: <strong>kaya nating pumili kung kailan lalaban.</strong> Hindi tayo obligadong mag-trade araw-araw.</li>
+</ul>
+<p>Karamihan ng retail traders ay natatalo — hindi dahil bobo sila, kundi dahil pumapasok sila nang walang edukasyon, walang risk plan, at pinapatakbo ng emosyon. Ang misyon ng PDE Academy: siguraduhing hindi ka mapabilang sa kanila.</p>
+`}
+  ],
+  quiz:[
+    {q:"Ilang oras bukas ang forex market kada trading day?", c:["8 oras, tulad ng stock market","24 oras, Lunes hanggang Biyernes","24/7 kasama ang weekends"], a:1, w:"Bukas ang forex nang 24 oras kada araw pero sarado tuwing weekend — Lunes hanggang Biyernes lang ang laban."},
+    {q:"Ano ang ibig sabihin ng XAUUSD?", c:["Presyo ng gold sa US dollars","Presyo ng US dollar sa Japanese yen","Isang crypto coin"], a:0, w:"XAU = gold, USD = dollar. Presyo ng gold kumpara sa dolyar."},
+    {q:"Paano kumikita ang trader kapag bumabagsak ang presyo ng gold?", c:["Hindi pwede kumita kapag bumabagsak","Sa pag-SELL (short) — magbenta nang mataas, bumili pabalik nang mababa","Sa paghihintay lang na tumaas ulit"], a:1, w:"Ang short selling ang dahilan kung bakit may oportunidad sa parehong direksyon ng market."}
+  ]
+},
+/* ---------------- RANK 2 ---------------- */
+{
+  rank:"ESKUDERO", icon:"⚔️", title:"Mga Armas ng Trader",
+  sub:"Pips, lots, leverage, margin, spread — ang mga pundamental na sandata. Kabisaduhin ito bago ka humawak ng totoong espada.",
+  lessons:[
+    {t:"Pips at Points sa Gold", b:`
+<p>Ang <strong>pip</strong> at <strong>point</strong> ang mga yunit ng galaw ng presyo. Sa XAUUSD, ganito ang bilangan:</p>
+<ul>
+<li><strong>1 point</strong> = $0.01 na galaw (hal. 3350.00 → 3350.01)</li>
+<li><strong>1 pip</strong> = $0.10 na galaw (hal. 3350.00 → 3350.10)</li>
+<li><strong>$1.00 na galaw</strong> = 10 pips = 100 points (hal. 3350 → 3351)</li>
+</ul>
+<p>Bakit mahalaga? Dahil ang halaga ng bawat galaw ay nakadepende sa <strong>lot size</strong> mo. Ang pinakamadaling anchor na dapat mong kabisaduhin:</p>
+<div class="tip"><b>Golden Anchor:</b> Sa <strong>0.01 lot</strong>, bawat <strong>$1.00 na galaw ng gold = $1.00</strong> na kita o lugi. Kaya kung gumalaw ang gold ng $30 sa isang araw (normal lang yan!), ang 0.01 lot mo ay pwedeng kumita o malugi ng $30.</div>
+<p>Mula sa anchor na yan, i-scale mo lang: 0.10 lot = $10 kada $1 galaw; 1.00 lot = $100 kada $1 galaw.</p>
+`},
+    {t:"Lots at Contract Size", b:`
+<p>Ang <strong>lot</strong> ang sukat ng laki ng posisyon mo. Sa gold, ang <strong>1 standard lot = 100 troy ounces</strong>. Ito ang mga karaniwang laki:</p>
+<table class="tb">
+<tr><th>Lot</th><th>Tawag</th><th>Halaga kada $1 galaw</th><th>Halaga kada $10 galaw</th></tr>
+<tr><td>0.01</td><td>Micro</td><td>$1</td><td>$10</td></tr>
+<tr><td>0.10</td><td>Mini</td><td>$10</td><td>$100</td></tr>
+<tr><td>0.50</td><td>Half</td><td>$50</td><td>$500</td></tr>
+<tr><td>1.00</td><td>Standard</td><td>$100</td><td>$1,000</td></tr>
+</table>
+<p>Kita mo kung gaano kabilis lumaki? Ang $10 na galaw ng gold ay <strong>karaniwang nangyayari sa loob ng ilang oras lang</strong>. Kaya ang lot size ang pinaka-importanteng desisyon mo sa bawat trade — mas importante pa sa entry.</p>
+<div class="warn"><b>Ang pinaka-karaniwang pagkakamali ng baguhan:</b> masyadong malaking lot para sa liit ng account. Hindi ang market ang pumapatay ng account — ang sobrang lot size.</div>
+`},
+    {t:"Leverage at Margin — Espada na May Dalawang Talim", b:`
+<p>Ang <strong>leverage</strong> ay parang pahiram ng lakas mula sa broker. Sa 1:500 leverage, ang bawat $1 mo ay kayang kumontrol ng $500 na posisyon. Ang <strong>margin</strong> naman ang deposito na hinihingi ng broker para buksan ang posisyon.</p>
+<p>Halimbawa: gusto mong mag-buy ng 0.10 lot ng gold sa presyong $3,350. Ang buong laki ng posisyon ay 0.10 × 100 oz × $3,350 = <strong>$33,500</strong>. Sa 1:500 leverage, ang margin na kailangan ay $33,500 ÷ 500 = <strong>$67 lang</strong>.</p>
+<p>Ang sarap pakinggan, di ba? Pero eto ang katotohanan: <strong>ang leverage ay hindi nagpapalaki ng kita mo — pinapalaki nito ang exposure mo.</strong> Kita at lugi, parehong pinalalaki.</p>
+<h4>Mga terms na dapat mong kilala:</h4>
+<ul>
+<li><strong>Free margin</strong> — natitirang pondo na pwede pang gamitin sa bagong trades.</li>
+<li><strong>Margin level</strong> — equity ÷ used margin. Kapag bumaba ito nang sobra…</li>
+<li><strong>Margin call / Stop out</strong> — sapilitang isasara ng broker ang mga posisyon mo para hindi mag-negative ang account. Ito ang tunog ng pagbagsak ng kaharian.</li>
+</ul>
+<div class="tip"><b>PDE Doctrine:</b> Ang leverage ay tool, hindi laruan. Ang tamang gamit: maliit na margin para sa maliit at planadong posisyon — hindi malaking posisyon dahil lang "kaya naman ng margin."</div>
+`},
+    {t:"Spread, Commission, at Swap — Ang mga Bayarin ng Digmaan", b:`
+<p>Walang libre sa battlefield. Tatlo ang bayarin ng bawat trade:</p>
+<ul>
+<li><strong>Spread</strong> — ang pagitan ng bid (benta) at ask (bili). Kung ang gold ay 3350.20 / 3350.50, ang spread ay 30 points. Pagpasok mo pa lang, talo ka na ng spread — kaya sa scalping, buhay o kamatayan ang laki ng spread.</li>
+<li><strong>Commission</strong> — fixed na bayad kada lot sa ilang account types (karaniwang katumbas ng mas maliit na spread).</li>
+<li><strong>Swap (overnight fee)</strong> — bayad o kita kapag nag-hold ka ng posisyon lagpas ng midnight server time. Sa gold, kadalasang negatibo ang swap sa parehong direksyon — kaya ang matagal na hold ay may tumitiktok na gastos.</li>
+</ul>
+<div class="tip"><b>PDE Tip:</b> Tuwing may malaking news, <strong>lumalaki ang spread nang biglaan</strong> — minsan 5x o 10x ng normal. Kaya ang tight na stop loss ay natatamaan kahit hindi pa umabot ang "totoong" presyo. Isa ito sa mga dahilan kung bakit iniiwasan nating mag-open ng bagong posisyon segundo bago ang red folder news.</div>
+`}
+  ],
+  quiz:[
+    {q:"Sa 0.01 lot ng XAUUSD, magkano ang kita/lugi kada $1.00 na galaw ng presyo?", c:["$0.10","$1.00","$10.00"], a:1, w:"Golden Anchor: 0.01 lot = $1 kada $1 galaw. Mula dito, i-scale mo lang ang ibang lot sizes."},
+    {q:"Ano ang totoong epekto ng leverage?", c:["Pinapalaki nito ang kita mo lang","Pinapalaki nito ang exposure mo — kita at lugi","Binabawasan nito ang risk"], a:1, w:"Ang leverage ay nagpapalaki ng posisyon relative sa kapital — kaya pareho ang kita at lugi na lumalaki."},
+    {q:"Bakit delikado ang tight stop loss ilang segundo bago ang high-impact news?", c:["Dahil sarado ang market","Dahil biglang lumalaki ang spread at pwedeng matamaan ang SL kahit malayo pa ang totoong presyo","Dahil bawal mag-trade tuwing news"], a:1, w:"Spread widening ang isa sa mga tahimik na pumapatay ng trades tuwing news events."}
+  ]
+},
+/* ---------------- RANK 3 ---------------- */
+{
+  rank:"KAWAL", icon:"🗡️", title:"Pagbasa ng Chart",
+  sub:"Ang chart ang mapa ng digmaan. Matutong bumasa ng candlesticks, timeframes, at market structure — ang wika ng presyo.",
+  lessons:[
+    {t:"Candlesticks 101 — Ang Wika ng Presyo", b:`
+<p>Ang bawat <strong>candlestick</strong> ay kwento ng laban sa pagitan ng buyers at sellers sa loob ng isang takdang oras. Apat na presyo ang buod nito:</p>
+<ul>
+<li><strong>Open</strong> — saan nagsimula ang presyo</li>
+<li><strong>High</strong> — pinakamataas na naabot</li>
+<li><strong>Low</strong> — pinakamababang naabot</li>
+<li><strong>Close</strong> — saan nagtapos</li>
+</ul>
+<p>Ang makapal na bahagi ay ang <strong>body</strong> (open hanggang close), at ang mga maninipis na linya sa taas at baba ay ang <strong>wicks</strong> (o shadows) — ang mga presyo na naabot pero hindi napanatili.</p>
+<ul>
+<li><strong>Bullish candle</strong> (kadalasang green) — mas mataas ang close kaysa open. Nanalo ang buyers.</li>
+<li><strong>Bearish candle</strong> (kadalasang red) — mas mababa ang close kaysa open. Nanalo ang sellers.</li>
+</ul>
+<div class="tip"><b>PDE Tip:</b> Huwag tingnan ang candle bilang kulay lang. Tingnan ang <strong>laki ng body kumpara sa wicks</strong>. Mahabang body = malakas na conviction. Mahabang wick = tinanggihan ng market ang presyong yun. Ang wick ang bakas ng laban.</div>
+`},
+    {t:"Mga Importanteng Candle Patterns", b:`
+<p>Hindi mo kailangang kabisaduhin ang 100 patterns. Tatlo lang ang kailangan mong makilala nang mata-sarado, basta't nasa tamang lugar sila (support, resistance, o dulo ng trend):</p>
+<h4>1. Engulfing</h4>
+<p>Isang malaking candle na "nilamon" ang buong body ng naunang candle. Bullish engulfing sa support = posibleng pagbaliktad pataas. Bearish engulfing sa resistance = posibleng pagbaliktad pababa. Ito ang pinakamalakas na senyales ng pagpapalit ng kontrol.</p>
+<h4>2. Pin Bar / Hammer / Shooting Star</h4>
+<p>Candle na may maliit na body at napakahabang wick sa isang gilid. Ang mahabang wick pababa (hammer) sa support = tinanggihan ang mababang presyo, posibleng akyat. Ang mahabang wick pataas (shooting star) sa resistance = tinanggihan ang mataas, posibleng baba.</p>
+<h4>3. Doji</h4>
+<p>Halos walang body — pantay ang laban. Hindi ito senyales ng direksyon; senyales ito ng <strong>pag-aalinlangan</strong>. Kapag lumitaw ito matapos ang mahabang takbo, maghanda sa posibleng pagbabago.</p>
+<div class="warn"><b>Babala:</b> Ang candle pattern na walang konteksto ay walang kwenta. Ang engulfing sa gitna ng kawalan ay ingay lang. Ang engulfing sa major support na may confluence — yan ang may kwentong senyales.</div>
+`},
+    {t:"Timeframes — Anong Salamin ang Gagamitin Mo?", b:`
+<p>Ang parehong market, iba-ibang salamin. Ang M5 chart ay nagpapakita ng bawat maliit na alon; ang D1 ay nagpapakita ng buong agos ng dagat.</p>
+<table class="tb">
+<tr><th>Timeframe</th><th>Isang candle =</th><th>Para kanino</th></tr>
+<tr><td>M1 / M5</td><td>1 / 5 minuto</td><td>Scalpers — mabilis pumasok-labas</td></tr>
+<tr><td>M15 / M30</td><td>15 / 30 minuto</td><td>Intraday traders</td></tr>
+<tr><td>H1 / H4</td><td>1 / 4 na oras</td><td>Day at swing traders</td></tr>
+<tr><td>D1</td><td>1 araw</td><td>Swing/position traders, big picture</td></tr>
+</table>
+<h4>Ang Top-Down Analysis</h4>
+<p>Ganito ang disiplinadong pagbasa: <strong>simulan sa malaki, tapusin sa maliit.</strong></p>
+<ol>
+<li><strong>D1/H4:</strong> Saan ang malaking trend? Saan ang major support at resistance?</li>
+<li><strong>H1:</strong> Anong structure sa loob ng trend na yan?</li>
+<li><strong>M15/M5:</strong> Dito ka maghahanap ng eksaktong entry — pero sa direksyon lang ng malaking trend.</li>
+</ol>
+<div class="tip"><b>PDE Tip:</b> Kapag lumaban ka sa D1 trend gamit ang M5 signal, para kang kawal na lumaban sa buong hukbo dahil nakakita ka ng isang natutulog na bantay. Wag ganon.</div>
+`},
+    {t:"Market Structure — HH, HL, LH, LL", b:`
+<p>Ang <strong>market structure</strong> ang balangkas ng lahat ng technical analysis. Tatlo lang ang estado ng market:</p>
+<ul>
+<li><strong>Uptrend</strong> — sunod-sunod na <strong>Higher Highs (HH)</strong> at <strong>Higher Lows (HL)</strong>. Bawat akyat, mas mataas; bawat baba, hindi na inaabot ang dating baba.</li>
+<li><strong>Downtrend</strong> — sunod-sunod na <strong>Lower Highs (LH)</strong> at <strong>Lower Lows (LL)</strong>.</li>
+<li><strong>Range / Consolidation</strong> — walang malinaw na direksyon; paikot-ikot sa pagitan ng dalawang presyo.</li>
+</ul>
+<h4>Break of Structure (BOS)</h4>
+<p>Kapag ang uptrend ay gumawa ng <strong>Lower Low</strong> sa unang pagkakataon — nabali ang structure. Hindi ito garantiyang babagsak, pero ito ang unang kampana na nagsasabing "nagbago na ang laro." Ang matalinong kawal ay hindi nagba-buy sa nabaling uptrend na parang walang nangyari.</p>
+<div class="tip"><b>PDE Tip:</b> Bago ka tumingin ng kahit anong indicator, sagutin muna ito: <strong>"Nasa uptrend ba, downtrend, o range ang gold ngayon sa H1 at H4?"</strong> Kung hindi mo masagot yan sa loob ng 10 segundo, hindi ka pa dapat pumapasok ng trade.</div>
+`}
+  ],
+  quiz:[
+    {q:"Ano ang ipinapakita ng mahabang wick sa ilalim ng candle na nasa support area?", c:["Tinanggihan ng market ang mababang presyo — posibleng pag-akyat","Siguradong babagsak pa","Walang kahulugan ang wicks"], a:0, w:"Ang rejection wick sa support ay tanda na may mga buyers na handang lumaban sa presyong yun."},
+    {q:"Ano ang tamang top-down analysis?", c:["M1 muna, tapos D1","D1/H4 para sa trend, tapos M15/M5 para sa entry sa parehong direksyon","Isang timeframe lang ang dapat tingnan"], a:1, w:"Malaki muna para sa direksyon, maliit para sa timing — hindi baliktad."},
+    {q:"Ang uptrend ay binubuo ng:", c:["Lower Highs at Lower Lows","Higher Highs at Higher Lows","Pantay-pantay na presyo"], a:1, w:"HH + HL = uptrend. Kapag nabali ito ng Lower Low, mag-ingat ka na."}
+  ]
+},
+/* ---------------- RANK 4 ---------------- */
+{
+  rank:"KABALYERO", icon:"🛡️", title:"Technical Analysis",
+  sub:"Support & resistance, trendlines, moving averages, at mga indicator — ang mga sandata ng tunay na kabalyero ng chart.",
+  lessons:[
+    {t:"Support at Resistance — Ang mga Pader ng Kaharian", b:`
+<p>Ang <strong>support</strong> ay lugar kung saan sumasalo ang buyers — dito madalas huminto o tumalbog pataas ang bagsak ng presyo. Ang <strong>resistance</strong> ay pader kung saan pumapasok ang sellers — dito madalas mapigilan ang akyat.</p>
+<h4>Paano mag-mark ng level na may kwenta:</h4>
+<ul>
+<li>Hanapin ang mga presyo kung saan <strong>paulit-ulit</strong> tumalbog ang market (dalawa o higit pang touches).</li>
+<li>Mas malinaw sa <strong>H4 at D1</strong> — ang levels sa malalaking timeframes ang nirerespeto ng malalaking pera.</li>
+<li>Isipin itong <strong>zone</strong>, hindi eksaktong linya. Ang 3350 support ay realistically 3348–3352.</li>
+</ul>
+<h4>Role Reversal — ang paborito ng mga pro</h4>
+<p>Kapag nabasag ang resistance, madalas itong nagiging support pagbalik ng presyo (at kabaligtaran). Ang tawag dito ay <strong>break and retest</strong> — isa sa pinakamalinis na entry setups sa gold.</p>
+<div class="tip"><b>PDE Tip:</b> Sa gold, ang mga <strong>round numbers</strong> ($3300, $3350, $3400 — mga hating-50 at hating-100) ay natural na psychological levels. Dito nakapila ang mga orders ng buong mundo, kaya dito rin madalas ang talbog at basag.</div>
+`},
+    {t:"Trendlines at Channels", b:`
+<p>Ang <strong>trendline</strong> ay linya na nagko-connect ng mga lows sa uptrend (o mga highs sa downtrend). Ginagawa nitong nakikita ang ritmo ng trend.</p>
+<h4>Mga batas ng tamang trendline:</h4>
+<ul>
+<li>Kailangan ng <strong>hindi bababa sa 2 touches</strong>; ang ikatlong touch ang unang tunay na tradeable na senyales.</li>
+<li>Huwag pilitin. Kung kailangan mong i-adjust nang paulit-ulit para "pumatong," hindi valid ang linya.</li>
+<li>Mas matarik ang trendline, mas mabilis itong mababali. Ang mababaw at matagal na linya ang may pinakamalakas na respeto.</li>
+</ul>
+<p>Ang <strong>channel</strong> ay dalawang parallel na linya na kinukulong ang presyo. Sa loob ng ascending channel: ang lower line ay bilihan zone, ang upper line ay bentahan o TP zone.</p>
+<div class="warn"><b>Babala:</b> Ang pagbali ng trendline ay hindi automatic na reversal — kadalasan ito ay pagbagal lang muna. Hintayin ang kumpirmasyon ng structure (Lesson 3.4) bago mo ideklarang patay na ang trend.</div>
+`},
+    {t:"Moving Averages — EMA 50 at EMA 200", b:`
+<p>Ang <strong>moving average</strong> ay pinakinis na bersyon ng presyo — ipinapakita nito ang average ng nakaraang X candles para makita ang tunay na direksyon sa gitna ng ingay.</p>
+<p>Ang <strong>EMA (Exponential Moving Average)</strong> ay mas mabigat ang timbang sa pinakabagong presyo, kaya mas mabilis itong gumalaw kaysa sa simple MA. Ang dalawang haligi ng PDE system:</p>
+<ul>
+<li><strong>EMA 50</strong> — ang pulso ng medium-term trend.</li>
+<li><strong>EMA 200</strong> — ang hari ng mga linya. Sa itaas nito, bullish territory; sa ilalim, bearish.</li>
+</ul>
+<h4>Paano ito ginagamit:</h4>
+<ul>
+<li><strong>Trend filter:</strong> Presyo sa itaas ng EMA50 at EMA50 sa itaas ng EMA200 = malinis na uptrend. Buy setups lang ang hahanapin.</li>
+<li><strong>Golden Cross</strong> — EMA50 tumawid pataas ng EMA200 = posibleng simula ng malaking akyat. <strong>Death Cross</strong> — kabaligtaran.</li>
+<li><strong>Dynamic support/resistance:</strong> Sa malakas na trend, madalas tumatalbog ang presyo sa EMA50 — magandang lugar ng pullback entries.</li>
+</ul>
+<div class="tip"><b>PDE Tip:</b> Ito mismo ang gulugod ng trend-following systems ng Empire: <strong>EMA 50/200 para sa direksyon</strong>, tapos ibang tools para sa timing at lakas. Simple, subok, at hindi ka nito ilalagay laban sa malaking agos.</div>
+`},
+    {t:"RSI, ADX, at ATR — Ang Tatlong Espiya", b:`
+<p>Ang mga indicator ay hindi manghuhula — sila ay mga espiya na nag-uulat ng kondisyon ng market. Tatlo ang pinaka-kapaki-pakinabang:</p>
+<h4>RSI (Relative Strength Index)</h4>
+<p>Sinusukat ang bilis ng galaw, 0–100. Sa itaas ng 70 = <strong>overbought</strong> (pagod na ang akyat, posible); sa ilalim ng 30 = <strong>oversold</strong>. Pero ingat: sa malakas na trend, kayang manatili ng RSI sa overbought nang matagal. Ang mas malakas na senyales: <strong>divergence</strong> — bagong high ang presyo pero mas mababa ang RSI high = humihina ang momentum.</p>
+<h4>ADX (Average Directional Index)</h4>
+<p>Sinusukat ang <strong>lakas</strong> ng trend, hindi ang direksyon. ADX sa itaas ng 25 = may tunay na trend, sundan mo. ADX sa ilalim ng 20 = ranging market, delikado ang trend-following, at <strong>doble ang panganib ng mga counter-trend martingale systems kapag biglang tumaas ito.</strong></p>
+<h4>ATR (Average True Range)</h4>
+<p>Sinusukat ang <strong>volatility</strong> — gaano kalaki ang average na galaw kada candle. Praktikal na gamit: <strong>ang stop loss mo ay dapat naka-base sa ATR</strong>, hindi sa fixed na numero. Kung ang ATR ng gold sa H1 ay $8, ang $2 na SL mo ay ingay lang ang papatay — hindi tamang analysis.</p>
+<div class="tip"><b>PDE Formula:</b> EMA para sa direksyon + ADX para sa lakas + ATR para sa laki ng SL. Ang RSI divergence bilang babala ng pagbabago. Apat na espiya, isang malinaw na larawan.</div>
+`}
+  ],
+  quiz:[
+    {q:"Nabasag ng gold ang resistance sa 3360, tapos bumalik ito sa 3360 at tumalbog pataas. Ano ang tawag dito?", c:["Death cross","Break and retest — naging support ang dating resistance","Doji pattern"], a:1, w:"Role reversal: ang nabasag na resistance ay madalas maging bagong support. Isa sa pinakamalinis na setups."},
+    {q:"Ano ang sinusukat ng ADX?", c:["Direksyon ng trend","Lakas ng trend","Presyo ng gold bukas"], a:1, w:"Lakas lang, hindi direksyon. ADX 25+ = may tunay na trend na dapat respetuhin."},
+    {q:"Bakit dapat naka-base sa ATR ang stop loss mo?", c:["Para mas maliit lagi ang SL","Para akma ang SL sa normal na volatility — hindi ka mapapatay ng ordinaryong ingay ng market","Dahil sinabi ng broker"], a:1, w:"Ang SL na mas maliit sa normal na galaw ng market ay donasyon, hindi proteksyon."}
+  ]
+},
+/* ---------------- RANK 5 ---------------- */
+{
+  rank:"HENERAL", icon:"🎖️", title:"Fundamentals ng Gold",
+  sub:"Ang teknikal ay nagsasabi ng KAILAN; ang fundamentals ang nagsasabi ng BAKIT. Kilalanin ang mga pwersang gumagalaw sa gold.",
+  lessons:[
+    {t:"DXY at Gold — Ang Eternal na Ribal", b:`
+<p>Ang <strong>DXY (US Dollar Index)</strong> ay sinusukat ang lakas ng dolyar laban sa basket ng ibang major currencies. At dahil ang gold ay nakapresyo sa dolyar, may klasikong <strong>inverse relationship</strong> sila:</p>
+<ul>
+<li><strong>DXY pataas</strong> (lumalakas ang dolyar) → kadalasang <strong>bumababa ang gold</strong>, dahil mas mahal itong bilhin para sa ibang currencies.</li>
+<li><strong>DXY pababa</strong> (humihina ang dolyar) → kadalasang <strong>umaakyat ang gold</strong>.</li>
+</ul>
+<h4>Paano ito gamitin bilang Heneral:</h4>
+<ul>
+<li>Bago pumasok ng gold trade, silipin ang DXY chart. Kung may buy setup ka sa gold <strong>at</strong> nagpapakita ng kahinaan ang DXY sa resistance — may confluence ka. Doble ang tibay ng plano.</li>
+<li>Kapag magkasabay na umaakyat ang gold at DXY (bihira pero nangyayari), may ibang pwersa sa laro — kadalasang takot o krisis. Mag-ingat: hindi normal ang kondisyon.</li>
+</ul>
+<div class="tip"><b>PDE Tip:</b> Hindi ito 100% na batas — correlation ito, hindi kadena. Pero ang trader na hindi man lang sumisilip sa DXY ay parang henerales na hindi tumitingin sa kabilang burol.</div>
+`},
+    {t:"Red Folder News — NFP, CPI, FOMC", b:`
+<p>Ito ang mga event na kayang gumalaw ng gold ng $30–$80 sa loob ng ilang minuto. Kabisaduhin mo ang tatlong hari ng kaguluhan:</p>
+<h4>NFP (Non-Farm Payrolls)</h4>
+<p>Buwanang ulat ng US jobs, tuwing unang Biyernes ng buwan. Malakas na jobs data = malakas na ekonomiya = posibleng mas mataas na rates = <strong>kadalasang pababa ang gold</strong>. Mahinang jobs = kabaligtaran.</p>
+<h4>CPI (Consumer Price Index)</h4>
+<p>Ang sukatan ng inflation. Mainit na inflation = presyon sa Fed na itaas o panatilihing mataas ang rates = kadalasang mabigat sa gold sa unang reaksyon. Pero tandaan: ang gold ay inflation hedge din, kaya kumplikado ang sayaw nito — kaya nga sumasabog ang volatility tuwing CPI.</p>
+<h4>FOMC (Federal Open Market Committee)</h4>
+<p>Ang Fed mismo — rate decisions at ang press conference ni Fed Chair. Kadalasang <strong>dalawang alon</strong> ang galaw: isa sa announcement, isa (minsan kabaligtaran!) habang nagsasalita ang Chair.</p>
+<div class="warn"><b>Batas ng Heneral:</b> Ang red folder news ay hindi oras ng pangangahas, kundi oras ng depensa. Spread widening, slippage, whipsaw sa dalawang direksyon — kayang mangyari lahat sa loob ng isang minuto.</div>
+`},
+    {t:"Interest Rates, Real Yields, at Risk Sentiment", b:`
+<p>Bakit ba talaga gumagalaw ang gold sa mahabang laro? Tatlong makina:</p>
+<h4>1. Interest rates at real yields</h4>
+<p>Ang gold ay walang interes na binibigay — hindi ito nagbabayad ng dividend o kupon. Kaya kapag <strong>mataas ang real yields</strong> (interest rates minus inflation), mas kaakit-akit ang bonds at cash, at napag-iiwanan ang gold. Kapag <strong>bumababa ang real yields</strong>, bumabalik ang ganda ng gold. Ito ang pinakamalakas na long-term driver.</p>
+<h4>2. Safe haven flows</h4>
+<p>Digmaan, banking crisis, geopolitical na sigalot — kapag natatakot ang mundo, tumatakbo ang malaking pera sa gold. Kaya may mga araw na umaakyat ang gold kahit malakas ang dolyar: mas malakas ang takot kaysa sa math.</p>
+<h4>3. Central bank buying</h4>
+<p>Ang mga central banks mismo (lalo na sa Asia) ay bumibili ng pisikal na gold bilang reserba. Tahimik pero tuloy-tuloy na demand na nagbibigay ng sahig sa presyo.</p>
+<div class="tip"><b>PDE Tip:</b> Hindi mo kailangang maging ekonomista. Kailangan mo lang malaman kung <strong>anong kwento ang umiiral ngayon</strong> — rates ba ang usapan, takot ba, o inflation? Ang kwento ng buwan ang nagtatakda kung paano magre-react ang gold sa bawat balita.</div>
+`},
+    {t:"Ang News Protocol ng Empire", b:`
+<p>Ito ang praktikal na protocol na sinusunod ng mga Heneral ng PDE tuwing may high-impact news — isinulat sa dugo ng mga account na namatay noong hindi pa ito sinusunod:</p>
+<ol>
+<li><strong>Alamin ang iskedyul.</strong> Simula ng linggo, buksan ang Economic Calendar (nasa menu ng site na ito). Markahan ang red folder events sa Philippine time.</li>
+<li><strong>15 minuto bago ang news:</strong> walang bagong posisyon. Kung may bukas na trades, alamin ang exposure mo — kung matamaan lahat ng SL, kaya ba ng account?</li>
+<li><strong>Kung may EA kang tumatakbo:</strong> alamin kung paano ito kikilos sa malaking spike. Ang mga grid at martingale systems ang pinaka-delikado sa malakas na one-direction na galaw — kaya dapat may equity guard at exposure cap ito (pag-aaralan natin sa Rank 8).</li>
+<li><strong>Unang 5–15 minuto pagkatapos ng news:</strong> hayaan munang mag-ayos ang alikabok. Ang unang spike ay madalas may kasamang whipsaw pabalik.</li>
+<li><strong>Huwag mag-revenge trade sa news.</strong> Kung nadale ka ng spike, sarado ang bintana ng paghihiganti. Tapos na ang laban na yun; ang susunod na laban ay sa susunod na setup — hindi sa susunod na 5 minuto.</li>
+</ol>
+<div class="warn"><b>Sinabi na namin ito, uulitin pa rin:</b> Isang malakas na directional na galaw ang kayang tumapos sa isang buong grid ng posisyon. Ang trader na walang news protocol ay hindi trader — sugarol siya na may chart.</div>
+`}
+  ],
+  quiz:[
+    {q:"Ano ang karaniwang relasyon ng DXY at gold?", c:["Magkasabay silang gumagalaw palagi","Inverse — kapag lumakas ang dolyar, kadalasang bumababa ang gold","Walang koneksyon"], a:1, w:"Nakapresyo sa dolyar ang gold, kaya ang lakas ng dolyar ay kadalasang bigat sa gold."},
+    {q:"Kailan lumalabas ang NFP report?", c:["Tuwing unang Biyernes ng buwan","Araw-araw","Isang beses kada taon"], a:0, w:"First Friday ng buwan — isa sa pinakamalaking volatility events para sa gold."},
+    {q:"Ayon sa News Protocol ng Empire, ano ang gagawin 15 minuto bago ang red folder news?", c:["Mag-open ng malaking posisyon para sa spike","Walang bagong posisyon; i-check ang exposure ng mga bukas na trades","Doblehin ang lot size"], a:1, w:"Depensa muna bago opensa. Ang spike ay kayang pumatay ng account sa isang candle."}
+  ]
+},
+/* ---------------- RANK 6 ---------------- */
+{
+  rank:"DUKE", icon:"🏰", title:"Risk Management — Ang Kaharian ay Kapital",
+  sub:"Ito ang pinakamahalagang rank sa buong School. Ang lahat ng natalo naming account noon ay dahil sa mga leksyong nasa rank na ito.",
+  lessons:[
+    {t:"Ang 1–2% Rule at ang Matematika ng Kamatayan", b:`
+<p>Ang unang batas ng Duke: <strong>huwag i-risk ang higit sa 1–2% ng account sa iisang trade.</strong> Bakit ganito kahigpit? Dahil sa matematika ng pagbawi — mas malupit ito kaysa iniisip mo:</p>
+<table class="tb">
+<tr><th>Nawala sa account</th><th>Kailangang kitain para bumalik sa dati</th></tr>
+<tr><td>-10%</td><td>+11%</td></tr>
+<tr><td>-25%</td><td>+33%</td></tr>
+<tr><td>-50%</td><td>+100%</td></tr>
+<tr><td>-75%</td><td>+300%</td></tr>
+<tr><td>-90%</td><td>+900%</td></tr>
+</table>
+<p>Kapag nawala ang kalahati ng account mo, kailangan mong <strong>doblehin</strong> ang natitira para lang makabalik sa umpisa. Ang -90%? Kailangan mo ng sampung-beses na kita. Halos imposible.</p>
+<p>Sa 1% risk kada trade, kahit matalo ka ng <strong>sampung sunod-sunod</strong> (masakit pero nangyayari), mga -10% lang ang tama mo — buhay ka pa, malinaw pa ang isip mo, at kaya ka pang bumawi.</p>
+<div class="tip"><b>PDE Doctrine:</b> Ang unang trabaho ng trader ay hindi kumita. Ang unang trabaho ng trader ay <strong>manatiling buhay</strong>. Ang kita ay resulta ng pagiging buhay nang matagal na may maliit na edge.</div>
+`},
+    {t:"Ang Lot Size Formula — Kabisaduhin Ito", b:`
+<p>Ito ang pinaka-praktikal na formula sa buong School. Bago ang bawat trade, ito ang kinukwenta — hindi pakiramdam, hindi "parang okay na to":</p>
+<p style="font-family:var(--mono);background:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:16px;text-align:center;font-size:15px"><strong style="color:var(--lime)">Lot Size = Risk Amount ÷ (SL distance sa $ × 100)</strong></p>
+<h4>Halimbawa 1:</h4>
+<ul>
+<li>Account: $1,000 · Risk: 1% = <strong>$10</strong></li>
+<li>SL distance: $5.00 na galaw ng gold</li>
+<li>Lot = 10 ÷ (5 × 100) = <strong>0.02 lots</strong></li>
+</ul>
+<h4>Halimbawa 2:</h4>
+<ul>
+<li>Account: $500 · Risk: 2% = <strong>$10</strong></li>
+<li>SL distance: $10.00 (mas maluwag, ATR-based)</li>
+<li>Lot = 10 ÷ (10 × 100) = <strong>0.01 lots</strong></li>
+</ul>
+<p>Pansinin: <strong>ang lot size ay resulta, hindi simula.</strong> Ang tamang pagkakasunod: (1) hanapin ang setup, (2) itakda ang lohikal na SL base sa structure/ATR, (3) saka kwentahin ang lot na papasok sa risk budget. Kung ang lumabas na lot ay mas maliit sa 0.01, ibig sabihin masyadong malaki ang SL para sa account mo — laktawan ang trade.</p>
+<div class="tip"><b>Shortcut:</b> Gamitin ang <strong>Lot Size Calculator</strong> sa Tools section ng site na ito. Pero kabisaduhin pa rin ang formula — ang Duke na umaasa lang sa calculator ay Duke na kayang malito sa gitna ng laban.</div>
+`},
+    {t:"Risk:Reward at Expectancy — Ang Math ng Panalo", b:`
+<p>Ang <strong>Risk:Reward ratio (R:R)</strong> ay ang paghahambing ng posibleng talo laban sa posibleng panalo. Kung ang SL mo ay $5 at ang TP mo ay $10, ang R:R mo ay <strong>1:2</strong>.</p>
+<p>Bakit ito mahalaga? Dahil pinapalitan nito ang tanong. Hindi na "gaano kadalas ako dapat manalo?" kundi <strong>"sapat na ba ang win rate ko para sa R:R ko?"</strong></p>
+<table class="tb">
+<tr><th>R:R</th><th>Win rate para lang maka-breakeven</th></tr>
+<tr><td>1:1</td><td>50%</td></tr>
+<tr><td>1:2</td><td>33%</td></tr>
+<tr><td>1:3</td><td>25%</td></tr>
+<tr><td>2:1 (baliktad)</td><td>67%</td></tr>
+</table>
+<p>Sa 1:2 R:R, kahit <strong>4 lang sa bawat 10 trades</strong> ang panalo mo, kumikita ka na. Ito ang lihim kung bakit kalmado ang mga pro sa mga talo — bahagi ng bilangan ang talo, hindi trahedya.</p>
+<p>Ang buong ideya ay nabubuod sa <strong>expectancy</strong>: (Win% × average panalo) − (Loss% × average talo). Kapag positibo ito nang paulit-ulit sa maraming trades, may negosyo ka. Kapag negatibo, kahit anong sipag mo, paubos ang account.</p>
+<div class="warn"><b>Babala:</b> Ang mga sistemang mataas ang win rate pero higante ang mga talo (hello, walang-guard na martingale) ay mukhang panalo araw-araw — hanggang sa isang araw na buburahin ng isang talo ang lahat. Mataas na win rate ≠ positibong expectancy.</div>
+`},
+    {t:"Equity Guards — Ang mga Pader na Hindi Dapat Gibain", b:`
+<p>Ang mga panuntunan kada-trade ay hindi sapat. Kailangan ng kaharian ng mga pader sa antas ng <strong>buong account</strong>. Ito ang tatlong pader ng Empire:</p>
+<h4>1. Daily Loss Limit</h4>
+<p>Halimbawa: -5% sa isang araw = sarado ang tindahan, walang trade hanggang bukas. Hindi ito parusa — proteksyon ito laban sa pinaka-delikadong bersyon mo: ang ikaw na galit, pagod, at gustong bumawi <em>ngayon na</em>.</p>
+<h4>2. Equity Floor / Kill-Switch</h4>
+<p>Isang linya sa equity (hal. -10% mula sa simula ng araw o mula sa peak) kung saan <strong>lahat ng posisyon ay isasara at hihinto ang lahat ng sistema.</strong> Sa mga EA, ito ay dapat totoong nakatakda — <strong>ang kill-switch na nakatakda sa 100% ay dekorasyon lang. Kastilyo na may pinturang pader.</strong> Kung may EA ka, buksan mo ang settings ngayon at tingnan kung anong numero ang nakalagay diyan. Seryoso. Ngayon na.</p>
+<h4>3. Max Exposure Cap</h4>
+<p>Limitasyon sa <strong>kabuuang bukas na lots</strong> ng lahat ng posisyon. Kahit gaano kaganda ang tingin mo sa setup, may sukdulan ang kabuuang laki na pwedeng nakalantad sa iisang galaw ng market.</p>
+<div class="tip"><b>PDE Doctrine:</b> Ang tanong ay hindi "sasabog ba ang market?" — sasabog at sasabog yan balang araw. Ang tanong: <strong>"Kapag sumabog ito, ang mga pader ko ba ang sasalo, o ang buong account ko?"</strong> Ang Duke na may pader ay natatalo sa laban pero nananalo sa digmaan.</div>
+`}
+  ],
+  quiz:[
+    {q:"Nawalan ka ng 50% ng account. Ilang porsyento ang kailangan mong kitain para bumalik sa dati?", c:["50%","75%","100%"], a:2, w:"Ang -50% ay nangangailangan ng +100% para makabalik. Ito ang dahilan kung bakit ang pag-iwas sa malaking drawdown ang pinakamahalagang laro."},
+    {q:"Account: $2,000. Risk: 1%. SL distance: $4. Anong lot size ang tama?", c:["0.05 lots","0.20 lots","0.50 lots"], a:0, w:"Risk = $20. Lot = 20 ÷ (4 × 100) = 0.05 lots. Ang lot size ay laging resulta ng kwenta, hindi ng pakiramdam."},
+    {q:"Ano ang problema sa equity kill-switch na nakatakda sa 100%?", c:["Masyadong mahigpit","Wala — yan ang default kaya tama yan","Effectively disabled ito — hindi ka nito poprotektahan kailanman"], a:2, w:"Ang guard na hindi kayang ma-trigger ay hindi guard. Itakda ito sa makatotohanang antas na kaya mong tanggapin."}
+  ]
+},
+/* ---------------- RANK 7 ---------------- */
+{
+  rank:"PRINSIPE", icon:"⚜️", title:"Psychology — Ang Isip ng Hari",
+  sub:"Nasa iyo na ang lahat ng kaalaman. Ang huling kalaban ay nasa salamin. Dito nahihiwalay ang prinsipeng magiging hari sa prinsipeng mananatiling prinsipe.",
+  lessons:[
+    {t:"FOMO at Overtrading — Ang Dalawang Magnanakaw", b:`
+<p>Ang <strong>FOMO (Fear of Missing Out)</strong> ang pakiramdam na "aalis na ang tren, sumakay na ako kahit walang setup!" Ang resulta: pumapasok ka sa dulo ng galaw, kung saan ang mga matalinong pumasok nang maaga ay nag-e-exit na — at ikaw ang bibili ng kanilang benta.</p>
+<p>Ang <strong>overtrading</strong> naman ang kapatid nito: pakiramdam mo kailangan mong laging may posisyon para "productive." Pero ang bawat trade na walang setup ay hindi trabaho — donasyon ito sa spread at sa mga mas disiplinadong trader.</p>
+<h4>Mga lunas ng Prinsipe:</h4>
+<ul>
+<li><strong>Ang market ay hindi nauubusan ng tren.</strong> May bagong setup bukas, sa makalawa, sa susunod na linggo. Ang na-miss na trade ay hindi talo — zero ito, hindi negative.</li>
+<li><strong>Magtakda ng maximum trades kada araw</strong> (hal. 3). Kapag naubos, sarado ang tindahan kahit "ang ganda ng chart."</li>
+<li><strong>Checklist bago pumasok:</strong> May malinaw na setup ba (structure + level + signal)? Naka-compute ba ang lot sa formula? Alam ba ang SL at TP bago pumindot? Kung may isang HINDI — walang trade.</li>
+</ul>
+<div class="tip"><b>PDE Tip:</b> Ang pinakamahusay na trade minsan ay ang trade na hindi mo kinuha. Walang nakakakita nun, walang pumapalakpak — pero ang account mo ang nakakaalam.</div>
+`},
+    {t:"Revenge Trading — Ang Siklo ng Pagkawasak", b:`
+<p>Ganito ang siklo, at kabisaduhin mo ito dahil dadating ito sa buhay mo: <strong>Talo → Galit → "Babawiin ko ngayon din" → Mas malaking lot, walang setup → Mas malaking talo → Mas matinding galit →</strong> ... hanggang sa margin call.</p>
+<p>Ang revenge trading ay hindi problema sa estratehiya — problema ito sa <strong>ego</strong>. Ang utak mo ay hindi na nagta-trade ng chart; nagta-trade ito ng sakit ng loob. At ang market ay walang pakialam sa sakit ng loob mo.</p>
+<h4>Ang Cooldown Protocol ng Empire:</h4>
+<ol>
+<li><strong>Pagkatapos ng 2 sunod na talo:</strong> 1 oras na walang trade. Tayo, maglakad, uminom ng tubig. Ang chart ay nandyan pa rin mamaya.</li>
+<li><strong>Pagkatapos matamaan ang daily loss limit:</strong> tapos ang araw. Hindi negotiable. Isara ang platform.</li>
+<li><strong>Pagkatapos ng malaking talo:</strong> bago mag-trade ulit, isulat sa journal kung ano ang nangyari at kung susundin mo ba ang parehong desisyon ulit. Kung ang sagot ay "oo, tama ang proseso, natalo lang" — okay ka. Kung "hindi, nag-panic ako / nag-FOMO ako" — hindi ka pa handa bumalik.</li>
+</ol>
+<div class="warn"><b>Katotohanan mula sa peklat:</b> Halos lahat ng malalaking blowup sa kasaysayan ng Empire ay hindi nagsimula sa masamang analysis. Nagsimula sila sa isang katamtamang talo na sinundan ng desisyong gawa ng galit. Ang unang talo ay gastos ng negosyo; ang mga sumunod ay pinili.</div>
+`},
+    {t:"Ang Trading Journal — Salamin ng Prinsipe", b:`
+<p>Ang journal ang pinaka-underrated na tool sa buong trading. Bakit? Dahil ang memorya ng tao ay sinungaling — naaalala nito ang mga panalo nang malinaw at ang mga talo nang malabo. Ang journal ay hindi nagsisinungaling.</p>
+<h4>Ano ang itatala sa bawat trade:</h4>
+<ul>
+<li><strong>Bago pumasok:</strong> petsa/oras, pair, direksyon, lot, entry, SL, TP, at ang <strong>dahilan</strong> ng trade sa isang pangungusap ("Break and retest ng 3350 na may bullish engulfing sa M15, DXY mahina sa resistance").</li>
+<li><strong>Pagkatapos:</strong> resulta sa $ at %, at ang mas mahalaga — <strong>sinunod ko ba ang plano?</strong> (Oo/Hindi at bakit.)</li>
+<li><strong>Screenshot</strong> ng chart sa entry at exit.</li>
+</ul>
+<h4>Ang lingguhang ritwal:</h4>
+<p>Tuwing weekend, basahin ang lahat ng trades ng linggo. Hanapin ang pattern: Anong setup ang pinaka-kumikita? Anong oras ka pinaka-madalas magkamali? Ilang porsyento ng trades mo ang sumunod sa plano? Ang huling numerong yan — ang <strong>discipline rate</strong> — ang tunay na sukatan ng progreso mo, higit pa sa profit.</p>
+<div class="tip"><b>PDE Tip:</b> Kapag ang discipline rate mo ay 90%+ at talo ka pa rin, saka mo ayusin ang estratehiya. Kapag ang discipline rate mo ay 50%, walang estratehiyang makakapagligtas sa iyo — hindi sistema ang problema.</div>
+`},
+    {t:"Ang Mindset ng Hari — Proseso, Hindi Premyo", b:`
+<p>Ito ang huling pinto bago ang trono. Ang kaisipang naghihiwalay sa hari sa lahat ng iba:</p>
+<h4>1. Probabilistic thinking</h4>
+<p>Ang bawat trade ay isang baraha mula sa malaking deck. Walang kahit sinong nakakaalam kung panalo o talo ang <em>isang</em> partikular na trade — ang alam lang ng hari ay pabor sa kanya ang deck sa loob ng 100 trades. Kaya ang isang talo ay hindi mensahe ng langit; datapoint lang ito.</p>
+<h4>2. Detachment sa resulta ng isang trade</h4>
+<p>Kapag naka-set na ang SL at TP base sa plano, tapos na ang trabaho mo. Ang panonood sa bawat tick na parang nanonood ng laban ng buhay mo ay hindi trading — pagpapakulo yan ng sariling utak. Ang hari ay naglalagay ng posisyon, tapos namumuhay.</p>
+<h4>3. Proseso ang sinusukat, hindi ang kita</h4>
+<p>May mga linggong perpekto ang disiplina mo pero talo ka — magandang linggo yun. May mga linggong basag ang lahat ng rules mo pero panalo ka — delikadong linggo yun, dahil ginantimpalaan ng market ang masamang ugali, at sisingilin ka nito nang may interes.</p>
+<h4>4. Ang kayamanan ay naipapatong, hindi nakukuha sa isang suntok</h4>
+<p>Walang hari na naging hari sa isang laban. Ang 5% kada buwan na tuloy-tuloy ay nagiging imperyo sa loob ng ilang taon. Ang 100% sa isang buwan ay kadalasang nagiging -100% sa susunod.</p>
+<div class="tip"><b>Ang panata ng magiging Hari:</b> "Hindi ko kailangang manalo ngayon. Kailangan kong nandito pa rin ako sa susunod na taon — mas matalino, mas disiplinado, at may account na buhay. Ang trono ay hindi inaagaw sa isang araw; inuupuan ito ng paunti-unti, araw-araw."</div>
+`}
+  ],
+  quiz:[
+    {q:"Natalo ka ng 2 sunod-sunod na trades at gusto mong bumawi agad. Ano ang tamang gawin ayon sa Cooldown Protocol?", c:["Doblehin ang lot para mabawi agad","1 oras na walang trade — lumayo muna sa chart","Magpalit ng estratehiya agad-agad"], a:1, w:"Ang layunin ng cooldown ay putulin ang siklo ng galit bago ito maging revenge trade."},
+    {q:"Ano ang pinakamahalagang sukatan sa trading journal ayon sa PDE?", c:["Kung ilang beses kang panalo","Ang discipline rate — ilang porsyento ng trades ang sumunod sa plano","Kung gaano kaganda ang screenshots"], a:1, w:"Ang disiplina ang nauuna; ang kita ay resulta lang nito sa haba ng panahon."},
+    {q:"Panalo ka sa isang trade kung saan binali mo lahat ng rules mo. Paano ito titingnan ng Hari?", c:["Magandang trade — panalo naman","Delikadong trade — ginantimpalaan ang masamang ugali at sisingilin ito ng market balang araw","Walang kwenta ang rules basta panalo"], a:1, w:"Ang proseso ang sinusukat. Ang panalong galing sa basag na proseso ay utang, hindi kita."}
+  ]
+},
+/* ---------------- RANK 8 ---------------- */
+{
+  rank:"HARI", icon:"👑", title:"Algo, EA, at Empire Building",
+  sub:"Ang huling rank. Automation, ang katotohanan tungkol sa martingale, at ang daan ng Empire — kumita habang nagtuturo, hindi humahawak ng pera ng iba.",
+  lessons:[
+    {t:"Ano ang Expert Advisor (EA)?", b:`
+<p>Ang <strong>Expert Advisor</strong> ay programa (nakasulat sa MQL5 para sa MetaTrader 5) na awtomatikong nagte-trade base sa mga panuntunang nakasulat dito. Walang puyat, walang emosyon, walang "sandali lang, kakain lang ako" — 24/5 itong nagbabantay.</p>
+<h4>Ang mga tunay na lakas ng EA:</h4>
+<ul>
+<li><strong>Konsistensya.</strong> Susundin nito ang rules nang 100% — bagay na hirap gawin ng tao (balikan ang Rank 7).</li>
+<li><strong>Bilis.</strong> Kayang mag-react sa millisecond.</li>
+<li><strong>Backtesting.</strong> Kayang subukan ang estratehiya sa taon-taong historical data bago ito pakawalan sa totoong pera.</li>
+</ul>
+<h4>Ang mga tunay na kahinaan:</h4>
+<ul>
+<li><strong>Ang EA ay kasing-galing lang ng logic nito.</strong> Ang masamang estratehiya na na-automate ay masamang estratehiya na mas mabilis matalo.</li>
+<li><strong>Walang common sense.</strong> Hindi nito alam na may digmaan palang sumiklab o may Fed announcement — susundin lang nito ang code, kahit papunta sa bangin.</li>
+<li><strong>Curve fitting.</strong> Ang EA na "perpekto" sa backtest ay maaaring naka-memorize lang ng nakaraan, hindi handa sa hinaharap.</li>
+</ul>
+<div class="tip"><b>PDE Doctrine:</b> Ang EA ay sundalo, hindi heneral. <strong>Ikaw pa rin ang heneral.</strong> Ang trabaho mo: intindihin kung paano ito nag-iisip, itakda ang mga pader nito (Rank 6!), at bantayan ito lalo na tuwing red folder days.</div>
+`},
+    {t:"Martingale at Grid — Ang Buong Katotohanan", b:`
+<p>Pag-uusapan natin ito nang tapat, dahil ito ang pinaka-laganap na uri ng EA sa merkado — at ang pinaka-maraming pinatay na account.</p>
+<h4>Paano ito gumagana:</h4>
+<p>Ang <strong>grid</strong> ay naglalagay ng serye ng orders sa pagitan ng mga presyo. Ang <strong>martingale</strong> ay nagpapalaki ng lot size sa bawat susunod na entry habang lumalayo ang presyo laban sa iyo (hal. 0.01 → 0.02 → 0.05 → 0.12...). Ang ideya: kapag bumalik ang presyo kahit konti lang, ang malalaking huling posisyon ang hihila sa buong basket pabalik sa kita.</p>
+<h4>Bakit ito mukhang holy grail:</h4>
+<p>Sa ranging market (na siyang kalagayan ng gold sa malaking bahagi ng panahon), <strong>halos araw-araw itong panalo.</strong> Makinis ang equity curve, masaya ang lahat. Ang win rate ay pwedeng 90%+.</p>
+<h4>Bakit ito sumasabog:</h4>
+<p>Dahil balang araw, ang gold ay gagalaw ng $80–$150 sa <strong>iisang direksyon nang walang lingon</strong> — NFP surprise, giyera, central bank shock. Sa puntong yun, ang grid ay may pila-pilang posisyon na sabay-sabay na lumalaki ang lugi, at ang martingale exponent ang gumawa ng mga huling posisyon na higante. Ang isang araw na yun ang buburá sa buwan-buwang kita — o sa buong account.</p>
+<h4>Kung gagamit ka pa rin nito, ito ang mga hindi negotiable na pader:</h4>
+<ul>
+<li><strong>Equity floor / kill-switch na totoong nakatakda</strong> (hindi 100%!) — isara lahat kapag lumagpas ang lugi sa kaya ng account.</li>
+<li><strong>Max exposure cap</strong> — limitasyon sa kabuuang lots ng buong basket.</li>
+<li><strong>Katamtamang lot exponent</strong> — ang multiplier na 2.5+ ay bomba; ang bawat dagdag na level ay pagsabog ng laki.</li>
+<li><strong>Trend / news filter</strong> — huminto o mag-ingat kapag malakas ang one-direction na galaw (ADX!) o may paparating na red folder.</li>
+<li><strong>Kapital na handa mong mawala</strong> — ituring ang martingale account bilang high-risk allocation, hindi ang buhay mo.</li>
+</ul>
+<div class="warn"><b>Mula sa peklat ng Empire:</b> Walang nagbabago sa math na ito dahil lang "matagal nang panalo." Ang tanong ay hindi KUNG darating ang malakas na trend — KAILAN. Ang mga pader sa itaas ang pagkakaiba ng "masakit na araw" at "paalam, account."</div>
+`},
+    {t:"Trend-Following Systems — Ang Kabilang Landas", b:`
+<p>Ang kabaligtaran ng martingale philosophy: sa halip na lumaban sa galaw at umasa sa pagbalik, <strong>sumama sa galaw</strong>. Mas mababa ang win rate, pero ang mga panalo ay malalaki at ang mga talo ay maliliit at pantay-pantay.</p>
+<h4>Ang anatomy ng isang trend-following scalper (istilong PDE):</h4>
+<ol>
+<li><strong>Direksyon:</strong> EMA 50 at EMA 200. Buy lang kapag presyo &gt; EMA50 &gt; EMA200; sell lang sa kabaligtaran. Hindi lumalaban sa hari ng mga linya.</li>
+<li><strong>Lakas:</strong> ADX na lagpas 25 — may tunay na trend bago pumasok. Kapag mahina ang ADX, nakaupo lang ang sistema. Ang hindi pagpasok ay posisyon din.</li>
+<li><strong>Timing:</strong> pullback papunta sa EMA50 o break ng minor structure sa direksyon ng trend.</li>
+<li><strong>Risk:</strong> SL na naka-base sa ATR (hal. 1.5 × ATR), TP na 2× ng SL, <strong>iisang posisyon, walang pagdodoble ng lot kailanman.</strong></li>
+</ol>
+<p>Ang equity curve nito ay hindi kasing-kinis ng martingale sa mabuting panahon — may mga sunod-sunod na maliliit na talo habang naghihintay ng trend. Pero kapag dumating ang malaking galaw na pumapatay ng mga grid... <strong>ito ang sistemang kumikita mula dun.</strong></p>
+<div class="tip"><b>PDE Doctrine:</b> Walang "pinakamahusay" na sistema — may mga sistemang akma sa iba't ibang kondisyon, at may mga pader na dapat lagi. Ang tunay na Hari ay nakakaintindi ng parehong landas at pinipili nang mulat, hindi nang bulag.</div>
+`},
+    {t:"Ang Daan ng Empire — IB Path at Self-Managed Accounts", b:`
+<p>Ang huling leksyon ay tungkol sa modelo mismo ng Printing Dollars Empire — kung paano bumuo ng negosyo sa paligid ng trading nang <strong>hindi hinahawakan ang pera ng ibang tao.</strong></p>
+<h4>Ang leksyong binayaran ng mahal:</h4>
+<p>May panahong tinanggap ng Empire ang pamamahala ng pondo ng iba. Ito ang pinakamalaking pagkakamali sa kasaysayan nito. Kapag hawak mo ang pera ng iba: ang bawat drawdown ay nagiging personal na utang ng loob, ang presyon ay dumodoble sa bawat desisyon, at ang pagkakaibigan ay nasisira ng mga bagay na wala ka namang kontrol. <strong>Hindi ito sinusuway ng Empire kailanman muli.</strong></p>
+<h4>Ang tamang modelo:</h4>
+<ol>
+<li><strong>Turuan</strong> ang tao na i-manage ang <em>sarili niyang</em> account — ang School na ito mismo ang patunay.</li>
+<li><strong>Gabayan</strong> sila sa tools, systems, at community support.</li>
+<li><strong>Kumita bilang IB (Introducing Broker):</strong> kapag nag-trade sila sa broker gamit ang referral ng Empire, may maliit na rebate mula sa spread na binabayaran nila anyway — <strong>walang dagdag na gastos sa trader, walang hawakang pera, walang utang ng loob.</strong></li>
+</ol>
+<p>Panalo ang lahat: ang trader ay may edukasyon, kontrol, at komunidad; ang Empire ay may sustainable na kita na nakatali sa tagumpay at tagal ng mga trader nito — kaya ang insentibo ng Empire ay <strong>panatilihin kang buhay at lumalago</strong>, hindi pigain ka.</p>
+<div class="tip"><b>Ang korona ay hindi para sa isa.</b> Ang tunay na Hari ay hindi yumayaman mag-isa sa tore — nagpapalago siya ng kaharian ng mga taong marunong lumaban para sa sarili nila. Kapag natapos mo ang King's Exam, yan ang misyon na ipapasa sa iyo. Tara — <strong>I will become the King of Traders. At ikaw rin.</strong></div>
+`}
+  ],
+  quiz:[
+    {q:"Bakit sumasabog ang walang-guard na martingale grid systems?", c:["Dahil mahina ang internet","Dahil sa malakas na one-direction na galaw, sabay-sabay na lumalaki ang lugi ng pila-pilang posisyon na pinalaki pa ng lot multiplier","Dahil bawal ito sa MT5"], a:1, w:"Ranging market = panalo araw-araw. Strong trend = ang isang araw na buburá sa lahat. Kaya hindi negotiable ang equity floor, exposure cap, at trend/news filter."},
+    {q:"Sa PDE-style trend scalper, ano ang ginagawa kapag ADX ay mababa sa 20?", c:["Doblehin ang lot","Walang trade — naghihintay ng tunay na trend","Mag-counter-trend"], a:1, w:"Ang hindi pagpasok ay posisyon din. Ang trend system na pumapasok sa ranging market ay nagdodonate lang."},
+    {q:"Bakit hindi humahawak ng pera ng iba ang Empire?", c:["Dahil mahirap ang math","Dahil ang tamang modelo ay turuan ang tao sa sarili nilang account at kumita via IB rebates — walang hawakang pera, walang sirang pagkakaibigan","Dahil walang gustong magpahawak"], a:1, w:"Self-managed accounts + edukasyon + IB rebates: panalo ang trader, sustainable ang Empire, walang utang ng loob."}
+  ]
+},
+];
+/* ============================================================
+   KING'S EXAM — final na pagsubok
+   ============================================================ */
+const EXAM = [
+  {q:"Anong session overlap ang pinaka-maalab para sa gold (Philippine time)?", c:["Asian session madaling araw","London–New York overlap, mga 8:30 PM–12 AM","Sabado ng hapon"], a:1},
+  {q:"Sa 0.10 lot ng XAUUSD, gumalaw ang presyo ng $7 pabor sa iyo. Magkano ang kita?", c:["$7","$70","$700"], a:1},
+  {q:"Ano ang pinapalaki ng leverage?", c:["Kita lang","Exposure — kita at lugi","Wala, dekorasyon lang ito"], a:1},
+  {q:"Anong pinagkaiba ng uptrend sa downtrend sa market structure?", c:["Uptrend = HH+HL; downtrend = LH+LL","Uptrend = green candles lang","Walang pinagkaiba"], a:0},
+  {q:"Nabasag ang resistance tapos bumalik ang presyo dito at tumalbog pataas. Ano ito?", c:["Death cross","Break and retest — role reversal","Margin call"], a:1},
+  {q:"Karaniwang relasyon ng DXY at gold?", c:["Direct — sabay sila","Inverse — magkasalungat kadalasan","Random"], a:1},
+  {q:"Account $1,000, risk 1%, SL distance $5. Tamang lot?", c:["0.02","0.20","1.00"], a:0},
+  {q:"Nawala ang 50% ng account. Ilan ang kailangang kitain pabalik?", c:["+50%","+75%","+100%"], a:2},
+  {q:"Natalo ka ng 2 sunod na trades. Ano ang utos ng Cooldown Protocol?", c:["Doble-lot para bumawi","1 oras na walang trade","Palitan ang broker"], a:1},
+  {q:"Ano ang mga hindi negotiable na pader ng kahit anong grid/martingale system?", c:["Magandang pangalan ng EA","Equity floor na totoo (hindi 100%), exposure cap, katamtamang exponent, trend/news filter","Mas mabilis na VPS lang"], a:1}
+];
+/* ============================================================
+   GLOSSARY — Taglish trading dictionary (original)
+   ============================================================ */
+const GLOSSARY = [
+  {t:"Ask / Bid", d:"Ang ask ang presyo kung saan ka bibili; ang bid ang presyo kung saan ka magbebenta. Ang pagitan nila ang spread."},
+  {t:"ATR (Average True Range)", d:"Sukatan ng volatility — ang average na laki ng galaw kada candle. Ginagamit sa pagtakda ng makatotohanang stop loss."},
+  {t:"ADX", d:"Average Directional Index — sinusukat ang LAKAS ng trend (hindi direksyon). 25 pataas = may tunay na trend."},
+  {t:"Balance vs Equity", d:"Balance = pera sa account na hindi kasama ang bukas na trades. Equity = balance + kasalukuyang floating na kita/lugi. Ang equity ang totoong buhay mo ngayon mismo."},
+  {t:"Break and Retest", d:"Setup kung saan nabasag ang level, tapos binalikan ito ng presyo bilang bagong support/resistance bago tumuloy."},
+  {t:"Breakeven", d:"Ang punto kung saan zero ang kita at lugi. Ang paglipat ng SL sa breakeven ay pagprotekta sa trade na pumapabor na."},
+  {t:"Candlestick", d:"Ang tipak ng chart na nagpapakita ng open, high, low, at close sa loob ng isang takdang oras."},
+  {t:"Drawdown", d:"Ang laki ng pagbaba ng equity mula sa pinakamataas nitong punto. Ang pinaka-importanteng numero sa pagsusuri ng kahit anong sistema."},
+  {t:"DXY", d:"US Dollar Index — sukatan ng lakas ng dolyar. Kadalasang kabaligtaran ang galaw nito sa gold."},
+  {t:"EA (Expert Advisor)", d:"Programa sa MetaTrader na awtomatikong nagte-trade base sa nakasulat na rules. Sundalo, hindi heneral."},
+  {t:"EMA (Exponential Moving Average)", d:"Pinakinis na linya ng presyo na mas mabigat ang timbang sa pinakabago. Ang EMA 50 at 200 ang mga haligi ng PDE trend reading."},
+  {t:"Engulfing", d:"Candle pattern kung saan nilamon ng bagong candle ang buong body ng nauna — senyales ng pagpapalit ng kontrol."},
+  {t:"Equity Floor / Kill-Switch", d:"Antas ng equity kung saan sapilitang isasara lahat ng posisyon at hihinto ang sistema. Dapat TOTOONG nakatakda, hindi 100%."},
+  {t:"Exposure", d:"Ang kabuuang laki ng lahat ng bukas mong posisyon — ang kabuuang nakalantad sa galaw ng market."},
+  {t:"Free Margin", d:"Ang natitirang pondo na pwede pang gamitin sa pagbubukas ng bagong posisyon."},
+  {t:"Grid", d:"Estratehiyang naglalagay ng serye ng orders sa pantay-pantay na pagitan ng presyo. Panalo sa range, delikado sa malakas na trend."},
+  {t:"Hedging", d:"Pagbubukas ng magkasalungat na posisyon (buy at sell sabay) para i-lock o bawasan ang exposure."},
+  {t:"IB (Introducing Broker)", d:"Partner ng broker na nagre-refer ng traders at kumikita ng rebate mula sa spread — walang hinahawakang pera ng kliyente."},
+  {t:"Leverage", d:"Pahiram ng lakas mula sa broker (hal. 1:500). Pinapalaki ang exposure — kita at lugi nang sabay."},
+  {t:"Liquidity", d:"Gaano kadaling makapasok at makalabas sa market nang hindi masyadong ginagalaw ang presyo. Ang gold ay isa sa pinaka-liquid."},
+  {t:"Long / Short", d:"Long = buy, kikita kapag umakyat. Short = sell, kikita kapag bumaba."},
+  {t:"Lot", d:"Sukat ng laki ng posisyon. Sa gold: 1.00 lot = 100 oz = $100 kada $1 na galaw; 0.01 lot = $1 kada $1 galaw."},
+  {t:"Margin Call / Stop Out", d:"Kapag masyadong lumiit ang margin level, sapilitang isasara ng broker ang mga posisyon mo. Ang tunog ng bumabagsak na kaharian."},
+  {t:"Martingale", d:"Pagpapalaki ng lot sa bawat susunod na entry habang lumalaki ang lugi, umaasang isang pagbalik ang bubura sa lahat. Malakas sa range, mortal sa trend."},
+  {t:"Pip / Point", d:"Sa XAUUSD: 1 point = $0.01 galaw; 1 pip = $0.10; $1.00 galaw = 100 points."},
+  {t:"Pin Bar / Hammer", d:"Candle na may maliit na body at mahabang wick — tanda ng pagtanggi ng market sa isang presyo."},
+  {t:"Rebate", d:"Bahagi ng spread na ibinabalik sa IB o sa trader. Ito ang makina ng modelo ng Empire."},
+  {t:"RSI", d:"Relative Strength Index — sukatan ng bilis ng galaw (0–100). 70+ overbought, 30- oversold; ang divergence ang pinakamalakas nitong senyales."},
+  {t:"Slippage", d:"Kapag ang order mo ay na-execute sa ibang presyo kaysa sa hiniling — laganap tuwing news at mabilis na market."},
+  {t:"Spread", d:"Ang pagitan ng bid at ask — ang pangunahing gastos ng bawat trade. Lumalaki nang biglaan tuwing news."},
+  {t:"Stop Loss (SL)", d:"Pre-set na order na nagsasara ng trade sa itinakdang lugi. Ang seatbelt ng bawat trade — hindi optional."},
+  {t:"Swap", d:"Bayad o kita sa pag-hold ng posisyon lagpas ng midnight server time. Sa gold, kadalasang gastos ito."},
+  {t:"Take Profit (TP)", d:"Pre-set na order na nagsasara ng trade sa itinakdang kita."},
+  {t:"Volatility", d:"Gaano kalaki at kabilis gumalaw ang presyo. Ang volatility ang oportunidad AT panganib nang sabay."},
+  {t:"Whipsaw", d:"Mabilis na galaw sa isang direksyon na agad binabawi pabalik — pumapatay ng mga SL sa dalawang panig. Espesyalidad ng news candles."}
+];
+/* ============================================================
+   APP LOGIC
+   ============================================================ */
+/* ---------- router ---------- */
+const VIEWS = ["home","school","tools","chart","calendar","glossary","start","join"];
+function go(v){
+  if(!VIEWS.includes(v)) v = "home";
+  document.querySelectorAll(".view").forEach(el=>el.classList.remove("on"));
+  const t = document.getElementById("v-"+v);
+  if(t) t.classList.add("on");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  try{ if(location.hash !== "#"+v) history.replaceState(null,"","#"+v); }catch(e){}
+  window.scrollTo({top:0});
+  if(v==="school") renderSchool();
+  if(v==="glossary") renderGlossary(document.getElementById("gs").value||"");
+  if(v==="chart") loadTVChart();
+  if(v==="calendar") loadTVCal();
+}
+window.addEventListener("hashchange", ()=>{ go((location.hash||"#home").slice(1)); });
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function lessonsDone(i){ return CURRICULUM[i].lessons.reduce((n,_,j)=>n+(PROG.d[i+"-"+j]?1:0),0); }
+function quizPassed(i){ const need=Math.ceil(CURRICULUM[i].quiz.length*0.66); return (PROG.q[i]||0)>=need; }
+function levelDone(i){ return lessonsDone(i)===CURRICULUM[i].lessons.length && quizPassed(i); }
+function totalPct(){
+  let done=0,all=0;
+  CURRICULUM.forEach((L,i)=>{ all+=L.lessons.length+1; done+=lessonsDone(i)+(quizPassed(i)?1:0); });
+  return Math.round(done/all*100);
+}
+/* ---------- mini ladder (home hero) ---------- */
+function renderMiniLadder(){
+  const el=document.getElementById("mini-ladder"); if(!el) return;
+  el.innerHTML = CURRICULUM.map((L,i)=>{
+    const done=levelDone(i), summit=i===CURRICULUM.length-1;
+    return '<li class="'+(done?"done ":"")+(summit?"summit":"")+'" onclick="go(\'school\');openLevel('+i+')">'
+      +'<span class="node">'+(done?"✓":(summit?"👑":i+1))+'</span>'
+      +'<span class="rk">'+L.rank+'<small>'+esc(L.title)+'</small></span></li>';
+  }).join("");
+}
+/* ---------- school ---------- */
+let CUR = {lv:null, ls:null, quiz:false, exam:false};
+const ROOT = ()=>document.getElementById("school-root");
+function renderSchool(){
+  CUR={lv:null,ls:null,quiz:false,exam:false};
+  const pct=totalPct();
+  const allDone=CURRICULUM.every((_,i)=>levelDone(i));
+  let h='<div class="eyebrow">School of Kings</div>'
+    +'<h2 class="title">'+T("h_ladder")+'</h2>'
+    +'<p class="lead">'+T("sch_lead")+'</p>'
+    +(LANG!=="tl"?'<div class="tip" style="max-width:640px;margin-bottom:20px">'+T("tg_note")+'</div>':'')
+    +'<div class="progress-shell" style="max-width:560px"><div class="progress-top"><span>'+T("sch_prog")+'</span><b>'+pct+'%</b></div><div class="pbar"><i style="width:'+pct+'%"></i></div></div>'
+    +'<ol class="ladder" style="margin-top:34px;max-width:640px">';
+  CURRICULUM.forEach((L,i)=>{
+    const done=levelDone(i), summit=i===CURRICULUM.length-1;
+    const ld=lessonsDone(i), lt=L.lessons.length;
+    h+='<li class="'+(done?"done ":"")+(summit?"summit":"")+'" onclick="openLevel('+i+')" style="padding-bottom:22px">'
+      +'<span class="node">'+(done?"✓":(summit?"👑":i+1))+'</span>'
+      +'<span class="rk" style="font-size:17px">'+L.icon+' '+L.rank
+      +'<small>'+esc(L.title)+' \u00b7 '+ld+'/'+lt+' '+T("sch_les")+(quizPassed(i)?" \u00b7 "+T("sch_qok"):"")+'</small></span></li>';
+  });
+  h+='</ol>'
+    +'<div class="quiz-row" style="max-width:640px;margin-top:26px" onclick="openExam()">'
+    +'<span style="font-size:22px">👑</span><span class="lt">'+T("ex_row")+'</span>'
+    +'<span class="score">'+(PROG.exam?T("ex_best",{a:PROG.exam,b:EXAM.length}):(allDone?T("ex_ready"):T("ex_lock")))+'</span></div>';
+  ROOT().innerHTML=h;
+  renderMiniLadder();
+}
+function openLevel(i){
+  CUR={lv:i,ls:null,quiz:false,exam:false};
+  const L=CURRICULUM[i];
+  const need=Math.ceil(L.quiz.length*0.66);
+  let h='<div class="crumbs"><button onclick="renderSchool()">'+T("crumb_sch")+'</button><span>›</span><span>'+T("rk_of",{a:i+1})+' \u2014 '+L.rank+'</span></div>'
+    +'<div class="level-head"><div class="rank-badge">'+L.icon+'</div><div>'
+    +'<div class="eyebrow" style="margin-bottom:4px">'+T("rk_of",{a:i+1})+'</div>'
+    +'<h2 class="title" style="margin-bottom:0">'+L.rank+': '+esc(L.title)+'</h2></div></div>'
+    +'<p class="lead">'+esc(L.sub)+'</p><ul class="lesson-list" style="max-width:720px">';
+  L.lessons.forEach((ls,j)=>{
+    const done=PROG.d[i+"-"+j];
+    h+='<li class="'+(done?"done":"")+'" onclick="openLesson('+i+','+j+')">'
+      +'<span class="num">'+(done?"✓":(i+1)+"."+(j+1))+'</span>'
+      +'<span class="lt">'+esc(ls.t)+'</span><span class="go">'+T("lsn_read")+'</span></li>';
+  });
+  h+='</ul><div class="quiz-row" style="max-width:720px" onclick="openQuiz('+i+')">'
+    +'<span style="font-size:20px">📝</span><span class="lt">'+T("q_of",{r:L.rank})+'</span>'
+    +'<span class="score">'+((PROG.q[i]||0)>0?(T("q_best",{s:PROG.q[i],t:L.quiz.length})+(quizPassed(i)?T("q_pass"):"")):T("q_need",{n:need,t:L.quiz.length}))+'</span></div>';
+  ROOT().innerHTML=h; window.scrollTo({top:0});
+}
+function openLesson(i,j){
+  CUR={lv:i,ls:j,quiz:false,exam:false};
+  const L=CURRICULUM[i], ls=L.lessons[j];
+  const done=PROG.d[i+"-"+j];
+  let h='<div class="crumbs"><button onclick="renderSchool()">'+T("crumb_sch")+'</button><span>›</span>'
+    +'<button onclick="openLevel('+i+')">'+L.rank+'</button><span>›</span><span>'+T("w_lesson")+' '+(i+1)+'.'+(j+1)+'</span></div>'
+    +'<article class="lesson"><h2>'+esc(ls.t)+'</h2>'
+    +'<div class="meta">'+L.icon+' '+T("rk_of",{a:i+1})+' \u00b7 '+L.rank+' \u00b7 '+T("lsn_of",{a:j+1,b:L.lessons.length})+'</div>'
+    +ls.b
+    +'<div class="lesson-nav">'
+    +(j>0?'<button class="btn btn-ghost" onclick="openLesson('+i+','+(j-1)+')">'+T("b_prev")+'</button>':'')
+    +'<button class="btn '+(done?'btn-ghost':'btn-solid')+'" onclick="markDone('+i+','+j+')">'+(done?T("b_marked"):T("b_mark"))+'</button>'
+    +(j<L.lessons.length-1
+      ?'<button class="btn btn-solid" onclick="markDone('+i+','+j+',true);openLesson('+i+','+(j+1)+')">'+T("b_next")+'</button>'
+      :'<button class="btn btn-gold" onclick="markDone('+i+','+j+',true);openQuiz('+i+')">'+T("b_quiz")+'</button>')
+    +'</div></article>';
+  ROOT().innerHTML=h; window.scrollTo({top:0});
+}
+function markDone(i,j,silent){
+  PROG.d[i+"-"+j]=1; saveProg(PROG);
+  if(!silent) openLesson(i,j);
+}
+/* ---------- quizzes ---------- */
+function quizHTML(items, idPrefix){
+  return items.map((it,n)=>'<div class="qitem" id="'+idPrefix+n+'">'
+    +'<div class="qq"><span class="qn">Q'+(n+1)+'</span>'+esc(it.q)+'</div>'
+    +it.c.map((c,ci)=>'<label class="opt" data-ci="'+ci+'"><input type="radio" name="'+idPrefix+n+'" value="'+ci+'"><span>'+esc(c)+'</span></label>').join("")
+    +(it.w?'<div class="why">💡 '+esc(it.w)+'</div>':'')
+    +'</div>').join("");
+}
+function gradeQuiz(items, idPrefix){
+  let score=0;
+  items.forEach((it,n)=>{
+    const box=document.getElementById(idPrefix+n);
+    const sel=box.querySelector("input:checked");
+    const ci=sel?+sel.value:-1;
+    box.querySelectorAll(".opt").forEach(o=>{
+      const oc=+o.dataset.ci;
+      if(oc===it.a) o.classList.add("correct");
+      else if(oc===ci) o.classList.add("wrong");
+      o.querySelector("input").disabled=true;
+    });
+    const why=box.querySelector(".why"); if(why) why.classList.add("show");
+    if(ci===it.a) score++;
+  });
+  return score;
+}
+function openQuiz(i){
+  CUR={lv:i,ls:null,quiz:true,exam:false};
+  const L=CURRICULUM[i], need=Math.ceil(L.quiz.length*0.66);
+  let h='<div class="crumbs"><button onclick="renderSchool()">'+T("crumb_sch")+'</button><span>›</span>'
+    +'<button onclick="openLevel('+i+')">'+L.rank+'</button><span>›</span><span>'+T("crumb_qz")+'</span></div>'
+    +'<div class="qbox"><h2 class="title" style="font-size:24px">📝 '+T("q_of",{r:L.rank})+'</h2>'
+    +'<p class="lead" style="margin-bottom:26px">'+T("qz_lead",{n:need,t:L.quiz.length})+'</p>'
+    +quizHTML(L.quiz,"q"+i+"_")
+    +'<button class="btn btn-solid" style="width:100%" onclick="submitQuiz('+i+')">'+T("b_check")+'</button>'
+    +'<div class="qresult" id="qr'+i+'"></div></div>';
+  ROOT().innerHTML=h; window.scrollTo({top:0});
+}
+function submitQuiz(i){
+  const L=CURRICULUM[i], need=Math.ceil(L.quiz.length*0.66);
+  const s=gradeQuiz(L.quiz,"q"+i+"_");
+  if(s>(PROG.q[i]||0)){ PROG.q[i]=s; saveProg(PROG); }
+  const pass=s>=need, r=document.getElementById("qr"+i);
+  r.className="qresult show"+(pass?"":" fail");
+  r.innerHTML='<div class="big">'+s+'/'+L.quiz.length+'</div>'
+    +'<p style="margin:8px 0 16px;color:'+(pass?'var(--cream)':'var(--fade)')+'">'
+    +(pass?T("r_pass"):T("r_fail"))+'</p>'
+    +(pass
+      ?(i<CURRICULUM.length-1
+        ?'<button class="btn btn-solid" onclick="openLevel('+(i+1)+')">'+T("b_nextrank",{r:CURRICULUM[i+1].rank})+'</button>'
+        :'<button class="btn btn-gold" onclick="openExam()">'+T("b_exam")+'</button>')
+      :'<button class="btn btn-ghost" onclick="openLevel('+i+')">'+T("b_back")+'</button>');
+  renderMiniLadder();
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function openExam(){
+  CUR={lv:null,ls:null,quiz:false,exam:true};
+  let h='<div class="crumbs"><button onclick="renderSchool()">'+T("crumb_sch")+'</button><span>›</span><span>KING\u2019S EXAM</span></div>'
+    +'<div class="qbox" style="border-color:rgba(217,169,47,.4)">'
+    +'<h2 class="title" style="font-size:26px;color:var(--gold)">👑 KING\u2019S EXAM</h2>'
+    +'<p class="lead" style="margin-bottom:26px">'+T("exm_lead")+'</p>'
+    +quizHTML(EXAM,"ex_")
+    +'<button class="btn btn-gold" style="width:100%" onclick="submitExam()">'+T("b_submit")+'</button>'
+    +'<div class="qresult" id="exr"></div></div>';
+  ROOT().innerHTML=h; window.scrollTo({top:0});
+}
+function submitExam(){
+  const s=gradeQuiz(EXAM,"ex_");
+  if(s>PROG.exam){ PROG.exam=s; saveProg(PROG); }
+  const pass=s>=8, r=document.getElementById("exr");
+  r.className="qresult show"+(pass?"":" fail");
+  r.innerHTML='<div class="big" style="color:'+(pass?'var(--gold)':'var(--red)')+'">'+s+'/'+EXAM.length+'</div>'
+    +(pass
+      ?'<p style="margin:10px 0 6px;font-family:var(--disp);font-weight:900;font-size:19px;color:var(--gold)">'+T("exm_ph")+'</p>'
+       +'<p style="color:var(--cream);margin-bottom:16px">'+T("exm_pp")+'</p>'
+       +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+       +'<button class="btn btn-gold" onclick="go(\'start\')">'+T("b_live")+'</button>'
+       +'<button class="btn btn-ghost" onclick="go(\'join\')">'+T("b_join")+'</button></div>'
+      :'<p style="margin:8px 0 16px;color:var(--fade)">'+T("exm_fp")+'</p>'
+       +'<button class="btn btn-ghost" onclick="renderSchool()">'+T("b_bsch")+'</button>');
+  r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+/* ---------- calculators ---------- */
+function num(id){ const v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v; }
+function show(id,html){ const el=document.getElementById(id); el.innerHTML=html; el.classList.add("show"); }
+function calcPL(){
+  const d=+document.getElementById("pl-dir").value, e=num("pl-entry"), x=num("pl-exit"), l=num("pl-lot");
+  if(e===null||x===null||l===null||l<=0){ show("pl-res",T("cr_fill")); return; }
+  const move=(x-e)*d, pl=move*100*l;
+  const cls=pl>=0?"pos":"neg", sign=pl>=0?"+":"";
+  show("pl-res",T("cr_move",{m:(move>=0?"+":"")+move.toFixed(2),p:Math.round(Math.abs(move)*100)})
+    +'<b class="'+cls+'">'+sign+'$'+pl.toFixed(2)+'</b>'
+    +'<div class="note">'+T("cr_fees",{k:(pl>=0?T("w_profit"):T("w_loss")),l:l.toFixed(2)})+'</div>');
+}
+function calcLot(){
+  const b=num("ls-bal"), r=num("ls-risk"), sl=num("ls-sl");
+  if(b===null||r===null||sl===null||b<=0||r<=0||sl<=0){ show("ls-res",T("cr_fill")); return; }
+  const riskAmt=b*r/100;
+  let lots=Math.floor((riskAmt/(sl*100))*100)/100;
+  if(lots<0.01){
+    show("ls-res",T("cr_budget",{a:riskAmt.toFixed(2),r:r,b:b.toFixed(0)})+'<b class="neg">'+T("cr_below")+'</b>'
+      +'<div class="note">'+T("cr_below_n")+'</div>');
+    return;
+  }
+  show("ls-res",T("cr_budget",{a:riskAmt.toFixed(2),r:r,b:b.toFixed(0)})
+    +'<b class="pos">'+lots.toFixed(2)+' lots</b>'
+    +'<div class="note">'+T("cr_lots_n",{s:sl.toFixed(2),x:(lots*sl*100).toFixed(2),v:(lots*100).toFixed(2)})+'</div>');
+}
+function calcPV(){
+  const l=num("pv-lot");
+  if(l===null||l<=0){ show("pv-res",T("cr_lotph")); return; }
+  show("pv-res",T("cr_pv_h",{l:l.toFixed(2)})
+    +'<b class="pos">'+T("cr_pv_b",{v:(l*100).toFixed(2)})+'</b>'
+    +'<div class="note">'+T("cr_pv_n",{a:(l*10).toFixed(2),b:(l*1).toFixed(2)})+'</div>');
+}
+/* ---------- glossary ---------- */
+function renderGlossary(f){
+  f=(f||"").toLowerCase();
+  const list=GLOSSARY.filter(g=>!f||g.t.toLowerCase().includes(f)||g.d.toLowerCase().includes(f));
+  document.getElementById("glist").innerHTML = list.length
+    ? list.map(g=>'<div class="gword"><h4>'+esc(g.t)+'</h4><p>'+esc(g.d)+'</p></div>').join("")
+    : '<p style="color:var(--fade);padding:24px 4px">'+T("g_none",{q:esc(f)})+'</p>';
+}
+/* ---------- TradingView lazy embeds ---------- */
+let tvChartLoaded=false, tvCalLoaded=false;
+function tvHeight(){ return Math.max(560, Math.min(820, Math.round(window.innerHeight*0.78))); }
+function loadTVChart(){
+  if(tvChartLoaded) return; tvChartLoaded=true;
+  try{
+    const H=tvHeight();
+    const box=document.getElementById("tv-chart"); box.innerHTML="";
+    const wrap=document.createElement("div");
+    wrap.className="tradingview-widget-container"; wrap.style.width="100%"; wrap.style.height=H+"px";
+    const inner=document.createElement("div");
+    inner.className="tradingview-widget-container__widget"; inner.style.width="100%"; inner.style.height="100%";
+    wrap.appendChild(inner);
+    const s=document.createElement("script");
+    s.type="text/javascript"; s.async=true;
+    s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    s.innerHTML=JSON.stringify({
+      width:"100%", height:H, symbol:"OANDA:XAUUSD", interval:"60", timezone:"Asia/Manila",
+      theme:"dark", style:"1", locale:"en", backgroundColor:"#060A06", gridColor:"rgba(47,212,90,0.06)",
+      hide_side_toolbar:false, allow_symbol_change:true, withdateranges:true,
+      studies:["MAExp@tv-basicstudies"], support_host:"https://www.tradingview.com"
+    });
+    wrap.appendChild(s); box.appendChild(wrap);
+  }catch(e){}
+}
+function loadTVCal(){
+  if(tvCalLoaded) return; tvCalLoaded=true;
+  try{
+    const H=tvHeight();
+    const box=document.getElementById("tv-cal"); box.innerHTML="";
+    const wrap=document.createElement("div");
+    wrap.className="tradingview-widget-container"; wrap.style.width="100%"; wrap.style.height=H+"px";
+    const inner=document.createElement("div");
+    inner.className="tradingview-widget-container__widget"; inner.style.width="100%"; inner.style.height="100%";
+    wrap.appendChild(inner);
+    const s=document.createElement("script");
+    s.type="text/javascript"; s.async=true;
+    s.src="https://s3.tradingview.com/external-embedding/embed-widget-events.js";
+    s.innerHTML=JSON.stringify({
+      colorTheme:"dark", isTransparent:true, width:"100%", height:H,
+      locale:"en", importanceFilter:"0,1", countryFilter:"us,eu,gb,cn,jp"
+    });
+    wrap.appendChild(s); box.appendChild(wrap);
+  }catch(e){}
+}
+/* ---------- init ---------- */
+document.querySelectorAll("a.accm").forEach(a=>{ a.href=ACCM_LINK; });
+let savedLang="tl"; try{ savedLang=DB.getItem("pde_lang")||"tl"; }catch(e){}
+applyLang(savedLang);
+go((location.hash||"#home").slice(1));
+</script>
+</body>
+</html>
